@@ -1,80 +1,150 @@
-# Freestyle Forum
+<p align="center">
+  <img src="assets/logo-source.png" width="150" alt="Freestyle Forum logo">
+</p>
 
-Freestyle Forum is a clean, beginner-friendly landing website for selling programming courses. It is designed to present course offerings clearly, build trust with learners, and make it easy for visitors to request enrollment.
+<h1 align="center">Freestyle Forum</h1>
 
-## Live Website
+<p align="center">
+  Practical programming courses, mentor feedback, and free math notes on the conjectures that shape computer science.
+</p>
 
-After publishing with GitHub Pages, the site will be available at:
+<p align="center">
+  <a href="https://nightwatchman17.github.io/freestyleforum/"><strong>Live website</strong></a>
+</p>
 
-**https://nightwatchman17.github.io/freestyleforum/**
+---
 
 ## About
 
-Freestyle Forum helps beginners and aspiring developers learn programming through practical, project-based courses. The website highlights the core learning tracks, explains why learners should choose Freestyle Forum, and provides a simple enrollment form for getting started.
+Freestyle Forum is a course-selling website for people who want to learn programming properly — by building real projects and getting feedback from working developers — without pretending that mathematics is irrelevant to the craft.
 
-## What’s Included
+The site pairs three focused programming tracks with a free library of plain-language essays on famous open problems: the Collatz conjecture, Goldbach's conjecture, P vs NP, and the Riemann hypothesis. The goal is a professional, calm, dark-themed experience that sells courses honestly and gives visitors something valuable whether or not they enroll.
 
-- **Hero section** with a clear value proposition and call-to-action
-- **Courses section** featuring:
-  - Web Development Fundamentals
-  - Python Programming
-  - JavaScript Mastery
-- **Why Us** section describing the learning approach
-- **How It Works** steps for new learners
-- **Testimonials** section for social proof
-- **FAQ** section for common questions
-- **Enrollment form** (static mailto-based request)
-- **SEO-friendly setup** (meta tags, Open Graph tags, JSON-LD structured data, `robots.txt`, `sitemap.xml`)
+## Live Website
+
+After publishing with GitHub Pages:
+
+**https://nightwatchman17.github.io/freestyleforum/**
+
+## What's Included
+
+### Course landing page (`index.html`)
+
+- **Hero** with a dotted world-map background, live code window, and key stats
+- **Courses** — three tracks with levels, durations, outcomes, and pricing:
+  - Web Development Fundamentals — $49
+  - Python Programming — $59 *(most popular)*
+  - JavaScript Mastery — $59
+- **Every course includes** strip — mentor feedback, portfolio projects, lifetime access, certificate
+- **Why us** — the teaching method, in four honest points
+- **Mentors** — six mentor profiles with specialties and office hours
+- **Math notes** — previews of four essays linking to the full articles page
+- **Testimonials** — three learner quotes
+- **FAQ** — five common questions, marked up with `FAQPage` structured data
+- **Enrollment form** — course pre-selection, client-side validation, and a `mailto:` fallback
+- **Footer** — full navigation, contact details, and GitHub link
+
+### Math notes page (`articles.html`)
+
+Four original, long-form essays:
+
+1. **The Collatz Conjecture** — a two-line rule with no proof (number theory)
+2. **Goldbach's Conjecture** — the oldest promise about even numbers (number theory)
+3. **P vs NP** — the question that decides what computers can do (complexity)
+4. **The Riemann Hypothesis, without the tears** (analysis)
+
+The page includes a sticky table of contents, reading times, bylines, code examples, formulas, and `Blog`/`BlogPosting` structured data.
+
+## Design
+
+- **Dark, meaningful theme** — near-black navy surfaces, layered depth, and restrained cyan/indigo accents
+- **Dotted world map** — generated from Natural Earth public-domain land data and set at low opacity behind the page
+- **Professional typography** — Space Grotesk for headings, Inter for body copy
+- **Motion with restraint** — scroll reveals, floating cards, animated counters; all disabled under `prefers-reduced-motion`
+- **Responsive** — desktop, tablet, and mobile layouts, with an accessible mobile menu
+- **Accessible** — skip link, visible focus styles, semantic landmarks, labelled forms, `aria-*` attributes, and high-contrast text
+
+## SEO
+
+- Unique titles, meta descriptions, and keywords on both pages
+- Canonical URLs and Open Graph / Twitter cards (with a generated 1200×630 image)
+- JSON-LD structured data: `Organization`, `WebSite`, `Course` list, `FAQPage`, `Blog`, `BlogPosting`
+- Semantic HTML with a clear heading hierarchy
+- `robots.txt` and `sitemap.xml`
+- Descriptive alt text and crawlable content
+- Self-hosted visual assets under `assets/`
 
 ## Project Structure
 
 ```text
 .
 ├── assets/
-│   └── favicon.svg
-├── index.html
-├── styles.css
-├── script.js
+│   ├── apple-touch-icon.png
+│   ├── favicon.png
+│   ├── logo-emblem.png       # white emblem, transparent background
+│   ├── logo-full.png         # full stacked lockup, transparent background
+│   ├── logo-source.png       # original uploaded logo
+│   ├── og-image.png          # 1200×630 social preview
+│   └── world-map.svg         # dotted world map background
+├── articles.html             # math notes / conjectures
+├── index.html                # course landing page
+├── script.js                 # navigation, reveals, counters, form, TOC
+├── styles.css                # dark theme and responsive layout
 ├── robots.txt
 ├── sitemap.xml
 └── README.md
 ```
 
-## Technologies Used
+## Technologies
 
 - HTML5
-- CSS3
-- Vanilla JavaScript
-
-No build tools or external frameworks are required.
+- CSS3 (custom properties, grid, clamp, masks)
+- Vanilla JavaScript (no framework, no build step)
+- Google Fonts: Inter & Space Grotesk
 
 ## Run Locally
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/nightwatchman17/freestyleforum.git
-   ```
-2. Open the project folder.
-3. Open `index.html` in your browser.
+```bash
+git clone https://github.com/nightwatchman17/freestyleforum.git
+cd freestyleforum
+```
+
+Then open `index.html` in a browser, or serve the folder locally:
+
+```bash
+python -m http.server 8000
+```
+
+Visit <http://localhost:8000>.
 
 ## Publish on GitHub Pages
 
-1. Push this repository to GitHub.
-2. In GitHub, go to **Settings** → **Pages**.
-3. Under **Build and deployment**, select:
+1. Push the repository to GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose:
    - **Source:** Deploy from a branch
-   - **Branch:** `main` (and `/ (root)`)
-4. Save. Your site will be published at:
-   `https://nightwatchman17.github.io/freestyleforum/`
+   - **Branch:** `main`, folder `/ (root)`
+4. Save. The site will be available at **https://nightwatchman17.github.io/freestyleforum/**.
 
-## Customization
+## Customisation Checklist
 
 Before going live, update these placeholders:
 
-- Contact email: `hello@freestyleforum.com` (in `index.html` and `script.js`)
-- Canonical/OG/sitemap URLs if you use a custom domain
-- Course prices, descriptions, and testimonials as needed
+- **Email:** `hello@freestyleforum.com` in `index.html`, `articles.html`, and `script.js`
+- **Mentors:** names, roles, bios, specialties, and office hours in the Mentors section
+- **Courses:** prices, durations, and course descriptions (update the `Course` JSON-LD offers too)
+- **Testimonials:** replace with real learner quotes once available
+- **Canonical/OG/sitemap URLs:** only if you move to a custom domain
+- **Social links:** the GitHub link is real; add LinkedIn/YouTube if desired
+- **Logo:** replace `assets/logo-source.png` and regenerate `logo-emblem.png`, `logo-full.png`, `favicon.png`, and `og-image.png` if the brand changes
+
+## Credits
+
+- **Logo:** Freestyle Forum (uploaded brand asset)
+- **World map:** derived from [Natural Earth](https://www.naturalearthdata.com/) land data (public domain), rendered as a dotted SVG
+- **Fonts:** [Inter](https://fonts.google.com/specimen/Inter) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), licensed under the SIL Open Font License
+- **Content:** original text written for this project
 
 ## Contact
 
-For enrollment inquiries: [hello@freestyleforum.com](mailto:hello@freestyleforum.com)
+For course enrollment or mentor enquiries: [hello@freestyleforum.com](mailto:hello@freestyleforum.com)

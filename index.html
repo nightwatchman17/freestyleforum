@@ -3,29 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Freestyle Forum offers practical programming courses for beginners and aspiring developers. Learn web development, Python, and JavaScript with hands-on projects and expert guidance.">
-  <meta name="keywords" content="programming courses, learn to code, web development course, Python course, JavaScript course, coding bootcamp, online programming classes">
+  <title>Freestyle Forum — Programming Courses, Mentors &amp; Math Notes</title>
+  <meta name="description" content="Project-based programming courses with mentor feedback, plus clear essays on the Collatz, Goldbach, P vs NP and Riemann conjectures. Enroll at Freestyle Forum.">
+  <meta name="keywords" content="programming courses, learn to code, web development course, Python course, JavaScript course, coding mentorship, math for programmers, Collatz conjecture, Goldbach conjecture, P vs NP, Riemann hypothesis">
   <meta name="author" content="Freestyle Forum">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#1a56db">
+  <meta name="theme-color" content="#070b14">
 
-  <meta property="og:title" content="Freestyle Forum | Learn Programming with Practical Courses">
-  <meta property="og:description" content="Build real skills with hands-on programming courses. Start your coding journey with Freestyle Forum.">
+  <meta property="og:site_name" content="Freestyle Forum">
+  <meta property="og:title" content="Freestyle Forum — Programming Courses, Mentors &amp; Math Notes">
+  <meta property="og:description" content="Learn programming by shipping real projects with mentor feedback — and explore the conjectures that shape computer science.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nightwatchman17.github.io/freestyleforum/">
+  <meta property="og:image" content="https://nightwatchman17.github.io/freestyleforum/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Freestyle Forum — practical programming courses and math notes">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Freestyle Forum | Learn Programming with Practical Courses">
-  <meta name="twitter:description" content="Build real skills with hands-on programming courses. Start your coding journey with Freestyle Forum.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Freestyle Forum — Programming Courses, Mentors &amp; Math Notes">
+  <meta name="twitter:description" content="Learn programming by shipping real projects with mentor feedback — and explore the conjectures that shape computer science.">
+  <meta name="twitter:image" content="https://nightwatchman17.github.io/freestyleforum/assets/og-image.png">
 
   <link rel="canonical" href="https://nightwatchman17.github.io/freestyleforum/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-
-  <title>Freestyle Forum | Programming Courses for Beginners &amp; Developers</title>
+  <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
   {
@@ -33,8 +40,19 @@
     "@type": "Organization",
     "name": "Freestyle Forum",
     "url": "https://nightwatchman17.github.io/freestyleforum/",
-    "description": "Practical programming courses for beginners and aspiring developers.",
-    "sameAs": []
+    "logo": "https://nightwatchman17.github.io/freestyleforum/assets/logo-emblem.png",
+    "description": "Project-based programming courses with mentor feedback, plus free essays on mathematics and conjectures for programmers.",
+    "email": "hello@freestyleforum.com",
+    "sameAs": ["https://github.com/nightwatchman17/freestyleforum"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Freestyle Forum",
+    "url": "https://nightwatchman17.github.io/freestyleforum/",
+    "publisher": {"@type": "Organization", "name": "Freestyle Forum"}
   }
   </script>
   <script type="application/ld+json">
@@ -47,129 +65,186 @@
         "@type": "Course",
         "position": 1,
         "name": "Web Development Fundamentals",
-        "description": "Learn HTML, CSS, and JavaScript to build modern, responsive websites from scratch.",
-        "provider": {"@type": "Organization", "name": "Freestyle Forum"}
+        "description": "Learn HTML, CSS and JavaScript by building responsive, accessible websites with weekly mentor reviews.",
+        "provider": {"@type": "Organization", "name": "Freestyle Forum"},
+        "offers": {"@type": "Offer", "price": "49", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}
       },
       {
         "@type": "Course",
         "position": 2,
         "name": "Python Programming",
-        "description": "Master Python from basics to practical projects, including automation and data handling.",
-        "provider": {"@type": "Organization", "name": "Freestyle Forum"}
+        "description": "Master Python through automation, data handling and four guided projects with code reviews.",
+        "provider": {"@type": "Organization", "name": "Freestyle Forum"},
+        "offers": {"@type": "Offer", "price": "59", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}
       },
       {
         "@type": "Course",
         "position": 3,
         "name": "JavaScript Mastery",
-        "description": "Go from JavaScript basics to building interactive web applications with confidence.",
-        "provider": {"@type": "Organization", "name": "Freestyle Forum"}
+        "description": "Go from language basics to interactive web apps with modern JavaScript, the DOM and APIs.",
+        "provider": {"@type": "Organization", "name": "Freestyle Forum"},
+        "offers": {"@type": "Offer", "price": "59", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need prior coding experience?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Web Development Fundamentals and Python Programming start from zero. If you can use a computer and are willing to practice a few hours a week, you are ready."}
+      },
+      {
+        "@type": "Question",
+        "name": "How much time should I set aside each week?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Plan for four to six hours a week: short lessons, one build, and a mentor review. The courses are self-paced, so you can move faster or slower."}
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a strong maths background?",
+        "acceptedAnswer": {"@type": "Answer", "text": "No. Programming courses assume no advanced maths. Our free math notes are optional reading for the curious and are written in plain language."}
+      },
+      {
+        "@type": "Question",
+        "name": "How does mentor feedback work?",
+        "acceptedAnswer": {"@type": "Answer", "text": "You submit each project through the course workspace. A mentor reviews your code and leaves line-specific comments within 48 hours, and you can join weekly office hours for live questions."}
+      },
+      {
+        "@type": "Question",
+        "name": "What happens after I request enrollment?",
+        "acceptedAnswer": {"@type": "Answer", "text": "We reply within one business day with payment details and your start date. Every course includes lifetime access and a 14-day refund window."}
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-bg" aria-hidden="true">
+    <div class="page-bg__map"></div>
+    <div class="page-bg__glow"></div>
+  </div>
+
   <!-- Header -->
   <header class="site-header" id="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="Freestyle Forum home">
-        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
-        <span class="brand-name">Freestyle <span class="brand-accent">Forum</span></span>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Freestyle Forum home">
+        <img class="brand-logo" src="assets/logo-emblem.png" alt="" width="36" height="32">
+        <span class="brand-text">Freestyle<span class="brand-text-accent">Forum</span></span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a class="nav-link" href="#courses">Courses</a></li>
-          <li><a class="nav-link" href="#why-us">Why Us</a></li>
-          <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+          <li><a class="nav-link" href="#mentors">Mentors</a></li>
+          <li><a class="nav-link" href="#notes">Math notes</a></li>
+          <li><a class="nav-link" href="#why-us">Why us</a></li>
           <li><a class="nav-link" href="#faq">FAQ</a></li>
         </ul>
-        <a class="btn btn-primary btn-nav" href="#enroll">Enroll Now</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#enroll">Enroll now</a>
       </nav>
     </div>
   </header>
 
-  <main id="home">
+  <main id="main">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
+    <section class="hero" id="home">
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Learn. Build. Grow.</p>
-          <h1 id="hero-heading">Learn programming the <span class="text-accent">practical</span> way.</h1>
-          <p class="hero-lead">
-            Freestyle Forum helps you build real coding skills with clear lessons, hands-on projects,
-            and guidance that actually makes sense. Start from zero and grow into a confident developer.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#courses">Explore Courses</a>
-            <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+          <p class="chip reveal"><span class="chip-dot" aria-hidden="true"></span> Programming courses · Mentorship · Math notes</p>
+          <h1 class="reveal">Build real software.<br><span class="grad-text">Think like a mathematician.</span></h1>
+          <p class="hero-lead reveal">Project-based programming courses with direct mentor feedback — plus free, clear notes on the conjectures that quietly shape computer science.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#courses">Explore courses</a>
+            <a class="btn btn-ghost" href="#notes">
+              Read the math notes
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-          <div class="hero-trust">
-            <div class="trust-item">
-              <span class="trust-number">3+</span>
-              <span class="trust-label">Core tracks</span>
-            </div>
-            <div class="trust-divider" aria-hidden="true"></div>
-            <div class="trust-item">
-              <span class="trust-number">100%</span>
-              <span class="trust-label">Project-based</span>
-            </div>
-            <div class="trust-divider" aria-hidden="true"></div>
-            <div class="trust-item">
-              <span class="trust-number">Beginner</span>
-              <span class="trust-label">Friendly</span>
-            </div>
-          </div>
+          <ul class="hero-stats reveal" aria-label="Freestyle Forum in numbers">
+            <li><strong data-count="3">3</strong><span>Core tracks</span></li>
+            <li><strong data-count="6">6</strong><span>Mentors</span></li>
+            <li><strong data-count="12" data-suffix="+">12+</strong><span>Projects</span></li>
+            <li><strong data-count="4">4</strong><span>Math notes</span></li>
+          </ul>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="code-card">
-            <div class="code-card-bar">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-              <span class="code-card-title">welcome.js</span>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="code-window">
+            <div class="code-window__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="code-window__file">first-project.js</span>
             </div>
-            <pre class="code-card-body"><code><span class="c-keyword">const</span> <span class="c-var">student</span> = {
-  <span class="c-prop">name</span>: <span class="c-string">"You"</span>,
-  <span class="c-prop">goal</span>: <span class="c-string">"Become a developer"</span>,
-  <span class="c-prop">ready</span>: <span class="c-bool">true</span>
+            <pre class="code-window__body"><code><span class="c-keyword">const</span> <span class="c-var">path</span> = {
+  <span class="c-prop">learn</span>: [<span class="c-string">"html"</span>, <span class="c-string">"css"</span>, <span class="c-string">"javascript"</span>],
+  <span class="c-prop">build</span>: <span class="c-string">"real projects"</span>,
+  <span class="c-prop">review</span>: <span class="c-string">"mentor feedback"</span>
 };
 
-<span class="c-keyword">function</span> <span class="c-fn">startLearning</span>(<span class="c-var">student</span>) {
-  <span class="c-keyword">if</span> (student.ready) {
-    <span class="c-keyword">return</span> <span class="c-string">"Let's build something great!"</span>;
-  }
+<span class="c-keyword">function</span> <span class="c-fn">grow</span>(<span class="c-var">path</span>) {
+  <span class="c-keyword">return</span> path.learn.<span class="c-fn">map</span>(<span class="c-var">skill</span> =&gt; ({
+    skill,
+    <span class="c-prop">mastered</span>: <span class="c-bool">true</span>
+  }));
 }
 
-<span class="c-fn">startLearning</span>(student);
-<span class="c-comment">// → "Let's build something great!"</span></code></pre>
+<span class="c-comment">// Week 8 → ship your portfolio</span>
+<span class="c-fn">grow</span>(path);</code></pre>
+          </div>
+
+          <div class="float-card float-card--review">
+            <div class="float-card__icon float-card__icon--green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <p class="float-card__label">Project reviewed</p>
+              <p class="float-card__value">Portfolio site · Passed</p>
+            </div>
+            <span class="avatar avatar--sm avatar--blue">AR</span>
+          </div>
+
+          <div class="float-card float-card--live">
+            <div class="float-card__icon float-card__icon--cyan">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <p class="float-card__label">Live math circle</p>
+              <p class="float-card__value">Thursday · 18:00 GMT</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trusted / highlights strip -->
-    <div class="highlights" aria-label="Course highlights">
+    <!-- Highlights -->
+    <div class="highlights" aria-label="What makes Freestyle Forum different">
       <div class="container highlights-inner">
-        <div class="highlight-item">
-          <svg class="highlight-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.9 5.88L21.5 8.76l-4.75 4.63 1.12 6.54L12 16.77 6.13 19.93l1.12-6.54L2.5 8.76l6.6-.88L12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span>Practical projects</span>
+        <div class="highlight">
+          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0113.3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Mentor feedback on every project</span>
         </div>
-        <div class="highlight-item">
-          <svg class="highlight-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span>Learn at your pace</span>
+        <div class="highlight">
+          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Project-based curriculum</span>
         </div>
-        <div class="highlight-item">
-          <svg class="highlight-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0113.3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span>Beginner friendly</span>
+        <div class="highlight">
+          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span>Math foundations, explained simply</span>
         </div>
-        <div class="highlight-item">
-          <svg class="highlight-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span>Clear, structured lessons</span>
+        <div class="highlight">
+          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Self-paced, lifetime access</span>
         </div>
       </div>
     </div>
@@ -177,191 +252,361 @@
     <!-- Courses -->
     <section class="section" id="courses" aria-labelledby="courses-heading">
       <div class="container">
-        <div class="section-head section-head-center">
-          <p class="eyebrow">Our Courses</p>
-          <h2 id="courses-heading">Pick a path and start building</h2>
-          <p class="section-lead">Practical, beginner-friendly courses designed to take you from the basics to real-world projects.</p>
+        <div class="section-head section-head--center reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Courses</p>
+          <h2 id="courses-heading">Choose a track. Ship real projects.</h2>
+          <p class="section-lead">Three focused paths, one method: learn a concept, build with it, and get specific feedback that makes the next build better.</p>
         </div>
 
         <div class="courses-grid">
-          <article class="course-card">
-            <div class="course-icon course-icon-blue" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <article class="course-card reveal">
+            <div class="course-card__top">
+              <div class="course-icon course-icon--blue" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="course-level">Beginner · 8 weeks</span>
             </div>
-            <p class="course-tag">Beginner</p>
             <h3 class="course-title">Web Development Fundamentals</h3>
-            <p class="course-desc">Learn HTML, CSS, and JavaScript to build modern, responsive websites from scratch. Perfect for your first step into coding.</p>
-            <ul class="course-meta">
-              <li><span class="meta-label">Level:</span> Beginner</li>
-              <li><span class="meta-label">Format:</span> Project-based</li>
-              <li><span class="meta-label">Outcome:</span> Build real websites</li>
+            <p class="course-desc">Build responsive, accessible websites from a blank file. Learn HTML, CSS and JavaScript the way working developers actually use them.</p>
+            <ul class="course-list">
+              <li>HTML, CSS &amp; modern JavaScript</li>
+              <li>3 portfolio-ready projects</li>
+              <li>Weekly line-by-line mentor review</li>
             </ul>
-            <div class="course-footer">
-              <span class="course-price">$49</span>
-              <a class="btn btn-secondary" href="#enroll" data-course="Web Development Fundamentals">Enroll</a>
+            <div class="course-card__footer">
+              <div class="price"><span class="price__amount">$49</span><span class="price__note">one-time</span></div>
+              <a class="btn btn-secondary btn-sm" href="#enroll" data-course="Web Development Fundamentals">Enroll</a>
             </div>
           </article>
 
-          <article class="course-card course-card-featured">
-            <div class="course-badge">Most Popular</div>
-            <div class="course-icon course-icon-green" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <article class="course-card course-card--featured reveal">
+            <div class="course-badge">Most popular</div>
+            <div class="course-card__top">
+              <div class="course-icon course-icon--green" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="course-level">Beginner+ · 10 weeks</span>
             </div>
-            <p class="course-tag">Beginner to Intermediate</p>
             <h3 class="course-title">Python Programming</h3>
-            <p class="course-desc">Master Python from the basics to practical projects. Learn to automate tasks, work with data, and think like a programmer.</p>
-            <ul class="course-meta">
-              <li><span class="meta-label">Level:</span> Beginner+</li>
-              <li><span class="meta-label">Format:</span> Project-based</li>
-              <li><span class="meta-label">Outcome:</span> Automate &amp; build tools</li>
+            <p class="course-desc">Go from syntax to real automation. Write scripts that clean data, move files and solve the repetitive problems you actually meet.</p>
+            <ul class="course-list">
+              <li>Python core, files &amp; data handling</li>
+              <li>4 guided automation projects</li>
+              <li>Code reviews + weekly office hours</li>
             </ul>
-            <div class="course-footer">
-              <span class="course-price">$59</span>
-              <a class="btn btn-primary" href="#enroll" data-course="Python Programming">Enroll</a>
+            <div class="course-card__footer">
+              <div class="price"><span class="price__amount">$59</span><span class="price__note">one-time</span></div>
+              <a class="btn btn-primary btn-sm" href="#enroll" data-course="Python Programming">Enroll</a>
             </div>
           </article>
 
-          <article class="course-card">
-            <div class="course-icon course-icon-amber" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 10-12h-7l0 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <article class="course-card reveal">
+            <div class="course-card__top">
+              <div class="course-icon course-icon--amber" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 10-12h-7L13 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="course-level">Intermediate · 8 weeks</span>
             </div>
-            <p class="course-tag">Intermediate</p>
             <h3 class="course-title">JavaScript Mastery</h3>
-            <p class="course-desc">Go beyond the basics and build interactive web applications. Understand the language deeply and write clean, confident code.</p>
-            <ul class="course-meta">
-              <li><span class="meta-label">Level:</span> Intermediate</li>
-              <li><span class="meta-label">Format:</span> Project-based</li>
-              <li><span class="meta-label">Outcome:</span> Interactive web apps</li>
+            <p class="course-desc">Move beyond copy-paste. Understand closures, async code, the DOM and APIs by building interactive applications that hold up.</p>
+            <ul class="course-list">
+              <li>Modern JavaScript &amp; async patterns</li>
+              <li>3 interactive app projects</li>
+              <li>Mentor feedback on every build</li>
             </ul>
-            <div class="course-footer">
-              <span class="course-price">$59</span>
-              <a class="btn btn-secondary" href="#enroll" data-course="JavaScript Mastery">Enroll</a>
+            <div class="course-card__footer">
+              <div class="price"><span class="price__amount">$59</span><span class="price__note">one-time</span></div>
+              <a class="btn btn-secondary btn-sm" href="#enroll" data-course="JavaScript Mastery">Enroll</a>
             </div>
           </article>
         </div>
+
+        <div class="includes reveal">
+          <div class="includes__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Mentor feedback</span>
+          </div>
+          <div class="includes__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v12H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M2 21h20M9 9l-2 2 2 2M15 9l2 2-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Portfolio projects</span>
+          </div>
+          <div class="includes__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Lifetime access</span>
+          </div>
+          <div class="includes__item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 13.5L7 22l5-2.5L17 22l-1.5-8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Certificate of completion</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Why Us -->
-    <section class="section section-alt" id="why-us" aria-labelledby="why-heading">
-      <div class="container">
-        <div class="why-grid">
-          <div class="why-copy">
-            <p class="eyebrow">Why Freestyle Forum</p>
-            <h2 id="why-heading">A better way to learn how to code</h2>
-            <p class="section-lead">We focus on what actually matters: understanding the fundamentals, building real projects, and gaining the confidence to create on your own.</p>
-            <a class="btn btn-primary" href="#enroll">Start Learning</a>
+    <!-- Why us -->
+    <section class="section section--panel" id="why-us" aria-labelledby="why-heading">
+      <div class="container why-grid">
+        <div class="why-copy reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Why Freestyle Forum</p>
+          <h2 id="why-heading">A course that respects your time — and your curiosity.</h2>
+          <p class="section-lead">No forty-hour video dumps. Each week gives you one focused idea, a build to apply it, and a mentor who tells you exactly what to fix next.</p>
+          <div class="why-actions">
+            <a class="btn btn-primary" href="#courses">Start with a course</a>
+            <a class="btn btn-ghost" href="#mentors">Meet the mentors</a>
           </div>
-          <div class="features-list">
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Clear, structured lessons</h3>
-                <p class="feature-text">No fluff. Each lesson builds on the last so you always know what to learn next.</p>
-              </div>
+        </div>
+
+        <div class="why-list">
+          <div class="why-item reveal">
+            <span class="why-num">01</span>
+            <div>
+              <h3>Learn by shipping</h3>
+              <p>Every module ends with something real: a page, a script, an app. You leave with work you can show, not just notes you can reread.</p>
             </div>
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4 4 0 00-5.66 5.66L3 18l3 3 6.04-6.04a4 4 0 005.66-5.66l-3 3-2.7-2.7 3-3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Learn by building</h3>
-                <p class="feature-text">Apply what you learn through hands-on projects that strengthen your skills and your portfolio.</p>
-              </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-num">02</span>
+            <div>
+              <h3>Feedback that names the fix</h3>
+              <p>Reviews are specific and kind. Expect comments on naming, structure and edge cases — the details that separate working code from good code.</p>
             </div>
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20v-6M7 20V10M17 20V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Built for real progress</h3>
-                <p class="feature-text">Go from "I don't know where to start" to writing real code with confidence.</p>
-              </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-num">03</span>
+            <div>
+              <h3>Math where it matters</h3>
+              <p>Discrete math, complexity and proof habits are woven in only where they clarify the programming. Optional notes go deeper when you are curious.</p>
             </div>
-            <div class="feature">
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 8h2a2 2 0 010 4h-2M3 8h14v5a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div>
-                <h3 class="feature-title">Friendly for beginners</h3>
-                <p class="feature-text">No prior experience needed. We explain concepts in plain language and guide you step by step.</p>
-              </div>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-num">04</span>
+            <div>
+              <h3>A pace that sticks</h3>
+              <p>Short lessons and spaced practice keep momentum alive around a full-time life. You can pause, return, and keep lifetime access.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how-it-works" aria-labelledby="how-heading">
+    <!-- Mentors -->
+    <section class="section" id="mentors" aria-labelledby="mentors-heading">
       <div class="container">
-        <div class="section-head section-head-center">
-          <p class="eyebrow">How It Works</p>
-          <h2 id="how-heading">Start learning in 3 simple steps</h2>
-          <p class="section-lead">Getting started is easy. Pick a course, follow the lessons, and build something real.</p>
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Mentors</p>
+            <h2 id="mentors-heading">Learn with people who build.</h2>
+          </div>
+          <p class="section-lead">Practitioners and teachers who review your code, answer questions in office hours, and care about the craft — not just the checklist.</p>
         </div>
-        <div class="steps-grid">
-          <div class="step">
-            <div class="step-num">1</div>
-            <h3 class="step-title">Choose your course</h3>
-            <p class="step-text">Pick the track that matches your goal, whether it's web development, Python, or JavaScript.</p>
+
+        <div class="mentors-grid">
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--blue" aria-hidden="true">AR</span>
+              <div>
+                <h3 class="mentor-name">Dr. Ayaan Rahman</h3>
+                <p class="mentor-role">Lead Instructor · Web Engineering</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Full-stack engineer and educator who makes JavaScript click. Ten years shipping production products, now teaching the patterns that last.</p>
+            <ul class="tag-list" aria-label="Ayaan's specialties">
+              <li>JavaScript</li><li>React</li><li>System design</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Office hours · Tue</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Ayaan">Intro call</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--green" aria-hidden="true">PN</span>
+              <div>
+                <h3 class="mentor-name">Priya Nair</h3>
+                <p class="mentor-role">Mentor · Python &amp; Automation</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Automation engineer who teaches Python through real scripts: messy spreadsheets, slow reports, and the small tools that give your week back.</p>
+            <ul class="tag-list" aria-label="Priya's specialties">
+              <li>Python</li><li>Data</li><li>Automation</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Office hours · Wed</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Priya">Intro call</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--amber" aria-hidden="true">MF</span>
+              <div>
+                <h3 class="mentor-name">Marcus Feld</h3>
+                <p class="mentor-role">Mentor · Frontend &amp; Design Systems</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Design engineer obsessed with fast, accessible interfaces. Teaches CSS architecture that survives real content and real teammates.</p>
+            <ul class="tag-list" aria-label="Marcus's specialties">
+              <li>CSS</li><li>Accessibility</li><li>Design systems</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Office hours · Thu</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Marcus">Intro call</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--violet" aria-hidden="true">EV</span>
+              <div>
+                <h3 class="mentor-name">Dr. Elena Voss</h3>
+                <p class="mentor-role">Mentor · Discrete Maths &amp; Algorithms</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Mathematician who teaches the theory behind good software: proofs, graphs and complexity, with a soft spot for elegant counterexamples.</p>
+            <ul class="tag-list" aria-label="Elena's specialties">
+              <li>Discrete maths</li><li>Algorithms</li><li>Proofs</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Math circle · Thu</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Elena">Intro call</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--cyan" aria-hidden="true">DO</span>
+              <div>
+                <h3 class="mentor-name">Daniel Okafor</h3>
+                <p class="mentor-role">Mentor · Backend &amp; Cloud</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Backend engineer covering APIs, databases and deployment. Loves turning a local project into a service that stays up on a Friday night.</p>
+            <ul class="tag-list" aria-label="Daniel's specialties">
+              <li>APIs</li><li>Databases</li><li>Cloud</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Office hours · Fri</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Daniel">Intro call</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="mentor-card__head">
+              <span class="avatar avatar--lg avatar--rose" aria-hidden="true">SM</span>
+              <div>
+                <h3 class="mentor-name">Sofia Marchetti</h3>
+                <p class="mentor-role">Mentor · Portfolio &amp; Career</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Helps learners turn course projects into a portfolio that tells a story — and into interview answers that sound like a person, not a template.</p>
+            <ul class="tag-list" aria-label="Sofia's specialties">
+              <li>Portfolio</li><li>Interviews</li><li>Career</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Office hours · Mon</span>
+              <a class="link-arrow" href="mailto:hello@freestyleforum.com?subject=Intro%20call%20with%20Sofia">Intro call</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="mentors-note reveal">We are always looking for thoughtful mentors. If that sounds like you, write to <a class="inline-link" href="mailto:hello@freestyleforum.com?subject=Becoming%20a%20mentor">hello@freestyleforum.com</a>.</p>
+      </div>
+    </section>
+
+    <!-- Math notes -->
+    <section class="section section--panel" id="notes" aria-labelledby="notes-heading">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Math notes</p>
+            <h2 id="notes-heading">Conjectures worth losing sleep over.</h2>
           </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <h3 class="step-title">Learn with practice</h3>
-            <p class="step-text">Follow clear lessons and build along the way so the concepts actually stick.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <h3 class="step-title">Build real projects</h3>
-            <p class="step-text">Finish with projects you can be proud of and skills you can use in the real world.</p>
-          </div>
+          <p class="section-lead">Short essays on the open questions that shape computer science — written for programmers, not exam halls. Free to read, no sign-up.</p>
+        </div>
+
+        <div class="notes-grid">
+          <a class="note-card reveal" href="articles.html#collatz">
+            <div class="note-card__meta">
+              <span class="tag">Number theory</span>
+              <span class="note-time">7 min read</span>
+            </div>
+            <h3>The Collatz Conjecture: a two-line rule with no proof</h3>
+            <p>Halve if even, triple and add one if odd. Nearly a century later, nobody can prove every number eventually reaches one.</p>
+            <span class="note-card__link">Read the note <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="note-card reveal" href="articles.html#goldbach">
+            <div class="note-card__meta">
+              <span class="tag">Number theory</span>
+              <span class="note-time">6 min read</span>
+            </div>
+            <h3>Goldbach's Conjecture: the oldest promise about even numbers</h3>
+            <p>Every even number after two is the sum of two primes. We have checked unimaginably far — and still cannot say why.</p>
+            <span class="note-card__link">Read the note <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="note-card reveal" href="articles.html#p-vs-np">
+            <div class="note-card__meta">
+              <span class="tag">Complexity</span>
+              <span class="note-time">8 min read</span>
+            </div>
+            <h3>P vs NP: the question that decides what computers can do</h3>
+            <p>Checking an answer is easy; finding one may not be. A million-dollar question sits underneath every hard problem you will meet.</p>
+            <span class="note-card__link">Read the note <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="note-card reveal" href="articles.html#riemann">
+            <div class="note-card__meta">
+              <span class="tag">Analysis</span>
+              <span class="note-time">9 min read</span>
+            </div>
+            <h3>The Riemann Hypothesis, without the tears</h3>
+            <p>Why the primes seem to follow a hidden melody, and what a strange function in the complex plane has to do with your next encryption key.</p>
+            <span class="note-card__link">Read the note <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+
+        <div class="notes-cta reveal">
+          <a class="btn btn-secondary" href="articles.html">Browse all math notes</a>
+          <span class="notes-cta__hint">New notes added monthly · Written by our mentors</span>
         </div>
       </div>
     </section>
 
     <!-- Testimonials -->
-    <section class="section section-alt" id="testimonials" aria-labelledby="testimonials-heading">
+    <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
       <div class="container">
-        <div class="section-head section-head-center">
-          <p class="eyebrow">What Learners Say</p>
-          <h2 id="testimonials-heading">Built for learners like you</h2>
-          <p class="section-lead">Hear from people who started their coding journey with Freestyle Forum.</p>
+        <div class="section-head section-head--center reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Learners</p>
+          <h2 id="testimonials-heading">Small course. Real momentum.</h2>
+          <p class="section-lead">A few notes from people who started exactly where you are now.</p>
         </div>
+
         <div class="testimonials-grid">
-          <figure class="testimonial">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote class="testimonial-quote">"The lessons were clear and easy to follow. I went from knowing nothing about HTML to building my own page in a week."</blockquote>
-            <figcaption class="testimonial-author">
-              <span class="author-avatar" aria-hidden="true">A</span>
-              <span>
-                <span class="author-name">Alex R.</span>
-                <span class="author-role">Web Development student</span>
-              </span>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“The lessons were short enough to finish after work, and the reviews caught habits I did not know I had. My portfolio finally looks intentional.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--blue" aria-hidden="true">AR</span>
+              <span><strong>Alex R.</strong><span class="author-role">Web Development</span></span>
             </figcaption>
           </figure>
-          <figure class="testimonial">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote class="testimonial-quote">"I loved the project-based approach. Instead of just watching, I was actually writing code and understanding why it works."</blockquote>
-            <figcaption class="testimonial-author">
-              <span class="author-avatar author-avatar-green" aria-hidden="true">S</span>
-              <span>
-                <span class="author-name">Sara M.</span>
-                <span class="author-role">Python student</span>
-              </span>
+
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“I came for Python and stayed for the math circle. Understanding why an algorithm is slow changed how I write code more than any framework did.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--green" aria-hidden="true">SM</span>
+              <span><strong>Sara M.</strong><span class="author-role">Python Programming</span></span>
             </figcaption>
           </figure>
-          <figure class="testimonial">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <blockquote class="testimonial-quote">"Perfect for beginners. The pace was comfortable and the explanations made tricky concepts feel simple."</blockquote>
-            <figcaption class="testimonial-author">
-              <span class="author-avatar author-avatar-amber" aria-hidden="true">J</span>
-              <span>
-                <span class="author-name">Jordan T.</span>
-                <span class="author-role">JavaScript student</span>
-              </span>
+
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Nobody handed me answers. They asked better questions until my own solution worked. That is the difference between a tutorial and a mentor.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--violet" aria-hidden="true">JT</span>
+              <span><strong>Jordan T.</strong><span class="author-role">JavaScript Mastery</span></span>
             </figcaption>
           </figure>
         </div>
@@ -369,93 +614,103 @@
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
+    <section class="section section--panel" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-layout">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-heading">Frequently asked questions</h2>
-          <p class="section-lead">A few quick answers before you get started.</p>
+        <div class="section-head reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> FAQ</p>
+          <h2 id="faq-heading">Questions, answered plainly.</h2>
+          <p class="section-lead">Still unsure? Write to <a class="inline-link" href="mailto:hello@freestyleforum.com">hello@freestyleforum.com</a> and a human will reply.</p>
         </div>
+
         <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-question">Do I need any prior experience?</summary>
-            <div class="faq-answer">
-              <p>No. Our beginner courses start from the very basics. If you can use a computer and are willing to learn, you're ready to start.</p>
-            </div>
+          <details class="faq-item reveal">
+            <summary>Do I need prior coding experience?</summary>
+            <div class="faq-answer"><p>No. Web Development Fundamentals and Python Programming start from zero. If you can use a computer and are willing to practice a few hours a week, you are ready.</p></div>
           </details>
-          <details class="faq-item">
-            <summary class="faq-question">What do I need to get started?</summary>
-            <div class="faq-answer">
-              <p>Just a computer and an internet connection. We'll guide you through setting up any free tools you need during the course.</p>
-            </div>
+          <details class="faq-item reveal">
+            <summary>How much time should I set aside each week?</summary>
+            <div class="faq-answer"><p>Plan for four to six hours a week: short lessons, one build, and a mentor review. The courses are self-paced, so you can move faster or slower.</p></div>
           </details>
-          <details class="faq-item">
-            <summary class="faq-question">Are the courses project-based?</summary>
-            <div class="faq-answer">
-              <p>Yes. Every course is built around hands-on practice so you learn by doing, not just watching or reading.</p>
-            </div>
+          <details class="faq-item reveal">
+            <summary>Do I need a strong maths background?</summary>
+            <div class="faq-answer"><p>No. Programming courses assume no advanced maths. Our free math notes are optional reading for the curious and are written in plain language.</p></div>
           </details>
-          <details class="faq-item">
-            <summary class="faq-question">How do I enroll?</summary>
-            <div class="faq-answer">
-              <p>Fill out the enrollment form below with your name, email, and the course you're interested in. We'll get back to you with the next steps.</p>
-            </div>
+          <details class="faq-item reveal">
+            <summary>How does mentor feedback work?</summary>
+            <div class="faq-answer"><p>You submit each project through the course workspace. A mentor reviews your code and leaves line-specific comments within 48 hours, and you can join weekly office hours for live questions.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What happens after I request enrollment?</summary>
+            <div class="faq-answer"><p>We reply within one business day with payment details and your start date. Every course includes lifetime access and a 14-day refund window.</p></div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Enroll / CTA -->
-    <section class="section enroll-section" id="enroll" aria-labelledby="enroll-heading">
+    <!-- Enroll -->
+    <section class="section enroll" id="enroll" aria-labelledby="enroll-heading">
       <div class="container enroll-grid">
-        <div class="enroll-copy">
-          <p class="eyebrow">Get Started</p>
-          <h2 id="enroll-heading">Ready to start your coding journey?</h2>
-          <p class="section-lead">Enroll today and take the first step toward building real programming skills. Leave your details and we'll reach out with everything you need to begin.</p>
+        <div class="enroll-copy reveal">
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Enrollment</p>
+          <h2 id="enroll-heading">Start building this week.</h2>
+          <p class="section-lead">Tell us where you want to go. We will reply within one business day with the next cohort, payment details and a suggested first project.</p>
+
           <ul class="enroll-points">
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Beginner-friendly, step by step</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>One-time payment · lifetime access</span>
             </li>
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Practical projects you can show off</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>14-day refund window, no interrogation</span>
             </li>
             <li>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Learn skills that actually matter</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>A real mentor, not a chatbot</span>
             </li>
           </ul>
-          <p class="enroll-contact-note">Prefer email? Reach us at <a class="inline-link" href="mailto:hello@freestyleforum.com">hello@freestyleforum.com</a></p>
+
+          <div class="enroll-contact">
+            <img src="assets/logo-emblem.png" alt="" width="44" height="39" aria-hidden="true">
+            <div>
+              <p class="enroll-contact__title">Prefer email?</p>
+              <a class="inline-link" href="mailto:hello@freestyleforum.com">hello@freestyleforum.com</a>
+            </div>
+          </div>
         </div>
 
-        <div class="enroll-form-card">
+        <div class="enroll-form-card reveal">
           <form class="enroll-form" id="enroll-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="name">Full name</label>
-              <input class="form-input" type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Full name</label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </div>
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="email">Email address</label>
-              <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="course">Course you're interested in</label>
+              <label class="form-label" for="course">Course you are interested in</label>
               <select class="form-input" id="course" name="course" required>
                 <option value="" disabled selected>Select a course</option>
-                <option value="Web Development Fundamentals">Web Development Fundamentals</option>
-                <option value="Python Programming">Python Programming</option>
-                <option value="JavaScript Mastery">JavaScript Mastery</option>
-                <option value="Not sure yet">Not sure yet</option>
+                <option value="Web Development Fundamentals">Web Development Fundamentals — $49</option>
+                <option value="Python Programming">Python Programming — $59</option>
+                <option value="JavaScript Mastery">JavaScript Mastery — $59</option>
+                <option value="Not sure yet">Not sure yet — help me choose</option>
               </select>
             </div>
+
             <div class="form-group">
-              <label class="form-label" for="message">Message <span class="label-optional">(optional)</span></label>
-              <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Tell us about your goal..."></textarea>
+              <label class="form-label" for="message">Your goal <span class="label-optional">(optional)</span></label>
+              <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="What would you like to build? Any experience so far?"></textarea>
             </div>
-            <button class="btn btn-primary btn-full" type="submit">Request Enrollment</button>
+
+            <button class="btn btn-primary btn-full" type="submit">Request enrollment</button>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-            <p class="form-disclaimer">By submitting, you agree to be contacted about this course. No spam.</p>
+            <p class="form-disclaimer">By submitting, you agree to be contacted about your course. We never share your details. No spam, ever.</p>
           </form>
         </div>
       </div>
@@ -466,39 +721,50 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#home" aria-label="Freestyle Forum home">
-          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
-          <span class="brand-name">Freestyle <span class="brand-accent">Forum</span></span>
+        <a class="brand" href="index.html" aria-label="Freestyle Forum home">
+          <img class="brand-logo" src="assets/logo-emblem.png" alt="" width="36" height="32">
+          <span class="brand-text">Freestyle<span class="brand-text-accent">Forum</span></span>
         </a>
-        <p class="footer-tagline">Practical programming courses that help you learn, build, and grow.</p>
+        <p class="footer-tagline">Project-based programming courses with mentor feedback, plus free notes on the mathematics behind the code.</p>
+        <a class="footer-github" href="https://github.com/nightwatchman17/freestyleforum" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg>
+          <span>View this project on GitHub</span>
+        </a>
       </div>
+
       <div class="footer-col">
         <h3 class="footer-heading">Courses</h3>
         <ul class="footer-links">
           <li><a href="#courses">Web Development</a></li>
           <li><a href="#courses">Python Programming</a></li>
           <li><a href="#courses">JavaScript Mastery</a></li>
+          <li><a href="#enroll">All prices</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
-        <h3 class="footer-heading">Company</h3>
+        <h3 class="footer-heading">Explore</h3>
         <ul class="footer-links">
-          <li><a href="#why-us">Why Us</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#mentors">Mentors</a></li>
+          <li><a href="articles.html">Math notes</a></li>
+          <li><a href="#why-us">Why us</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
+
       <div class="footer-col">
         <h3 class="footer-heading">Contact</h3>
         <ul class="footer-links">
           <li><a href="mailto:hello@freestyleforum.com">hello@freestyleforum.com</a></li>
           <li><a href="#enroll">Enroll now</a></li>
+          <li><a href="https://github.com/nightwatchman17/freestyleforum" target="_blank" rel="noopener">GitHub repository</a></li>
         </ul>
       </div>
     </div>
+
     <div class="container footer-bottom">
-      <p class="footer-copy">&copy; <span id="footer-year"></span> Freestyle Forum. All rights reserved.</p>
-      <p class="footer-note">Made for learners who love to build.</p>
+      <p>© <span id="footer-year">2026</span> Freestyle Forum. All rights reserved.</p>
+      <p>Built for people who like to know <em>why</em>.</p>
     </div>
   </footer>
 

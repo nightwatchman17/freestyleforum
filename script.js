@@ -1,16 +1,34 @@
 /**
- * Freestyle Forum - small interactions
- * - Mobile nav toggle
- * - Course preselect from "Enroll" buttons
- * - Enrollment form mailto fallback
- * - Footer year
+ * Freestyle Forum — site interactions
+ * Mobile navigation, scroll effects, reveal animations, counters,
+ * course pre-selection, enrollment form (mailto), article table of contents.
  */
 (function () {
   'use strict';
 
-  // Mobile navigation
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------------------------------------------------------- Header */
+  var header = document.getElementById('site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ------------------------------------------------------------ Mobile nav */
   var toggle = document.getElementById('nav-toggle');
-  var nav = document.getElementById('main-nav');
+  var nav = document.getElementById('site-nav');
+
+  function closeNav() {
+    if (!nav || !toggle) return;
+    nav.classList.remove('is-open');
+    toggle.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
 
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
@@ -20,45 +38,153 @@
       toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
-    // Close menu when a nav link is clicked (mobile)
-    nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        toggle.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open menu');
-      });
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeNav);
     });
 
-    // Reset nav state when resizing to desktop
-    var mq = window.matchMedia('(min-width: 861px)');
-    function handleResize(e) {
-      if (e.matches) {
-        nav.classList.remove('is-open');
-        toggle.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open menu');
-      }
-    }
-    if (mq.addEventListener) {
-      mq.addEventListener('change', handleResize);
-    } else if (mq.addListener) {
-      mq.addListener(handleResize);
-    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (nav.contains(e.target) || toggle.contains(e.target)) return;
+      closeNav();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeNav();
+    });
   }
 
-  // Preselect course when an enroll button on a card is clicked
-  var courseSelect = document.getElementById('course');
-  document.querySelectorAll('[data-course]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var course = btn.getAttribute('data-course');
-      if (courseSelect && course) {
-        courseSelect.value = course;
+  /* ------------------------------------------------------- Reveal on scroll */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  // Subtle stagger for card grids
+  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list'].forEach(function (sel) {
+    var group = document.querySelector(sel);
+    if (!group) return;
+    Array.prototype.slice.call(group.children).forEach(function (child, i) {
+      if (child.classList.contains('reveal')) {
+        child.style.transitionDelay = (i * 70) + 'ms';
       }
     });
   });
 
-  // Enrollment form: simple validation + mailto fallback
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ------------------------------------------------------- Counter animation */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (isNaN(target)) return;
+    if (reduceMotion) {
+      el.textContent = target + suffix;
+      return;
+    }
+    var start = null;
+    var duration = 1100;
+
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (progress < 1) window.requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
+  if (counters.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      counters.forEach(function (el) {
+        el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || '');
+      });
+    } else {
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { counterObserver.observe(el); });
+    }
+  }
+
+  /* --------------------------------------------------------------- Scrollspy */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var linkById = {};
+    navLinks.forEach(function (link) {
+      linkById[link.getAttribute('href').slice(1)] = link;
+    });
+
+    var spySections = Object.keys(linkById)
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+
+    if (spySections.length) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(function (link) { link.classList.remove('is-active'); });
+          var link = linkById[entry.target.id];
+          if (link) link.classList.add('is-active');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+      spySections.forEach(function (section) { spy.observe(section); });
+    }
+  }
+
+  /* ------------------------------------------- Article table of contents */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc__list a'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var articles = tocLinks
+      .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+      .filter(Boolean);
+
+    var tocObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach(function (link) { link.classList.remove('is-active'); });
+        var active = tocLinks.find(function (link) {
+          return link.getAttribute('href') === '#' + entry.target.id;
+        });
+        if (active) active.classList.add('is-active');
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+    articles.forEach(function (article) { tocObserver.observe(article); });
+  }
+
+  /* ------------------------------------------------- Course pre-selection */
+  var courseSelect = document.getElementById('course');
+  document.querySelectorAll('[data-course]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var course = btn.getAttribute('data-course');
+      if (courseSelect && course) courseSelect.value = course;
+    });
+  });
+
+  /* --------------------------------------------------- Enrollment form */
   var form = document.getElementById('enroll-form');
   var note = document.getElementById('form-note');
 
@@ -89,12 +215,12 @@
         return;
       }
       if (!course) {
-        showNote('Please select a course.', 'error');
+        showNote('Please choose a course — or “Not sure yet”.', 'error');
         document.getElementById('course').focus();
         return;
       }
 
-      var subject = 'Course Enrollment: ' + course;
+      var subject = 'Course enrollment: ' + course;
       var body = [
         'Hi Freestyle Forum,',
         '',
@@ -102,7 +228,7 @@
         '',
         'Name: ' + name,
         'Email: ' + email,
-        message ? 'Message: ' + message : '',
+        message ? 'Goal: ' + message : '',
         '',
         'Thanks!'
       ].filter(Boolean).join('\n');
@@ -111,18 +237,15 @@
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);
 
-      showNote('Opening your email app to complete your enrollment request...', 'success');
+      showNote('Opening your email app to complete the request…', 'success');
 
-      // Small delay so the user sees the message
       window.setTimeout(function () {
         window.location.href = mailto;
       }, 250);
     });
   }
 
-  // Footer year
+  /* ------------------------------------------------------------ Footer year */
   var yearEl = document.getElementById('footer-year');
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
