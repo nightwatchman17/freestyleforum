@@ -1,5 +1,6 @@
 import React from "react"
 import Container from "../layout/Container"
+import { colors } from "../../config/theme"
 
 type CTASectionProps = {
   className?: string
@@ -9,7 +10,7 @@ const CTASection: React.FC<CTASectionProps> = ({ className }) => {
   return (
     <section
       className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden ${className}"
-      style={{ background: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)" }}
+      style={{ background: `linear-gradient(135deg, ${colors.secondaryBg} 0%, ${colors.border} 100%)` }}
     >
       <div className="max-w-3xl mx-auto text-center px-4">
         <div className="bg-white rounded-2xl p-8 md:p-12 max-w-md mx-auto">
