@@ -35,7 +35,7 @@ The site is deliberately not a course catalogue. There are no prices, no checkou
   - Contest & Team Practice
 - **What every track includes** — free access, weekly problem sets, live sessions and mentor feedback
 - **Why Freestyle Forum** — practice with purpose, feedback that teaches, math and code together, a community that shows up
-- **Mentors** — six profiles covering algorithms, number theory, geometry, combinatorics, data structures and contest strategy
+- **Mentors** — Mahmud Hasan, Asia West finalist and three-time ICPC Dhaka Regional finalist, and a Codeforces Specialist
 - **Math notes** — previews of four essays linking to the full articles page
 - **Community notes** — three short quotes from students and competitors
 - **FAQ** — five common questions, marked up with `FAQPage` structured data
@@ -82,6 +82,8 @@ The page includes a sticky table of contents, reading times, bylines, code examp
 │   ├── logo-emblem.png       # white emblem, transparent background
 │   ├── logo-full.png         # full stacked lockup, transparent background
 │   ├── logo-source.png       # original uploaded logo
+│   ├── mentor-mahmud.jpg     # mentor avatar, cropped and optimised
+│   ├── mentor-mahmud-source.png # original uploaded mentor photo
 │   ├── og-image.png          # 1200×630 social preview
 │   └── world-map.svg         # dotted world map background
 ├── articles.html             # math notes / conjectures
@@ -129,7 +131,7 @@ Visit <http://localhost:8000>.
 Before promoting the site, update these placeholders:
 
 - **Email:** `hello@freestyleforum.com` in `index.html`, `articles.html` and `script.js`
-- **Mentors:** names, roles, bios, specialties and session times in the Mentors section
+- **Mentor profile:** name, role, bio, achievements, session label and photo in the Mentors section (replace `assets/mentor-mahmud.jpg` and its source)
 - **Training tracks:** titles, descriptions and weekly formats (update the `Course` JSON-LD too)
 - **Community notes:** replace with real quotes once available
 - **Canonical/OG/sitemap URLs:** only if you move to a custom domain
