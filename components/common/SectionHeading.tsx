@@ -14,9 +14,9 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
   const tag = level === 1 ? "h1" : level === 2 ? "h2" : "h3"
 
   return (
-    <h2 className={`text-xl font-semibold text-primaryText mb-4 ${className}`}>
+    <{tag} className={`text-xl font-semibold text-primaryText mb-4 ${className}`}>
       {children}
-    </h2>
+    </{tag}>
   )
 }
 
