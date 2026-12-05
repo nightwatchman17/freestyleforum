@@ -1,5 +1,5 @@
 import React from "react"
-import { Container } from "../layout/Container"
+import Container from "../layout/Container"
 import { Badge } from "../common/Badge"
 import { SectionHeading } from "../common/SectionHeading"
 

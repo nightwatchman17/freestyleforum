@@ -1,5 +1,5 @@
 import React from "react"
-import { Container } from "../layout/Container"
+import Container from "../layout/Container"
 import { SectionHeading } from "../common/SectionHeading"
 
 type LearningJourneySectionProps = {
