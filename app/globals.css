@@ -1,3 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Custom freestyleforum design tokens */
+:root {
+  --ff-sans: "Inter", "system-ui", "sans-serif";
+  --fc-silent: #64748B;
+  --fc-primary: #0F172A;
+  --bc-body: #F8FAFC;
+  --bc-surface: #F1F5F9;
+  --bc-border: #E2E8F0;
+}
