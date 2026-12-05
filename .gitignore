@@ -1,4 +1,48 @@
+# Dependencies
 node_modules
+
+# Next.js build output
 .next
-*.log
-env
+out
+
+# Environment variables
+.env*.local
+
+# Turbopack outputs
+.turbo
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# IDE / Editor
+.vscode/
+.vim/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+*.pid
+*.service
+
+# Production builds
+.next/standalone
+
+# Next.js specific
+/.next/
+/.next/cache/
+/next/*.png
+
+# Git
+/.git/
+
+# npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
