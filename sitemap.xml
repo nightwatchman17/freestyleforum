@@ -2,13 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nightwatchman17.github.io/freestyleforum/</loc>
-    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://nightwatchman17.github.io/freestyleforum/articles.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://nightwatchman17.github.io/freestyleforum/training.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nightwatchman17.github.io/freestyleforum/mentors.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nightwatchman17.github.io/freestyleforum/math-notes.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nightwatchman17.github.io/freestyleforum/why-us.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightwatchman17.github.io/freestyleforum/faq.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nightwatchman17.github.io/freestyleforum/join.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

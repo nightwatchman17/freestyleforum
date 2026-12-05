@@ -26,25 +26,17 @@ The site is deliberately not a course catalogue. There are no prices, no checkou
 
 ## What's Included
 
-### Home page (`index.html`)
+Separate, clean pages (each nav button opens its own page):
 
-- **Hero** with a dotted world-map background, a fast-power code window and key community stats
-- **Training tracks** — three free paths:
-  - Competitive Programming Foundations
-  - Math Olympiad Problem Solving
-  - Contest & Team Practice
-- **What every track includes** — free access, weekly problem sets, live sessions and mentor feedback
-- **Why Freestyle Forum** — practice with purpose, feedback that teaches, math and code together, a community that shows up
-- **Mentors** — Mahmud Hasan, Asia West finalist and three-time ICPC Dhaka Regional finalist, and a Codeforces Specialist
-- **Math notes** — previews of four essays linking to the full articles page
-- **Community notes** — three short quotes from students and competitors
-- **FAQ** — five common questions, marked up with `FAQPage` structured data
-- **Join form** — track pre-selection, client-side validation and a `mailto:` handoff
-- **Footer** — full navigation, contact details and GitHub link
+- **Home** (`index.html`) — hero, community stats, and quick links to every section
+- **Training** (`training.html`) — three free tracks: Competitive Programming Foundations, Math Olympiad Problem Solving, Contest & Team Practice
+- **Mentors** (`mentors.html`) — Mahmud Hasan (Asia West finalist, three-time ICPC Dhaka Regional finalist, Codeforces Specialist)
+- **Math notes** (`math-notes.html`) — four original long-form essays
+- **Why us** (`why-us.html`) — the community philosophy and testimonials
+- **FAQ** (`faq.html`) — common questions (FAQ schema-ready content)
+- **Join** (`join.html`) — free join form with track pre-selection and mailto handoff
 
-### Math notes page (`articles.html`)
-
-Four original, long-form essays:
+### Math notes essays
 
 1. **The Collatz Conjecture** — a two-line rule with no proof (number theory)
 2. **Goldbach's Conjecture** — the oldest promise about even numbers (number theory)
@@ -55,12 +47,12 @@ The page includes a sticky table of contents, reading times, bylines, code examp
 
 ## Design
 
-- **Dark, meaningful theme** — near-black navy surfaces, layered depth and restrained cyan/indigo accents
-- **Dotted world map** — generated from Natural Earth public-domain land data and set at low opacity behind the page
+- **Lighter, professional dark-slate theme** — clean layered surfaces, restrained cyan/indigo accents, and strong readability
+- **Dotted world map** — generated from Natural Earth public-domain land data, made clearly visible behind the page
+- **Separate pages per section** — focused navigation with active states
 - **Professional typography** — Space Grotesk for headings, Inter for body copy
-- **Motion with restraint** — scroll reveals, floating cards and animated counters; all disabled under `prefers-reduced-motion`
-- **Responsive** — desktop, tablet and mobile layouts, with an accessible mobile menu
-- **Accessible** — skip link, visible focus styles, semantic landmarks, labelled forms, `aria-*` attributes and high-contrast text
+- **Motion with restraint** — scroll reveals and animated counters; disabled under `prefers-reduced-motion`
+- **Responsive & accessible** — mobile menu, skip link, focus styles, semantic landmarks, labelled forms
 
 ## SEO
 
