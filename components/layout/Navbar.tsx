@@ -2,7 +2,6 @@ import React from "react"
 import Logo from "./Logo"
 import Container from "./Container"
 import { navigation } from "../../config/navigation"
-import { Badge } from "../common/Badge"
 
 type NavbarProps = {
   className?: string
@@ -34,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ className }) => {
           </div>
           
           <div className="flex items-center gap-4">
-            <Badge>Free</Badge>
+            
             <a href="/login" className="text-primaryBlue hover:text-deepBlue transition-colors font-medium">
               Login
             </a>
