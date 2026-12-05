@@ -1,7 +1,7 @@
 /**
  * Freestyle Forum — site interactions
  * Mobile navigation, scroll effects, reveal animations, counters,
- * course pre-selection, enrollment form (mailto), article table of contents.
+ * track pre-selection, join form (mailto), article table of contents.
  */
 (function () {
   'use strict';
@@ -175,17 +175,17 @@
     articles.forEach(function (article) { tocObserver.observe(article); });
   }
 
-  /* ------------------------------------------------- Course pre-selection */
-  var courseSelect = document.getElementById('course');
-  document.querySelectorAll('[data-course]').forEach(function (btn) {
+  /* -------------------------------------------------- Track pre-selection */
+  var trackSelect = document.getElementById('track');
+  document.querySelectorAll('[data-track]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var course = btn.getAttribute('data-course');
-      if (courseSelect && course) courseSelect.value = course;
+      var track = btn.getAttribute('data-track');
+      if (trackSelect && track) trackSelect.value = track;
     });
   });
 
-  /* --------------------------------------------------- Enrollment form */
-  var form = document.getElementById('enroll-form');
+  /* ---------------------------------------------------- Join the forum form */
+  var form = document.getElementById('join-form');
   var note = document.getElementById('form-note');
 
   function showNote(message, type) {
@@ -201,7 +201,7 @@
 
       var name = (document.getElementById('name').value || '').trim();
       var email = (document.getElementById('email').value || '').trim();
-      var course = (document.getElementById('course').value || '').trim();
+      var track = (document.getElementById('track').value || '').trim();
       var message = (document.getElementById('message').value || '').trim();
 
       if (!name) {
@@ -214,21 +214,21 @@
         document.getElementById('email').focus();
         return;
       }
-      if (!course) {
-        showNote('Please choose a course — or “Not sure yet”.', 'error');
-        document.getElementById('course').focus();
+      if (!track) {
+        showNote('Please choose a track — or “Other olympiad / not sure”.', 'error');
+        document.getElementById('track').focus();
         return;
       }
 
-      var subject = 'Course enrollment: ' + course;
+      var subject = 'Training request: ' + track;
       var body = [
         'Hi Freestyle Forum,',
         '',
-        'I would like to enroll in: ' + course,
+        'I would like to join the track: ' + track,
         '',
         'Name: ' + name,
         'Email: ' + email,
-        message ? 'Goal: ' + message : '',
+        message ? 'Preparing for: ' + message : '',
         '',
         'Thanks!'
       ].filter(Boolean).join('\n');
@@ -237,7 +237,7 @@
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);
 
-      showNote('Opening your email app to complete the request…', 'success');
+      showNote('Opening your email app to send your request…', 'success');
 
       window.setTimeout(function () {
         window.location.href = mailto;
