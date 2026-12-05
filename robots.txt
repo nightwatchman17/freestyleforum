@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nightwatchman17.github.io/freestyleforum/sitemap.xml
