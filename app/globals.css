@@ -7,3 +7,8 @@
   --bc-surface: #F1F5F9;
   --bc-border: #E2E8F0;
 }
+
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
