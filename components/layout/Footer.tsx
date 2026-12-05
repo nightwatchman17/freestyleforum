@@ -31,6 +31,12 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
               <li>
                 <a href="/problem-solving" className="hover:text-gray-200 transition-colors">Problem Solving</a>
               </li>
+              <li>
+                <a href="/about" className="hover:text-gray-200 transition-colors">About Us</a>
+              </li>
+              <li>
+                <a href="/contact" className="hover:text-gray-200 transition-colors">Contact</a>
+              </li>
             </ul>
           </div>
           
