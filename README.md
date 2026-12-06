@@ -5,7 +5,7 @@
 <h1 align="center">Freestyle Forum</h1>
 
 <p align="center">
-  A free community for competitive programming, math olympiads and the joy of solving hard problems.
+  A learning community for competitive programming, math olympiads and the joy of solving hard problems.
 </p>
 
 <p align="center">
@@ -29,12 +29,12 @@ The site is deliberately not a course catalogue. There are no prices, no checkou
 Separate, clean pages (each nav button opens its own page):
 
 - **Home** (`index.html`) — hero, community stats, and quick links to every section
-- **Training** (`training.html`) — three free tracks: Competitive Programming Foundations, Math Olympiad Problem Solving, Contest & Team Practice
-- **Mentors** (`mentors.html`) — Mahmud Hasan (Asia West finalist, three-time ICPC Dhaka Regional finalist, Codeforces Specialist)
+- **Courses** (`training.html`) — two available courses: Code Camp 1.0 (C++, problem solving, data structures) and Math Olympiad BaseCamp (math olympiad preparation)
+- **Mentors** (`mentors.html`) — Mahmud Hasan (ICT Lecturer, Asia West finalist, three-time ICPC Dhaka Regional finalist, Codeforces Specialist)
 - **Math notes** (`math-notes.html`) — four original long-form essays
 - **Why us** (`why-us.html`) — the community philosophy and testimonials
 - **FAQ** (`faq.html`) — common questions (FAQ schema-ready content)
-- **Join** (`join.html`) — free join form with track pre-selection and mailto handoff
+- **Enroll** (`join.html`) — enrollment form with course selection and mailto handoff
 
 ### Math notes essays
 

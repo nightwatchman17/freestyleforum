@@ -128,9 +128,9 @@
       var message = (document.getElementById('message').value || '').trim();
       if (!name) { showNote('Please enter your name.', 'error'); document.getElementById('name').focus(); return; }
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showNote('Please enter a valid email address.', 'error'); document.getElementById('email').focus(); return; }
-      if (!track) { showNote('Please choose a track — or “Other olympiad / not sure”.', 'error'); document.getElementById('track').focus(); return; }
-      var subject = 'Training request: ' + track;
-      var body = ['Hi Freestyle Forum,', '', 'I would like to join the track: ' + track, '', 'Name: ' + name, 'Email: ' + email, message ? 'Preparing for: ' + message : '', '', 'Thanks!'].filter(Boolean).join('\n');
+      if (!track) { showNote('Please choose a course — or “Other olympiad / not sure”.', 'error'); document.getElementById('track').focus(); return; }
+      var subject = 'Course enrollment: ' + track;
+      var body = ['Hi Freestyle Forum,', '', 'I would like to enroll in: ' + track, '', 'Name: ' + name, 'Email: ' + email, message ? 'Preparing for: ' + message : '', '', 'Thanks!'].filter(Boolean).join('\n');
       var mailto = 'mailto:hello@freestyleforum.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       showNote('Opening your email app to send your request…', 'success');
       window.location.href = mailto;
