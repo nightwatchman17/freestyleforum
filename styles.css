@@ -2459,3 +2459,56 @@ select.form-input:invalid {
 .nav-link.is-active::after {
   width: calc(100% - 28px);
 }
+
+/* More world-map vibe on normal pages */
+.page-bg__map {
+  filter: saturate(0) brightness(1.35) contrast(1.1) drop-shadow(0 0 40px rgba(76, 201, 240, 0.08));
+}
+
+/* Solid reading background for article/blog pages */
+.page-reading .page-bg__map,
+.page-reading .page-bg__glow,
+.page-reading .page-bg__grid {
+  display: none;
+}
+.page-reading {
+  background: #101827;
+}
+.page-reading .article-hero,
+.page-reading .article-body,
+.page-reading .article-cta {
+  background: #101827;
+}
+.page-reading .article-layout .prose,
+.page-reading .article-layout {
+  position: relative;
+}
+.page-reading .toc {
+  background: #182235;
+}
+
+/* Two-course grid */
+.courses-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.course-plan__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin: 16px 0 10px;
+}
+.course-plan__meta {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.course-list li strong {
+  color: var(--text-soft);
+}
+@media (max-width: 900px) {
+  .courses-grid--two {
+    grid-template-columns: 1fr;
+  }
+}

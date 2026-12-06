@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Training Tracks — Freestyle Forum</title>
+  <title>Courses — Freestyle Forum</title>
   <meta name="description" content="A free community for competitive programming, math olympiads and problem solving. Weekly training circles, curated problem sets and mentors who compete and coach.">
   <meta name="keywords" content="competitive programming, math olympiad, olympiad training, IOI, IMO, ICPC, algorithms, data structures, number theory, combinatorics, geometry, problem solving, contest practice">
   <meta name="author" content="Freestyle Forum">
@@ -59,29 +59,21 @@
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Freestyle Forum training tracks",
+    "name": "Freestyle Forum courses",
     "itemListElement": [
       {
         "@type": "Course",
         "position": 1,
-        "name": "Competitive Programming Foundations",
-        "description": "Learn the algorithms and data structures that win contests: sorting, binary search, graphs, dynamic programming and greedy reasoning.",
+        "name": "Code Camp 1.0",
+        "description": "C++ and problem solving from basic. Modules: C++ basics, functions/arrays/strings, problem-solving patterns, STL and contest practice.",
         "provider": {"@type": "Organization", "name": "Freestyle Forum"},
         "isAccessibleForFree": true
       },
       {
         "@type": "Course",
         "position": 2,
-        "name": "Math Olympiad Problem Solving",
-        "description": "Algebra, combinatorics, geometry and number theory, with proof-writing clinics and IMO/Putnam-style problem sets.",
-        "provider": {"@type": "Organization", "name": "Freestyle Forum"},
-        "isAccessibleForFree": true
-      },
-      {
-        "@type": "Course",
-        "position": 3,
-        "name": "Contest and Team Practice",
-        "description": "Weekly timed contests, ICPC-style team rounds and post-contest analysis with experienced competitors.",
+        "name": "Math Olympiad BaseCamp",
+        "description": "Math olympiad preparation. Modules: number theory, algebra and inequalities, combinatorics, geometry and proof basics.",
         "provider": {"@type": "Organization", "name": "Freestyle Forum"},
         "isAccessibleForFree": true
       }
@@ -116,7 +108,7 @@
       {
         "@type": "Question",
         "name": "What happens after I join?",
-        "acceptedAnswer": {"@type": "Answer", "text": "We reply with the session calendar, the right track for your level and a starter problem set. You can switch tracks or take a break whenever you need to."}
+        "acceptedAnswer": {"@type": "Answer", "text": "We reply with the session calendar, the right course for your level and a starter problem set. You can switch tracks or take a break whenever you need to."}
       }
     ]
   }
@@ -144,7 +136,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a class="nav-link is-active" href="training.html" aria-current="page">Training</a></li>
+          <li><a class="nav-link is-active" href="training.html" aria-current="page">Courses</a></li>
           <li><a class="nav-link" href="mentors.html">Mentors</a></li>
           <li><a class="nav-link" href="math-notes.html">Math notes</a></li>
           <li><a class="nav-link" href="why-us.html">Why us</a></li>
@@ -160,70 +152,61 @@
     <section class="section" id="training" aria-labelledby="training-heading">
       <div class="container">
         <div class="section-head section-head--center reveal">
-          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Training tracks</p>
-          <h1 id="training-heading">Pick your arena. Train with intent.</h1>
-          <p class="section-lead">Three free tracks, one habit: solve regularly, review deeply, and learn the idea behind the solution. Move between tracks whenever your curiosity pulls you.</p>
+          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Courses</p>
+          <h1 id="training-heading">Two courses. A clear plan.</h1>
+          <p class="section-lead">Practical, focused courses for competitive programming and math olympiad preparation. Learn step by step, solve regularly, and build real confidence.</p>
         </div>
 
-        <div class="courses-grid">
-          <article class="course-card reveal">
+        <div class="courses-grid courses-grid--two">
+          <article class="course-card course-card--featured reveal">
+            <div class="course-badge">Course 01</div>
             <div class="course-card__top">
               <div class="course-icon course-icon--blue" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <span class="course-level">Beginner → Intermediate · year-round</span>
+              <span class="course-level">Beginner friendly · C++ &amp; problem solving</span>
             </div>
-            <h3 class="course-title">Competitive Programming Foundations</h3>
-            <p class="course-desc">Learn the algorithms and data structures that win contests: sorting, binary search, graphs, dynamic programming and greedy reasoning.</p>
-            <ul class="course-list">
-              <li>Weekly problem sets with editorials</li>
-              <li>C++ and Python contest templates</li>
-              <li>Live upsolving and review sessions</li>
-            </ul>
+            <h2 class="course-title">Code Camp 1.0</h2>
+            <p class="course-desc">C++ and problem solving from basic. Build a strong programming foundation and learn how to approach contest-style problems with confidence.</p>
+            <div class="course-plan">
+              <p class="course-plan__label">Course module &amp; plan</p>
+              <ul class="course-list">
+                <li><strong>Module 1:</strong> C++ basics — syntax, input/output, conditions, loops</li>
+                <li><strong>Module 2:</strong> Functions, arrays, strings &amp; basic complexity</li>
+                <li><strong>Module 3:</strong> Problem solving — brute force, sorting, binary search</li>
+                <li><strong>Module 4:</strong> STL &amp; contest practice — vectors, maps, stacks/queues</li>
+              </ul>
+              <p class="course-plan__meta">Plan: weekly lessons + problem sets + mentor feedback</p>
+            </div>
             <div class="course-card__footer">
               <div class="price"><span class="price__amount">Free</span><span class="price__note">open to all</span></div>
-              <a class="btn btn-secondary btn-sm" href="join.html?track=Competitive%20Programming%20Foundations">Join track</a>
+              <a class="btn btn-primary btn-sm" href="join.html?track=Code%20Camp%201.0">Join course</a>
             </div>
           </article>
 
           <article class="course-card course-card--featured reveal">
-            <div class="course-badge">Most active</div>
+            <div class="course-badge">Course 02</div>
             <div class="course-card__top">
               <div class="course-icon course-icon--green" aria-hidden="true">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </div>
-              <span class="course-level">All levels · year-round</span>
+              <span class="course-level">Beginner → Intermediate · olympiad maths</span>
             </div>
-            <h3 class="course-title">Math Olympiad Problem Solving</h3>
-            <p class="course-desc">Algebra, combinatorics, geometry and number theory — learn to write arguments that convince, not just answers that happen to work.</p>
-            <ul class="course-list">
-              <li>Proof-writing clinics every week</li>
-              <li>IMO and Putnam-style problem sets</li>
-              <li>Peer review on every solution</li>
-            </ul>
+            <h2 class="course-title">Math Olympiad BaseCamp</h2>
+            <p class="course-desc">Math olympiad preparation with a clear path. Learn core topics, practice beautiful problems, and develop clean proof-thinking.</p>
+            <div class="course-plan">
+              <p class="course-plan__label">Course module &amp; plan</p>
+              <ul class="course-list">
+                <li><strong>Module 1:</strong> Number theory essentials</li>
+                <li><strong>Module 2:</strong> Algebra &amp; inequalities</li>
+                <li><strong>Module 3:</strong> Combinatorics &amp; counting</li>
+                <li><strong>Module 4:</strong> Geometry &amp; proof basics</li>
+              </ul>
+              <p class="course-plan__meta">Plan: weekly topic sessions + olympiad problem sets + solution review</p>
+            </div>
             <div class="course-card__footer">
               <div class="price"><span class="price__amount">Free</span><span class="price__note">open to all</span></div>
-              <a class="btn btn-primary btn-sm" href="join.html?track=Math%20Olympiad%20Problem%20Solving">Join track</a>
-            </div>
-          </article>
-
-          <article class="course-card reveal">
-            <div class="course-card__top">
-              <div class="course-icon course-icon--amber" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 10-12h-7L13 2z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <span class="course-level">Intermediate+ · weekly rounds</span>
-            </div>
-            <h3 class="course-title">Contest &amp; Team Practice</h3>
-            <p class="course-desc">Simulate the real thing: timed rounds, team contests and post-contest analysis with mentors who have competed at national and international level.</p>
-            <ul class="course-list">
-              <li>Weekly timed contest rounds</li>
-              <li>ICPC-style team practice</li>
-              <li>Post-contest analysis and rating review</li>
-            </ul>
-            <div class="course-card__footer">
-              <div class="price"><span class="price__amount">Free</span><span class="price__note">open to all</span></div>
-              <a class="btn btn-secondary btn-sm" href="join.html?track=Contest%20%26%20Team%20Practice">Join track</a>
+              <a class="btn btn-primary btn-sm" href="join.html?track=Math%20Olympiad%20BaseCamp">Join course</a>
             </div>
           </article>
         </div>
@@ -267,11 +250,10 @@
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Training</h3>
+        <h3 class="footer-heading">Courses</h3>
         <ul class="footer-links">
-          <li><a href="training.html">Competitive programming</a></li>
-          <li><a href="training.html">Math olympiads</a></li>
-          <li><a href="training.html">Contest practice</a></li>
+          <li><a href="training.html">Code Camp 1.0</a></li>
+          <li><a href="training.html">Math Olympiad BaseCamp</a></li>
           <li><a href="join.html">Join free</a></li>
         </ul>
       </div>
