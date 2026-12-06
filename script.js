@@ -62,7 +62,7 @@
   }
 
   /* Stagger */
-  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid'].forEach(function (sel) {
+  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid', '.overview-grid'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
         if (child.classList.contains('reveal')) child.style.transitionDelay = Math.min(i * 90, 360) + 'ms';

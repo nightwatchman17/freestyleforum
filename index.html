@@ -238,42 +238,52 @@
     </div>
 
 
-    <section class="section" id="overview">
+    <section class="section" id="overview" aria-labelledby="overview-heading">
       <div class="container">
-        <div class="section-head section-head--center reveal">
-          <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Explore</p>
-          <h2>Everything in its place.</h2>
-          <p class="section-lead">Training, mentorship, math notes, and a clear path to join — each on its own page, clean and focused.</p>
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Explore</p>
+            <h2 id="overview-heading">Everything you need, in one place.</h2>
+          </div>
+          <p class="section-lead section-lead--compact">Courses, mentorship, and math resources — built for serious practice.</p>
         </div>
-        <div class="notes-grid">
-          <a class="note-card reveal" href="training.html">
-            <div class="note-card__top"><span class="note-tag note-tag--cyan">Courses</span><span class="note-read">2 courses</span></div>
-            <h3 class="note-title">Two courses. A clear plan.</h3>
-            <p class="note-excerpt">Code Camp 1.0 (C++ and problem solving from basic) and Math Olympiad BaseCamp (math olympiad preparation).</p>
-            <span class="note-link">Explore courses <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="overview-grid">
+          <a class="overview-card reveal" href="training.html">
+            <div class="overview-card__icon overview-card__icon--cyan" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="overview-card__label">Courses</p>
+            <h3 class="overview-card__title">Code Camp 1.0 <span class="overview-card__muted">&amp;</span> Math Olympiad BaseCamp</h3>
+            <p class="overview-card__desc">Structured courses with a clear weekly plan.</p>
+            <span class="overview-card__link">View courses <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a class="note-card reveal" href="mentors.html">
-            <div class="note-card__top"><span class="note-tag note-tag--violet">Mentor</span><span class="note-read">1 mentor</span></div>
-            <h3 class="note-title">Learn from someone who competes.</h3>
-            <p class="note-excerpt">Meet Mahmud Hasan — Asia West finalist, three-time ICPC Dhaka Regional finalist, Codeforces Specialist.</p>
-            <span class="note-link">Meet the mentor <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="overview-card reveal" href="mentors.html">
+            <div class="overview-card__icon overview-card__icon--violet" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-6 8a6 6 0 0112 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <p class="overview-card__label">Mentor</p>
+            <h3 class="overview-card__title">Mahmud Hasan</h3>
+            <p class="overview-card__desc">Asia West ICPC finalist · Codeforces Specialist.</p>
+            <span class="overview-card__link">Meet the mentor <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a class="note-card reveal" href="math-notes.html">
-            <div class="note-card__top"><span class="note-tag note-tag--amber">Math notes</span><span class="note-read">4 essays</span></div>
-            <h3 class="note-title">The ideas behind the problems.</h3>
-            <p class="note-excerpt">Collatz, Goldbach, P vs NP, and the Riemann Hypothesis — explained for curious problem solvers.</p>
-            <span class="note-link">Read the notes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="overview-card reveal" href="math-notes.html">
+            <div class="overview-card__icon overview-card__icon--amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <p class="overview-card__label">Math Notes</p>
+            <h3 class="overview-card__title">4 problem-solving essays</h3>
+            <p class="overview-card__desc">Collatz, Goldbach, P vs NP, and the Riemann Hypothesis.</p>
+            <span class="overview-card__link">Read notes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-          <a class="note-card reveal" href="join.html">
-            <div class="note-card__top"><span class="note-tag note-tag--green">Join</span><span class="note-read">Free</span></div>
-            <h3 class="note-title">Start training this week.</h3>
-            <p class="note-excerpt">Tell us what you are preparing for. We’ll send the next session, a starter problem set, and the right track.</p>
-            <span class="note-link">Join the forum <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <a class="overview-card reveal" href="join.html">
+            <div class="overview-card__icon overview-card__icon--green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <p class="overview-card__label">Join free</p>
+            <h3 class="overview-card__title">Start training this week</h3>
+            <p class="overview-card__desc">Get the right course and a starter plan for your level.</p>
+            <span class="overview-card__link">Join the forum <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
-        </div>
-        <div class="notes-cta reveal">
-          <p class="notes-cta__text">Curious about the community? <a class="inline-link" href="why-us.html">See why we exist</a> or read the <a class="inline-link" href="faq.html">FAQ</a>.</p>
-          <span class="notes-cta__hint">Free · No paywall · No gatekeeping</span>
         </div>
       </div>
     </section>
