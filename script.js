@@ -131,7 +131,7 @@
       if (!track) { showNote('Please choose a course — or “Other olympiad / not sure”.', 'error'); document.getElementById('track').focus(); return; }
       var subject = 'Course enrollment: ' + track;
       var body = ['Hi Freestyle Forum,', '', 'I would like to enroll in: ' + track, '', 'Name: ' + name, 'Email: ' + email, message ? 'Preparing for: ' + message : '', '', 'Thanks!'].filter(Boolean).join('\n');
-      var mailto = 'mailto:hello@freestyleforum.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var mailto = 'mailto:munmahmud99@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       showNote('Opening your email app to send your request…', 'success');
       window.location.href = mailto;
     });

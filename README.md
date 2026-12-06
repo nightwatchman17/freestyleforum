@@ -122,7 +122,7 @@ Visit <http://localhost:8000>.
 
 Before promoting the site, update these placeholders:
 
-- **Email:** `hello@freestyleforum.com` in `index.html`, `articles.html` and `script.js`
+- **Email:** `munmahmud99@gmail.com` in `index.html`, `articles.html` and `script.js`
 - **Mentor profile:** name, role, bio, achievements, session label and photo in the Mentors section (replace `assets/mentor-mahmud.jpg` and its source)
 - **Training tracks:** titles, descriptions and weekly formats (update the `Course` JSON-LD too)
 - **Community notes:** replace with real quotes once available
@@ -139,4 +139,4 @@ Before promoting the site, update these placeholders:
 
 ## Contact
 
-For training, mentorship or problem-setting enquiries: [hello@freestyleforum.com](mailto:hello@freestyleforum.com)
+For training, mentorship or problem-setting enquiries: [munmahmud99@gmail.com](mailto:munmahmud99@gmail.com)
