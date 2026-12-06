@@ -992,18 +992,18 @@ main,
 }
 
 .course-badge {
-  position: absolute;
-  top: -11px;
-  right: 20px;
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: var(--btn-gradient);
-  color: #fff;
-  font-size: 0.65rem;
+  background: rgba(99, 102, 241, 0.16);
+  color: #c7d2fe;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.8);
+  white-space: nowrap;
 }
 
 /* Includes strip */
@@ -2702,13 +2702,14 @@ select.form-input:invalid {
 .price__save {
   display: inline-flex;
   align-items: center;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 8px;
-  background: #22c55e;
-  color: #052e16;
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.28);
   font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -2719,7 +2720,7 @@ select.form-input:invalid {
 }
 .price__now {
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 700;
   color: #f8fafc;
   letter-spacing: -0.02em;
@@ -2743,13 +2744,17 @@ select.form-input:invalid {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
-.course-badge-row .course-badge { margin-bottom: 0; }
+.course-badge-row .course-badge {
+  position: static;
+  margin: 0;
+  box-shadow: none;
+}
 .course-badge--save {
-  background: #22c55e;
-  color: #052e16;
-  border: 1px solid #22c55e;
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.28);
   font-weight: 800;
 }
