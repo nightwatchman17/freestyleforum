@@ -3555,6 +3555,11 @@ select.form-input:invalid {
   }
 }
 
+.faq-list--centered {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
