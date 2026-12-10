@@ -1,8 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Container from "@/components/layout/Container";
 import { Chip } from "@/components/common/Chip";
+import { courses } from "@/data/courses";
+import { mathEssays } from "@/data/mathNotes";
+import { pillars, testimonials } from "@/data/community";
+import { siteConfig } from "@/config/site";
 
 const heroStats = [
   { value: "2", label: "Courses" },
@@ -44,6 +49,13 @@ const overviewCards = [
     linkText: "Enroll now",
     accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   },
+];
+
+const mentorTags = [
+  "ICT Lecturer",
+  "Asia West finalist",
+  "3× ICPC Dhaka Regional finalist",
+  "Codeforces Specialist",
 ];
 
 export default function HomePage() {
@@ -134,7 +146,8 @@ export default function HomePage() {
                       <span className="text-amber-300">1</span>:{"\n"}
                       {"            "}result = result * base % mod{"\n"}
                       {"        "}base = base * base % mod{"\n"}
-                      {"        "}exp &gt;&gt;= <span className="text-amber-300">1</span>
+                      {"        "}exp &gt;&gt;={" "}
+                      <span className="text-amber-300">1</span>
                       {"\n"}
                       {"    "}
                       <span className="text-sky-400">return</span> result
@@ -339,9 +352,7 @@ export default function HomePage() {
                     <div
                       className={`mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border ${card.accent}`}
                     >
-                      <span className="text-sm font-bold">
-                        {card.label[0]}
-                      </span>
+                      <span className="text-sm font-bold">{card.label[0]}</span>
                     </div>
                     <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-textMuted">
                       {card.label}
@@ -358,6 +369,313 @@ export default function HomePage() {
                   </span>
                 </Link>
               ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* Courses */}
+        <section
+          className="border-t border-borderDefault bg-surface/40 py-20 md:py-24"
+          id="training"
+        >
+          <Container className="max-w-[1180px]">
+            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <Chip className="mb-4">Courses</Chip>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-textPrimary sm:text-4xl">
+                  Two courses. A clear plan.
+                </h2>
+              </div>
+              <Link
+                href="/courses"
+                className="text-sm font-semibold text-accent transition-colors hover:underline"
+              >
+                View full syllabus →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              {courses.map((course) => (
+                <article
+                  key={course.id}
+                  className="flex flex-col justify-between rounded-2xl border border-borderDefault bg-surface p-7 shadow-sm transition-colors hover:border-borderStrong"
+                >
+                  <div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-borderStrong bg-surfaceElevated px-3 py-1 text-xs font-medium text-textSecondary">
+                        {course.badge}
+                      </span>
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-500 dark:text-amber-300">
+                        {course.discount}
+                      </span>
+                    </div>
+
+                    <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-accent">
+                      {course.level}
+                    </p>
+                    <h3 className="font-display text-2xl font-bold text-textPrimary">
+                      {course.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-textSecondary">
+                      {course.description}
+                    </p>
+
+                    <ul className="mt-5 grid grid-cols-1 gap-2.5 border-t border-borderDefault pt-5 sm:grid-cols-2">
+                      {course.modules.map((mod) => (
+                        <li
+                          key={mod.name}
+                          className="rounded-xl border border-borderDefault bg-surfaceElevated/60 p-3"
+                        >
+                          <span className="block font-mono text-[11px] font-semibold text-accent">
+                            {mod.name}
+                          </span>
+                          <span className="mt-0.5 block text-sm font-semibold text-textPrimary">
+                            {mod.title}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-borderDefault pt-5">
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-display text-2xl font-bold text-textPrimary">
+                        {course.priceNow}
+                      </span>
+                      <span className="text-sm text-textMuted line-through">
+                        {course.priceWas}
+                      </span>
+                    </div>
+                    <Link
+                      href={`/join?track=${encodeURIComponent(course.title)}`}
+                      className="btn-gradient inline-flex items-center justify-center rounded-[10px] px-5 py-2.5 text-sm font-semibold text-white transition-all"
+                    >
+                      Enroll now
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* Mentor */}
+        <section className="border-t border-borderDefault py-20 md:py-24" id="mentor">
+          <Container className="max-w-[1180px]">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <Chip className="mb-4">Mentor</Chip>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-textPrimary sm:text-4xl">
+                  Learn from someone who competes.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-textSecondary">
+                  A competitive programmer and coach who still solves problems
+                  for fun — and knows how to explain the idea you are missing.
+                </p>
+                <div className="mt-6">
+                  <Link
+                    href="/mentors"
+                    className="text-sm font-semibold text-accent transition-colors hover:underline"
+                  >
+                    Read full mentor profile →
+                  </Link>
+                </div>
+              </div>
+
+              <article className="rounded-2xl border border-borderDefault bg-surface p-7 shadow-sm lg:col-span-7">
+                <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                  <Image
+                    src="/assets/mentor-mahmud.jpg"
+                    alt="Portrait of Mahmud Hasan"
+                    width={84}
+                    height={84}
+                    className="h-20 w-20 rounded-2xl border border-borderStrong object-cover"
+                  />
+                  <div>
+                    <h3 className="font-display text-2xl font-bold text-textPrimary">
+                      Mahmud Hasan
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-accent">
+                      Competitive Programming Mentor
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-5 text-sm leading-relaxed text-textSecondary">
+                  Mahmud teaches with a clear, practical approach that helps
+                  students understand concepts quickly and apply them in real
+                  problems. In his classes, he focuses on building strong
+                  fundamentals in C++, problem solving, and data structures.
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {mentorTags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-borderDefault bg-surfaceElevated px-3 py-1 text-xs font-medium text-textSecondary"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </Container>
+        </section>
+
+        {/* Why Us + Testimonials */}
+        <section
+          className="border-t border-borderDefault bg-surface/40 py-20 md:py-24"
+          id="why-us"
+        >
+          <Container className="max-w-[1180px]">
+            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <Chip className="mb-4">Why Freestyle Forum</Chip>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-textPrimary sm:text-4xl">
+                  Built for the joy of solving — not for a certificate.
+                </h2>
+              </div>
+              <Link
+                href="/why-us"
+                className="text-sm font-semibold text-accent transition-colors hover:underline"
+              >
+                About our approach →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {pillars.map((item) => (
+                <div
+                  key={item.num}
+                  className="flex gap-5 rounded-2xl border border-borderDefault bg-surface p-6"
+                >
+                  <span className="font-mono text-sm font-bold text-accent">
+                    {item.num}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-textPrimary">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-textSecondary">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <figure
+                  key={t.name}
+                  className="flex flex-col justify-between rounded-2xl border border-borderDefault bg-surface p-6"
+                >
+                  <div>
+                    <div
+                      className="mb-3 text-sm tracking-widest text-amber-400"
+                      aria-label="5 out of 5 stars"
+                    >
+                      ★★★★★
+                    </div>
+                    <blockquote className="text-sm leading-relaxed text-textSecondary">
+                      “{t.quote}”
+                    </blockquote>
+                  </div>
+                  <figcaption className="mt-5 flex items-center gap-3 border-t border-borderDefault pt-4">
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold ${t.color}`}
+                      aria-hidden="true"
+                    >
+                      {t.initials}
+                    </span>
+                    <div>
+                      <strong className="block text-sm text-textPrimary">
+                        {t.name}
+                      </strong>
+                      <span className="block text-xs text-textMuted">
+                        {t.role}
+                      </span>
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* Math Notes */}
+        <section className="border-t border-borderDefault py-20 md:py-24" id="notes">
+          <Container className="max-w-[1180px]">
+            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <Chip className="mb-4">Math notes · Free</Chip>
+                <h2 className="font-display text-3xl font-bold tracking-tight text-textPrimary sm:text-4xl">
+                  Conjectures, <span className="grad-text">plainly explained.</span>
+                </h2>
+              </div>
+              <Link
+                href="/math-notes"
+                className="text-sm font-semibold text-accent transition-colors hover:underline"
+              >
+                Read all 4 essays →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {mathEssays.map((essay) => (
+                <Link
+                  key={essay.id}
+                  href={`/math-notes#${essay.id}`}
+                  className="group rounded-2xl border border-borderDefault bg-surface p-6 transition-all hover:border-borderStrong hover:bg-surfaceElevated"
+                >
+                  <div className="mb-3 flex items-center gap-3 text-xs font-medium text-textMuted">
+                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-accent">
+                      {essay.tag}
+                    </span>
+                    <span>{essay.readTime}</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-textPrimary transition-colors group-hover:text-accent">
+                    {essay.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-textSecondary">
+                    {essay.dek}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* Enrollment CTA */}
+        <section
+          className="border-t border-borderDefault bg-surface/40 py-20"
+          id="enroll"
+        >
+          <Container className="max-w-[1180px]">
+            <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-borderStrong bg-surface p-8 sm:p-10 lg:flex-row lg:items-center">
+              <div className="max-w-xl">
+                <Chip className="mb-4">Enrollment open</Chip>
+                <h2 className="font-display text-2xl font-bold text-textPrimary sm:text-3xl">
+                  Ready to build real problem-solving habits?
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-textSecondary sm:text-base">
+                  Choose Code Camp 1.0 or Math Olympiad BaseCamp and get a
+                  clear weekly plan with direct mentor feedback.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/join"
+                  className="btn-gradient inline-flex items-center justify-center rounded-[10px] px-6 py-3 text-sm font-semibold text-white transition-all"
+                >
+                  Enroll now
+                </Link>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="rounded-[10px] border border-borderDefault bg-surfaceElevated px-5 py-3 text-sm font-medium text-textPrimary transition-colors hover:border-borderStrong"
+                >
+                  Email mentor
+                </a>
+              </div>
             </div>
           </Container>
         </section>
