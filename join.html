@@ -211,6 +211,26 @@
               </select>
             </div>
 
+            <div class="payment-info-box">
+              <span class="payment-info-box__label">bKash / Nagad (Personal):</span>
+              <strong class="payment-info-box__number">01703436767</strong>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="payment-method">Payment method</label>
+                <select class="form-input" id="payment-method" name="paymentMethod" required>
+                  <option value="" disabled selected>Select bKash or Nagad</option>
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="transaction-id">Transaction ID</label>
+                <input class="form-input" type="text" id="transaction-id" name="transactionId" placeholder="e.g. 9A7BC12DEF" required>
+              </div>
+            </div>
+
             <div class="form-group">
               <label class="form-label" for="message">What are you working towards? <span class="label-optional">(optional)</span></label>
               <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Which contests or olympiads are you preparing for? Any experience so far?"></textarea>

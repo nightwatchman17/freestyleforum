@@ -3934,6 +3934,30 @@ select.form-input option:disabled {
   color: #8fa3c4;
 }
 
+.payment-info-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  font-size: 0.86rem;
+}
+
+.payment-info-box__label {
+  color: var(--text-soft);
+}
+
+.payment-info-box__number {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  color: var(--accent-soft);
+  letter-spacing: 0.03em;
+}
+
 .class-badge {
   font-family: var(--font-mono);
   font-size: 0.74rem;

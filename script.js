@@ -165,15 +165,19 @@
     var nameEl = document.getElementById('name');
     var emailEl = document.getElementById('email');
     var trackEl = document.getElementById('track');
+    var paymentEl = document.getElementById('payment-method');
+    var trxEl = document.getElementById('transaction-id');
     var messageEl = document.getElementById('message');
 
-    [nameEl, emailEl, trackEl].forEach(function (el) {
+    [nameEl, emailEl, trackEl, paymentEl, trxEl].forEach(function (el) {
       if (el) el.classList.remove('is-invalid');
     });
 
     var name = (nameEl.value || '').trim();
     var email = (emailEl.value || '').trim();
     var track = (trackEl.value || '').trim();
+    var paymentMethod = paymentEl ? (paymentEl.value || '').trim() : '';
+    var transactionId = trxEl ? (trxEl.value || '').trim() : '';
     var message = (messageEl.value || '').trim();
 
     if (!name) {
@@ -194,6 +198,18 @@
       trackEl.focus();
       return null;
     }
+    if (paymentEl && !paymentMethod) {
+      paymentEl.classList.add('is-invalid');
+      showNote('Please select your payment method (bKash or Nagad).', 'error');
+      paymentEl.focus();
+      return null;
+    }
+    if (trxEl && !transactionId) {
+      trxEl.classList.add('is-invalid');
+      showNote('Please enter your Transaction ID.', 'error');
+      trxEl.focus();
+      return null;
+    }
 
     var subject = 'Course enrollment: ' + track;
     var body = [
@@ -203,16 +219,27 @@
       '',
       'Name: ' + name,
       'Email: ' + email,
+      paymentMethod ? 'Payment Method: ' + paymentMethod : '',
+      transactionId ? 'Transaction ID: ' + transactionId : '',
       message ? 'Preparing for: ' + message : '',
       '',
       'Thanks!'
     ].filter(Boolean).join('\n');
 
-    return { name: name, email: email, track: track, message: message, subject: subject, body: body };
+    return {
+      name: name,
+      email: email,
+      track: track,
+      paymentMethod: paymentMethod,
+      transactionId: transactionId,
+      message: message,
+      subject: subject,
+      body: body
+    };
   }
 
   if (form) {
-    ['name', 'email', 'track'].forEach(function (id) {
+    ['name', 'email', 'track', 'payment-method', 'transaction-id'].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
       el.addEventListener('input', function () { el.classList.remove('is-invalid'); });
@@ -237,6 +264,8 @@
             name: payload.name,
             email: payload.email,
             track: payload.track,
+            paymentMethod: payload.paymentMethod,
+            transactionId: payload.transactionId,
             message: payload.message
           })
         }).then(function () {
