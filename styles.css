@@ -3673,6 +3673,36 @@ select.form-input:invalid {
   }
 }
 
+/* Math Notes TOC card polish */
+.page-reading .toc {
+  padding: 20px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(26, 39, 64, 0.92) 0%, rgba(20, 31, 52, 0.96) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.page-reading .toc__title {
+  margin-bottom: 12px;
+  padding-left: 10px;
+  color: var(--accent-soft);
+}
+
+.page-reading .toc__list a {
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
+}
+
+.page-reading .toc__list a.is-active {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.page-reading .toc__back {
+  margin-top: 16px;
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--line);
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
