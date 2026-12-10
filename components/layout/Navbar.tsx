@@ -1,61 +1,58 @@
-import React from "react"
-import Link from "next/link"
-import Logo from "./Logo"
-import Container from "./Container"
-import { navigation } from "../../config/navigation"
+import React from "react";
+import Link from "next/link";
+import Logo from "@/components/layout/Logo";
+import Container from "@/components/layout/Container";
+import { MobileMenu } from "@/components/layout/MobileMenu";
+import { navigation } from "@/config/navigation";
 
 type NavbarProps = {
-  className?: string
-}
+  className?: string;
+};
 
-const Navbar: React.FC<NavbarProps> = ({ className }) => {
+export default function Navbar({ className }: NavbarProps) {
   const baseClasses =
-    "fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border/50"
+    "fixed top-0 left-0 right-0 z-50 border-b border-border/70 bg-white/90 backdrop-blur-md";
 
   return (
-    <nav
-      className={className ? `${baseClasses} ${className}` : baseClasses}
-      aria-label="Main navigation"
-    >
-      <Container fluid>
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" aria-label="freestyleforum home">
-            <Logo />
-          </Link>
+    <header className={className ? `${baseClasses} ${className}` : baseClasses}>
+      <nav aria-label="Main navigation">
+        <Container>
+          <div className="flex h-16 items-center justify-between gap-4">
+            <Link href="/" aria-label="freestyleforum home">
+              <Logo />
+            </Link>
 
-          <div className="hidden md:block">
-            <div className="flex gap-8">
+            <div className="hidden md:flex md:items-center md:gap-7">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-secondaryText hover:text-primaryBlue transition-colors"
-                  aria-label={item.name}
+                  className="text-sm font-medium text-secondaryText transition-colors hover:text-primaryBlue"
                 >
                   {item.name}
                 </Link>
               ))}
             </div>
-          </div>
 
-          <div className="flex items-center gap-4">
-            <Link
-              href="/#cta"
-              className="text-primaryBlue hover:text-deepBlue transition-colors font-medium"
-            >
-              Login
-            </Link>
-            <Link
-              href="/#courses"
-              className="bg-primaryBlue text-white px-4 py-2 rounded hover:bg-deepBlue transition-colors"
-            >
-              Get Started
-            </Link>
+            <div className="hidden md:flex md:items-center md:gap-4">
+              <Link
+                href="/#cta"
+                className="text-sm font-medium text-primaryBlue transition-colors hover:text-deepBlue"
+              >
+                Login
+              </Link>
+              <Link
+                href="/#courses"
+                className="rounded-md bg-primaryBlue px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-deepBlue"
+              >
+                Get Started
+              </Link>
+            </div>
+
+            <MobileMenu items={navigation} />
           </div>
-        </div>
-      </Container>
-    </nav>
-  )
+        </Container>
+      </nav>
+    </header>
+  );
 }
-
-export default Navbar

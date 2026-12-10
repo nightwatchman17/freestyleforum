@@ -1,38 +1,62 @@
-import React from "react"
-import Container from "../layout/Container"
+import React from "react";
+import Container from "@/components/layout/Container";
 
 type StatsSectionProps = {
-  className?: string
-}
+  className?: string;
+};
 
-const StatsSection: React.FC<StatsSectionProps> = ({ className }) => {
-  const stats = [
-    { value: "50+", label: "Learning Resources", description: "Video courses and tutorials" },
-    { value: "200+", label: "Practice Problems", description: "Code challenges across difficulty levels" },
-    { value: "10K+", label: "Active Learners", description: "Community of programming students" },
-    { value: "20+", label: "Practice Contests", description: "Weekly coding competitions" },
-  ]
+const stats = [
+  {
+    value: "50+",
+    label: "Learning Resources",
+    description: "Video courses and tutorials",
+  },
+  {
+    value: "200+",
+    label: "Practice Problems",
+    description: "Code challenges across difficulty levels",
+  },
+  {
+    value: "10K+",
+    label: "Active Learners",
+    description: "Community of programming students",
+  },
+  {
+    value: "20+",
+    label: "Practice Contests",
+    description: "Weekly coding competitions",
+  },
+];
 
-  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+export function StatsSection({ className }: StatsSectionProps) {
+  const baseClasses = "py-16 md:py-20 bg-secondaryBg border-y border-border/60";
 
   return (
-    <section className={className ? `${baseClasses} ${className}` : baseClasses}>
+    <section
+      className={className ? `${baseClasses} ${className}` : baseClasses}
+      aria-label="Platform statistics"
+    >
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="text-center p-6 rounded-lg bg-white/50 backdrop-blur-sm">
-              <div className="text-4xl md:text-5xl font-bold text-primaryBlue mb-2">
+            <div
+              key={stat.label}
+              className="rounded-lg border border-border/60 bg-white p-6 text-center"
+            >
+              <div className="mb-2 text-4xl font-bold text-primaryBlue md:text-5xl">
                 {stat.value}
               </div>
-              <div className="text-sm font-medium text-gray-600 mb-1">{stat.label}</div>
-              <div className="text-xs text-gray-500">{stat.description}</div>
+              <div className="mb-1 text-sm font-semibold text-primaryText">
+                {stat.label}
+              </div>
+              <div className="text-xs text-mutedText">{stat.description}</div>
             </div>
           ))}
         </div>
       </Container>
     </section>
-  )
+  );
 }
 
-export default StatsSection
-export { StatsSection, type StatsSectionProps }
+export default StatsSection;
+export type { StatsSectionProps };

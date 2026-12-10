@@ -1,100 +1,113 @@
-import React from "react"
-import Container from "../layout/Container"
-import { Badge } from "../common/Badge"
-import { SectionHeading } from "../common/SectionHeading"
+import React from "react";
+import Link from "next/link";
+import Container from "@/components/layout/Container";
+import { Badge } from "@/components/common/Badge";
+import { SectionHeading } from "@/components/common/SectionHeading";
+import {
+  AwardIcon,
+  BriefcaseIcon,
+  CodeIcon,
+  CpuIcon,
+  LayersIcon,
+  TrophyIcon,
+} from "@/components/common/Icons";
 
 type CategoriesSectionProps = {
-  className?: string
-}
+  className?: string;
+};
 
-const CategoriesSection: React.FC<CategoriesSectionProps> = ({ className }) => {
-  const categories = [
-    {
-      id: "competitive-programming",
-      title: "Competitive Programming",
-      description:
-        "Test your skills against programmers worldwide and climb the leaderboards.",
-    },
-    {
-      id: "data-structures-algorithms",
-      title: "Data Structures & Algorithms",
-      description:
-        "Master fundamental and advanced data structures for efficient problem solving.",
-    },
-    {
-      id: "icpc-preparation",
-      title: "ICPC Preparation",
-      description:
-        "Prepare for the International Collegiate Programming Contest with specialized training.",
-    },
-    {
-      id: "programming-fundamentals",
-      title: "Programming Fundamentals",
-      description:
-        "Build strong foundations in programming concepts and language fundamentals.",
-    },
-    {
-      id: "algorithmic-thinking",
-      title: "Algorithmic Thinking",
-      description:
-        "Develop systematic approaches to break down complex problems into solvable steps.",
-    },
-    {
-      id: "coding-interview",
-      title: "Coding Interview Preparation",
-      description:
-        "Ace technical interviews with pattern-based problem solving and mock interviews.",
-    },
-  ]
+const categories = [
+  {
+    id: "competitive-programming",
+    title: "Competitive Programming",
+    description:
+      "Test your skills against programmers worldwide and climb the leaderboards.",
+    href: "/#contests",
+    Icon: TrophyIcon,
+  },
+  {
+    id: "data-structures-algorithms",
+    title: "Data Structures & Algorithms",
+    description:
+      "Master fundamental and advanced data structures for efficient problem solving.",
+    href: "/#courses",
+    Icon: LayersIcon,
+  },
+  {
+    id: "icpc-preparation",
+    title: "ICPC Preparation",
+    description:
+      "Prepare for the International Collegiate Programming Contest with specialized training.",
+    href: "/#contests",
+    Icon: AwardIcon,
+  },
+  {
+    id: "programming-fundamentals",
+    title: "Programming Fundamentals",
+    description:
+      "Build strong foundations in programming concepts and language fundamentals.",
+    href: "/#courses",
+    Icon: CodeIcon,
+  },
+  {
+    id: "algorithmic-thinking",
+    title: "Algorithmic Thinking",
+    description:
+      "Develop systematic approaches to break down complex problems into solvable steps.",
+    href: "/#problem-solving",
+    Icon: CpuIcon,
+  },
+  {
+    id: "coding-interview",
+    title: "Coding Interview Preparation",
+    description:
+      "Ace technical interviews with pattern-based problem solving and mock interviews.",
+    href: "/#problem-solving",
+    Icon: BriefcaseIcon,
+  },
+];
 
-  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+export function CategoriesSection({ className }: CategoriesSectionProps) {
+  const baseClasses = "py-16 md:py-24 relative";
 
   return (
-    <section id="categories" className={className ? `${baseClasses} ${className}` : baseClasses}>
+    <section
+      id="categories"
+      className={className ? `${baseClasses} ${className}` : baseClasses}
+    >
       <Container>
         <SectionHeading level={2}>Learning Categories</SectionHeading>
-        <p className="text-gray-600 text-lg mb-8 max-w-2xl">
+        <p className="mb-10 max-w-2xl text-lg text-secondaryText">
           Choose your learning path and start mastering programming concepts today.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-          {categories.map((category) => (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map(({ id, title, description, href, Icon }) => (
             <div
-              key={category.id}
-              id={category.id}
-              className="group rounded-lg bg-white p-5 hover:bg-primaryBlue/5 transition-colors"
+              key={id}
+              className="group rounded-lg border border-border/70 bg-white p-6 transition-colors hover:border-primaryBlue/30 hover:bg-lightBlue/40"
             >
-              <Badge className="w-8 h-8 rounded-md flex items-center justify-center mb-4">
-                <svg
-                  className="w-4 h-4 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 2l3.09 6.26L22 9.5l-5 4.87 1.18 6.88L12 17.77l-6.18 3.21L7 14.14 2 9.5 5.91 6.26L12 2z"
-                  />
-                </svg>
+              <Badge className="mb-4 h-9 w-9 justify-center rounded-md">
+                <Icon className="h-4 w-4 text-white" />
               </Badge>
-              <h3 className="text-lg font-medium text-primaryText mb-2">
-                {category.title}
+              <h3 className="mb-2 text-lg font-semibold text-primaryText">
+                {title}
               </h3>
-              <p className="text-sm text-gray-500 line-clamp-2 mb-3">
-                {category.description}
+              <p className="mb-4 text-sm leading-relaxed text-secondaryText">
+                {description}
               </p>
-              <a
-                href={`/#${category.id}`}
-                className="text-primaryBlue text-sm font-medium hover:underline transition-colors"
+              <Link
+                href={href}
+                className="text-sm font-medium text-primaryBlue transition-colors hover:underline"
               >
                 Explore
-              </a>
+              </Link>
             </div>
           ))}
         </div>
       </Container>
     </section>
-  )
+  );
 }
 
-export default CategoriesSection
-export { CategoriesSection, type CategoriesSectionProps }
+export default CategoriesSection;
+export type { CategoriesSectionProps };

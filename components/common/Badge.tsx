@@ -1,30 +1,30 @@
-import React from "react"
+import React from "react";
 
 type BadgeProps = {
-  children: React.ReactNode
-  variant?: "default" | "secondary" | "outline"
-  className?: string
-}
+  children: React.ReactNode;
+  variant?: "default" | "secondary" | "outline";
+  className?: string;
+};
 
 const variantClasses = {
   default: "bg-primaryBlue text-white",
-  secondary: "bg-secondaryBg text-primaryText",
+  secondary: "bg-subtleBg text-primaryText",
   outline: "border border-primaryBlue text-primaryBlue hover:bg-primaryBlue/10",
-}
+};
 
-const Badge: React.FC<BadgeProps> = ({
+export function Badge({
   children,
   variant = "default",
   className,
-}) => {
-  const baseClasses = variantClasses[variant]
+}: BadgeProps) {
+  const baseClasses = `inline-flex items-center ${variantClasses[variant]}`;
 
   return (
     <span className={className ? `${baseClasses} ${className}` : baseClasses}>
       {children}
     </span>
-  )
+  );
 }
 
-export default Badge
-export { Badge, type BadgeProps }
+export default Badge;
+export type { BadgeProps };

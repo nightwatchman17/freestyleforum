@@ -1,11 +1,10 @@
-import React from "react"
+import React from "react";
+import { siteConfig } from "@/config/site";
 
-const Logo: React.FC = () => {
+export default function Logo() {
   return (
-    <span className="text-2xl font-bold text-primaryBlue">
-      freestyleforum
+    <span className="text-xl font-bold tracking-tight text-primaryBlue sm:text-2xl">
+      {siteConfig.name}
     </span>
-  )
+  );
 }
-
-export default Logo

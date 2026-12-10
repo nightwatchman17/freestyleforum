@@ -1,14 +1,15 @@
-import React from "react"
-import Link from "next/link"
-import Container from "./Container"
-import { SectionHeading } from "../common/SectionHeading"
+import React from "react";
+import Link from "next/link";
+import Container from "@/components/layout/Container";
+import { navigation } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
 
 type FooterProps = {
-  className?: string
-}
+  className?: string;
+};
 
-const Footer: React.FC<FooterProps> = ({ className }) => {
-  const baseClasses = "bg-gray-900 text-gray-300 py-12"
+export default function Footer({ className }: FooterProps) {
+  const baseClasses = "bg-darkSurface text-gray-300 py-12";
 
   return (
     <footer
@@ -17,82 +18,76 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
       aria-label="Footer"
     >
       <Container>
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+        <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <span className="block text-xl font-bold text-white">freestyleforum</span>
-            <span className="block text-sm text-gray-400 mt-1">
-              Think. Code. Compete. Grow.
+            <span className="block text-xl font-bold text-white">
+              {siteConfig.name}
             </span>
+            <p className="mt-2 max-w-xs text-sm text-gray-400">
+              {siteConfig.tagline}
+            </p>
           </div>
 
-          <div className="text-sm text-gray-400">
-            <SectionHeading level={3} className="!text-white text-base">
+          <div className="text-sm">
+            <h3 className="mb-3 text-base font-semibold text-white">
               Quick Links
-            </SectionHeading>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/" className="hover:text-gray-200 transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/#courses" className="hover:text-gray-200 transition-colors">
-                  Courses
-                </Link>
-              </li>
-              <li>
-                <Link href="/#problem-solving" className="hover:text-gray-200 transition-colors">
-                  Problem Solving
-                </Link>
-              </li>
-              <li>
-                <Link href="/#about" className="hover:text-gray-200 transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contact" className="hover:text-gray-200 transition-colors">
-                  Contact
-                </Link>
-              </li>
+            </h3>
+            <ul className="space-y-2 text-gray-400">
+              {navigation.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-white"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="text-sm text-gray-400">
-            <SectionHeading level={3} className="!text-white text-base">
+          <div className="text-sm">
+            <h3 className="mb-3 text-base font-semibold text-white">
               Learning Resources
-            </SectionHeading>
-            <ul className="space-y-2">
+            </h3>
+            <ul className="space-y-2 text-gray-400">
               <li>
-                <Link href="/#categories" className="hover:text-gray-200 transition-colors">
+                <Link
+                  href="/#categories"
+                  className="transition-colors hover:text-white"
+                >
                   Learning Categories
                 </Link>
               </li>
               <li>
-                <Link href="/#contests" className="hover:text-gray-200 transition-colors">
+                <Link
+                  href="/#contests"
+                  className="transition-colors hover:text-white"
+                >
                   ICPC Preparation
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#cta"
+                  className="transition-colors hover:text-white"
+                >
+                  Get Started
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between pt-6 border-t border-gray-800">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-gray-800 pt-6 md:flex-row md:items-center">
           <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} freestyleforum. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <Link href="/#cta" className="hover:text-gray-200 transition-colors" aria-label="Twitter">
-              Twitter
-            </Link>
-            <Link href="/#cta" className="hover:text-gray-200 transition-colors" aria-label="GitHub">
-              GitHub
-            </Link>
-          </div>
+          <p className="text-xs text-gray-400">
+            Built for problem solvers &amp; competitive programmers.
+          </p>
         </div>
       </Container>
     </footer>
-  )
+  );
 }
-
-export default Footer

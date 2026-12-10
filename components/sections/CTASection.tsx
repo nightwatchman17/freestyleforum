@@ -1,14 +1,15 @@
-import React from "react"
-import Link from "next/link"
-import Container from "../layout/Container"
+import React from "react";
+import Link from "next/link";
+import Container from "@/components/layout/Container";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 type CTASectionProps = {
-  className?: string
-}
+  className?: string;
+};
 
-const CTASection: React.FC<CTASectionProps> = ({ className }) => {
+export function CTASection({ className }: CTASectionProps) {
   const baseClasses =
-    "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden bg-gradient-to-br from-secondaryBg to-border"
+    "py-16 md:py-24 bg-gradient-to-br from-secondaryBg to-border";
 
   return (
     <section
@@ -16,24 +17,27 @@ const CTASection: React.FC<CTASectionProps> = ({ className }) => {
       className={className ? `${baseClasses} ${className}` : baseClasses}
     >
       <Container className="max-w-3xl text-center">
-        <div className="bg-white rounded-2xl p-8 md:p-12 max-w-md mx-auto">
-          <div className="text-4xl md:text-5xl font-bold text-primaryText mb-4">
+        <div className="mx-auto max-w-xl rounded-2xl border border-border/70 bg-white p-8 shadow-sm md:p-12">
+          <SectionHeading
+            level={2}
+            className="mb-4 text-3xl font-bold tracking-tight text-primaryText md:text-4xl"
+          >
             &ldquo;Your Next Breakthrough Starts Here.&rdquo;
-          </div>
-          <p className="text-gray-600 text-lg mb-8 max-w-md mx-auto">
-            Build stronger problem-solving skills, prepare for competitive programming, and take
-            your coding journey to the next level.
+          </SectionHeading>
+          <p className="mx-auto mb-8 max-w-md text-base text-secondaryText md:text-lg">
+            Build stronger problem-solving skills, prepare for competitive
+            programming, and take your coding journey to the next level.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               href="/#problem-solving"
-              className="bg-primaryBlue text-white px-8 py-3 rounded hover:bg-deepBlue transition-colors font-medium"
+              className="rounded-md bg-primaryBlue px-8 py-3 font-medium text-white transition-colors hover:bg-deepBlue"
             >
               Get Started
             </Link>
             <Link
               href="/#courses"
-              className="bg-white text-primaryBlue px-8 py-3 rounded border border-primaryBlue hover:bg-primaryBlue/10 transition-colors font-medium"
+              className="rounded-md border border-primaryBlue bg-white px-8 py-3 font-medium text-primaryBlue transition-colors hover:bg-lightBlue"
             >
               Browse Courses
             </Link>
@@ -41,8 +45,8 @@ const CTASection: React.FC<CTASectionProps> = ({ className }) => {
         </div>
       </Container>
     </section>
-  )
+  );
 }
 
-export default CTASection
-export { CTASection, type CTASectionProps }
+export default CTASection;
+export type { CTASectionProps };
