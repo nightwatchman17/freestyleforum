@@ -141,7 +141,7 @@
       var params = new URLSearchParams(window.location.search);
       var pre = params.get('track');
       if (pre) trackSelect.value = pre;
-    } catch (e) {}
+    } catch (e) { }
     updateCoursePreview(trackSelect.value);
     trackSelect.addEventListener('change', function () {
       updateCoursePreview(trackSelect.value);
@@ -149,7 +149,7 @@
   }
 
   /* Join form (Google Sheets Apps Script webhook + mailto fallback) */
-  var GOOGLE_SHEET_WEBHOOK_URL = ''; // Paste your deployed Apps Script Web App URL here
+  var GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwC508UPKHgGFjT3QvbfJnmz6d1vGf7jDcz6hCNptGtPwcfu-TnhltBhlF9y-pHKheQ/exec'; // Paste your deployed Apps Script Web App URL here
   var form = document.getElementById('join-form');
   var note = document.getElementById('form-note');
   var submitEnrollBtn = document.getElementById('submit-enroll-btn');
