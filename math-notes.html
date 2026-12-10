@@ -115,30 +115,43 @@
   <main id="main">
     <!-- Hero -->
     <section class="article-hero">
-      <div class="container">
-        <p class="chip reveal"><span class="chip-dot" aria-hidden="true"></span> Math notes · Free</p>
-        <h1 class="reveal">Conjectures, <span class="grad-text">plainly explained.</span></h1>
-        <p class="section-lead reveal">Four open questions that shape how we think about computation — written for problem solvers who want the <em>why</em>, not just the theorem. No sign-up, no paywall.</p>
-        <div class="article-hero__meta reveal">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h14v14H6.5A2.5 2.5 0 004 19.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            4 essays
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            About 30 minutes total
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Reviewed by our mentors
-          </span>
+      <div class="container article-hero__grid">
+        <div>
+          <p class="chip reveal"><span class="chip-dot" aria-hidden="true"></span> Math notes · Free</p>
+          <h1 class="reveal">Conjectures, <span class="grad-text">plainly explained.</span></h1>
+          <p class="section-lead reveal">Four open questions that shape how we think about computation — written for problem solvers who want the <em>why</em>, not just the theorem. No sign-up, no paywall.</p>
+          <div class="article-hero__meta reveal">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h14v14H6.5A2.5 2.5 0 004 19.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              4 essays
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              About 30 minutes total
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reviewed by our mentors
+            </span>
+          </div>
+          <nav class="topic-pills reveal" aria-label="Jump to essay">
+            <a class="topic-pill" href="#collatz">Collatz Conjecture</a>
+            <a class="topic-pill" href="#goldbach">Goldbach's Conjecture</a>
+            <a class="topic-pill" href="#p-vs-np">P vs NP</a>
+            <a class="topic-pill" href="#riemann">Riemann Hypothesis</a>
+          </nav>
         </div>
-        <nav class="topic-pills reveal" aria-label="Jump to essay">
-          <a class="topic-pill" href="#collatz">Collatz Conjecture</a>
-          <a class="topic-pill" href="#goldbach">Goldbach's Conjecture</a>
-          <a class="topic-pill" href="#p-vs-np">P vs NP</a>
-          <a class="topic-pill" href="#riemann">Riemann Hypothesis</a>
-        </nav>
+
+        <aside class="article-hero__card reveal" aria-label="Reading guide">
+          <p class="article-hero__card-kicker">Reading Guide</p>
+          <h3>4 Open Problems in Math &amp; CS</h3>
+          <ul class="article-hero__card-list">
+            <li><strong>Topics:</strong> Number Theory, Complexity, Analysis</li>
+            <li><strong>Format:</strong> Intuition, formulas &amp; Python code</li>
+            <li><strong>Access:</strong> Free, no sign-up required</li>
+          </ul>
+          <a class="btn btn-primary btn-sm" href="#collatz">Start reading →</a>
+        </aside>
       </div>
     </section>
 
