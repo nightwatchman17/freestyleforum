@@ -3,6 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/layout/Logo";
 import Container from "@/components/layout/Container";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { navigation } from "@/config/navigation";
 
 type NavbarProps = {
@@ -11,7 +12,7 @@ type NavbarProps = {
 
 export default function Navbar({ className }: NavbarProps) {
   const baseClasses =
-    "fixed top-0 left-0 right-0 z-50 border-b border-border/70 bg-white/90 backdrop-blur-md";
+    "fixed top-0 left-0 right-0 z-50 border-b border-border/70 bg-white/90 backdrop-blur-md dark:border-gray-800 dark:bg-darkBackground/90";
 
   return (
     <header className={className ? `${baseClasses} ${className}` : baseClasses}>
@@ -27,17 +28,18 @@ export default function Navbar({ className }: NavbarProps) {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="text-sm font-medium text-secondaryText transition-colors hover:text-primaryBlue"
+                  className="text-sm font-medium text-secondaryText transition-colors hover:text-primaryBlue dark:text-gray-300 dark:hover:text-blue-400"
                 >
                   {item.name}
                 </Link>
               ))}
             </div>
 
-            <div className="hidden md:flex md:items-center md:gap-4">
+            <div className="hidden md:flex md:items-center md:gap-3">
+              <ThemeToggle />
               <Link
                 href="/#cta"
-                className="text-sm font-medium text-primaryBlue transition-colors hover:text-deepBlue"
+                className="text-sm font-medium text-primaryBlue transition-colors hover:text-deepBlue dark:text-blue-400 dark:hover:text-blue-300"
               >
                 Login
               </Link>
@@ -49,7 +51,10 @@ export default function Navbar({ className }: NavbarProps) {
               </Link>
             </div>
 
-            <MobileMenu items={navigation} />
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
+              <MobileMenu items={navigation} />
+            </div>
           </div>
         </Container>
       </nav>

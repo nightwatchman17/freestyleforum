@@ -9,7 +9,8 @@ type FooterProps = {
 };
 
 export default function Footer({ className }: FooterProps) {
-  const baseClasses = "bg-darkSurface text-gray-300 py-12";
+  const baseClasses =
+    "bg-darkSurface text-gray-300 py-12 dark:bg-darkBackground dark:border-t dark:border-gray-800";
 
   return (
     <footer

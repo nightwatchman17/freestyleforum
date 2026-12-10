@@ -67,15 +67,15 @@ export function WhyChooseUsSection({ className }: WhyChooseUsSectionProps) {
           {benefits.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="rounded-lg border border-border/70 bg-white p-6 transition-colors hover:border-primaryBlue/30"
+              className="rounded-lg border border-border/70 bg-white p-6 transition-colors hover:border-primaryBlue/30 dark:border-gray-800 dark:bg-darkSurface dark:hover:border-blue-500/40"
             >
-              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-lightBlue">
-                <Icon className="h-5 w-5 text-primaryBlue" />
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-lightBlue dark:bg-blue-950/60">
+                <Icon className="h-5 w-5 text-primaryBlue dark:text-blue-400" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-primaryText">
+              <h3 className="mb-2 text-lg font-semibold text-primaryText dark:text-white">
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText">
+              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
                 {description}
               </p>
             </div>

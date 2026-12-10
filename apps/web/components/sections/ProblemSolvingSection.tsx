@@ -44,7 +44,7 @@ export function ProblemSolvingSection({
     >
       <Container>
         <SectionHeading level={2}>Problem Solving Environment</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-secondaryText">
+        <p className="mb-10 max-w-2xl text-lg text-secondaryText dark:text-gray-300">
           Practice problem-solving with topic-based exercises, difficulty
           levels, and comprehensive algorithm and data structure coverage.
         </p>
@@ -52,15 +52,15 @@ export function ProblemSolvingSection({
           {highlights.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="rounded-lg border border-border/70 bg-white p-6"
+              className="rounded-lg border border-border/70 bg-white p-6 dark:border-gray-800 dark:bg-darkSurface"
             >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10">
-                <Icon className="h-6 w-6 text-primaryBlue" />
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10 dark:bg-blue-950/60">
+                <Icon className="h-6 w-6 text-primaryBlue dark:text-blue-400" />
               </div>
-              <h3 className="mb-2 text-xl font-semibold text-primaryText">
+              <h3 className="mb-2 text-xl font-semibold text-primaryText dark:text-white">
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText">
+              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
                 {description}
               </p>
             </div>

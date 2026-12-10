@@ -24,7 +24,7 @@ const tracks = [
 ];
 
 export function ICPCSection({ className }: ICPCSectionProps) {
-  const baseClasses = "py-16 md:py-24 bg-secondaryBg";
+  const baseClasses = "py-16 md:py-24 bg-secondaryBg dark:bg-darkSurface/60";
 
   return (
     <section
@@ -34,7 +34,7 @@ export function ICPCSection({ className }: ICPCSectionProps) {
     >
       <Container>
         <SectionHeading level={2}>ICPC and Contest Preparation</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-secondaryText">
+        <p className="mb-10 max-w-2xl text-lg text-secondaryText dark:text-gray-300">
           Prepare for competitive programming contests and ICPC with specialized
           training in team collaboration, algorithmic thinking, and contest
           strategy.
@@ -43,25 +43,25 @@ export function ICPCSection({ className }: ICPCSectionProps) {
           {tracks.map(({ title, description, Icon }) => (
             <div
               key={title}
-              className="rounded-lg border border-border/70 bg-white p-6"
+              className="rounded-lg border border-border/70 bg-white p-6 dark:border-gray-800 dark:bg-darkSurface"
             >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10">
-                <Icon className="h-6 w-6 text-primaryBlue" />
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10 dark:bg-blue-950/60">
+                <Icon className="h-6 w-6 text-primaryBlue dark:text-blue-400" />
               </div>
-              <h3 className="mb-2 text-xl font-semibold text-primaryText">
+              <h3 className="mb-2 text-xl font-semibold text-primaryText dark:text-white">
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText">
+              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
                 {description}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-8 border-t border-border/70 pt-8">
+        <div className="mt-8 border-t border-border/70 pt-8 dark:border-gray-800">
           <Link
             href="/#cta"
-            className="font-medium text-primaryBlue transition-colors hover:underline"
+            className="font-medium text-primaryBlue transition-colors hover:underline dark:text-blue-400"
           >
             Prepare for Your Next Contest →
           </Link>

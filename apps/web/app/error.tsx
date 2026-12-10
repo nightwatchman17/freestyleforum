@@ -14,15 +14,15 @@ export default function Error({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-secondaryBg py-24">
+    <main className="flex min-h-screen items-center justify-center bg-secondaryBg py-24 dark:bg-darkBackground">
       <Container className="max-w-lg text-center">
-        <p className="font-mono text-sm font-semibold uppercase tracking-wider text-primaryBlue">
+        <p className="font-mono text-sm font-semibold uppercase tracking-wider text-primaryBlue dark:text-blue-400">
           Unexpected Error
         </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight text-primaryText">
+        <h1 className="mt-3 text-4xl font-bold tracking-tight text-primaryText dark:text-white">
           Something went wrong
         </h1>
-        <p className="mt-4 text-base text-secondaryText">
+        <p className="mt-4 text-base text-secondaryText dark:text-gray-300">
           An unexpected error occurred while loading this page. Please try again.
         </p>
         <div className="mt-8 flex justify-center">

@@ -8,8 +8,9 @@ type BadgeProps = {
 
 const variantClasses = {
   default: "bg-primaryBlue text-white",
-  secondary: "bg-subtleBg text-primaryText",
-  outline: "border border-primaryBlue text-primaryBlue hover:bg-primaryBlue/10",
+  secondary: "bg-subtleBg text-primaryText dark:bg-gray-800 dark:text-gray-100",
+  outline:
+    "border border-primaryBlue text-primaryBlue hover:bg-primaryBlue/10 dark:border-blue-400 dark:text-blue-400",
 };
 
 export function Badge({

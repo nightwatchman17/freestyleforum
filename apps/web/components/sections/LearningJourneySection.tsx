@@ -46,7 +46,7 @@ const steps = [
 export function LearningJourneySection({
   className,
 }: LearningJourneySectionProps) {
-  const baseClasses = "py-16 md:py-24 bg-secondaryBg";
+  const baseClasses = "py-16 md:py-24 bg-secondaryBg dark:bg-darkSurface/60";
 
   return (
     <section className={className ? `${baseClasses} ${className}` : baseClasses}>
@@ -56,18 +56,18 @@ export function LearningJourneySection({
           {steps.map(({ step, label, description, Icon }) => (
             <div
               key={step}
-              className="rounded-lg border border-border/70 bg-white p-6 text-center transition-transform hover:scale-[1.01]"
+              className="rounded-lg border border-border/70 bg-white p-6 text-center transition-transform hover:scale-[1.01] dark:border-gray-800 dark:bg-darkSurface"
             >
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10">
-                <Icon className="h-6 w-6 text-primaryBlue" />
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10 dark:bg-blue-950/60">
+                <Icon className="h-6 w-6 text-primaryBlue dark:text-blue-400" />
               </div>
-              <div className="mb-2 text-2xl font-bold text-primaryBlue">
+              <div className="mb-2 text-2xl font-bold text-primaryBlue dark:text-blue-400">
                 {step}
               </div>
-              <h3 className="mb-2 text-base font-semibold text-primaryText">
+              <h3 className="mb-2 text-base font-semibold text-primaryText dark:text-white">
                 {label}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText">
+              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
                 {description}
               </p>
             </div>

@@ -33,7 +33,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex items-center justify-center rounded-md p-2 text-secondaryText transition-colors hover:bg-subtleBg hover:text-primaryText"
+        className="inline-flex items-center justify-center rounded-md p-2 text-secondaryText transition-colors hover:bg-subtleBg hover:text-primaryText dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
       >
         {isOpen ? (
           <CloseIcon className="h-6 w-6" />
@@ -45,7 +45,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="fixed inset-x-0 top-16 z-40 border-b border-border bg-white px-4 py-6 shadow-lg"
+          className="fixed inset-x-0 top-16 z-40 border-b border-border bg-white px-4 py-6 shadow-lg dark:border-gray-800 dark:bg-darkBackground"
         >
           <div className="flex flex-col space-y-3">
             {items.map((item) => (
@@ -53,17 +53,17 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-md px-3 py-2 text-base font-medium text-secondaryText transition-colors hover:bg-lightBlue hover:text-primaryBlue"
+                className="rounded-md px-3 py-2 text-base font-medium text-secondaryText transition-colors hover:bg-lightBlue hover:text-primaryBlue dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-blue-400"
               >
                 {item.name}
               </Link>
             ))}
           </div>
-          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4">
+          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4 dark:border-gray-800">
             <Link
               href="/#cta"
               onClick={() => setIsOpen(false)}
-              className="rounded-md border border-primaryBlue px-4 py-2.5 text-center text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue"
+              className="rounded-md border border-primaryBlue px-4 py-2.5 text-center text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue dark:border-blue-500 dark:text-blue-400 dark:hover:bg-gray-800"
             >
               Login
             </Link>

@@ -24,10 +24,10 @@ export function HeroSection({ className }: HeroSectionProps) {
             <SectionHeading level={1}>
               Think. Code. Compete. Grow.
             </SectionHeading>
-            <p className="mb-4 max-w-xl text-lg text-secondaryText md:text-xl">
+            <p className="mb-4 max-w-xl text-lg text-secondaryText dark:text-gray-300 md:text-xl">
               Your Journey to Becoming a Better Programmer Starts Here.
             </p>
-            <p className="mb-8 max-w-xl text-base leading-relaxed text-mutedText md:text-lg">
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-mutedText dark:text-gray-400 md:text-lg">
               Master problem solving, strengthen your algorithmic thinking,
               prepare for ICPC, and build your programming future with
               freestyleforum.
@@ -41,7 +41,7 @@ export function HeroSection({ className }: HeroSectionProps) {
               </Link>
               <Link
                 href="/#problem-solving"
-                className="rounded-md border border-primaryBlue bg-white px-6 py-3 text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue md:text-base"
+                className="rounded-md border border-primaryBlue bg-white px-6 py-3 text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue dark:border-blue-500 dark:bg-darkSurface dark:text-blue-400 dark:hover:bg-gray-800 md:text-base"
               >
                 Start Problem Solving
               </Link>

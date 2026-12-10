@@ -29,7 +29,8 @@ const stats = [
 ];
 
 export function StatsSection({ className }: StatsSectionProps) {
-  const baseClasses = "py-16 md:py-20 bg-secondaryBg border-y border-border/60";
+  const baseClasses =
+    "py-16 md:py-20 bg-secondaryBg border-y border-border/60 dark:bg-darkSurface/60 dark:border-gray-800";
 
   return (
     <section
@@ -41,15 +42,17 @@ export function StatsSection({ className }: StatsSectionProps) {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border border-border/60 bg-white p-6 text-center"
+              className="rounded-lg border border-border/60 bg-white p-6 text-center dark:border-gray-800 dark:bg-darkSurface"
             >
-              <div className="mb-2 text-4xl font-bold text-primaryBlue md:text-5xl">
+              <div className="mb-2 text-4xl font-bold text-primaryBlue dark:text-blue-400 md:text-5xl">
                 {stat.value}
               </div>
-              <div className="mb-1 text-sm font-semibold text-primaryText">
+              <div className="mb-1 text-sm font-semibold text-primaryText dark:text-white">
                 {stat.label}
               </div>
-              <div className="text-xs text-mutedText">{stat.description}</div>
+              <div className="text-xs text-mutedText dark:text-gray-400">
+                {stat.description}
+              </div>
             </div>
           ))}
         </div>
