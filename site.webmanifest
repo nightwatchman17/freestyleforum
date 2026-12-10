@@ -4,8 +4,8 @@
   "description": "Competitive programming, math olympiad preparation, and problem-solving mentorship.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "background_color": "#162238",
+  "theme_color": "#162238",
   "icons": [
     {
       "src": "assets/favicon.png",
