@@ -3494,16 +3494,6 @@ select.form-input:invalid {
   flex-wrap: wrap;
 }
 
-.course-card__actions .btn-ghost {
-  border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.course-card__actions .btn-ghost:hover {
-  border-color: var(--accent-soft);
-  background: rgba(56, 189, 248, 0.1);
-}
-
 /* Community Mindset Speeches */
 .speeches-grid {
   display: grid;
