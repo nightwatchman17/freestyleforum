@@ -331,4 +331,15 @@
   topBtn.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
+
+  /* Syllabus expand/collapse all toggle */
+  var toggleSyllabusBtn = document.getElementById('toggle-syllabus-btn');
+  if (toggleSyllabusBtn) {
+    var syllabusModules = Array.prototype.slice.call(document.querySelectorAll('.syllabus-module'));
+    toggleSyllabusBtn.addEventListener('click', function () {
+      var anyClosed = syllabusModules.some(function (el) { return !el.open; });
+      syllabusModules.forEach(function (el) { el.open = anyClosed; });
+      toggleSyllabusBtn.textContent = anyClosed ? 'Collapse all' : 'Expand all';
+    });
+  }
 })();
