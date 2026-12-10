@@ -3958,6 +3958,20 @@ select.form-input option:disabled {
   letter-spacing: 0.03em;
 }
 
+.label-required {
+  color: var(--rose);
+  margin-left: 3px;
+  font-weight: 700;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--rose);
+  min-height: 1.1em;
+  line-height: 1.35;
+}
+
 .class-badge {
   font-family: var(--font-mono);
   font-size: 0.74rem;

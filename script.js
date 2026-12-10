@@ -161,6 +161,26 @@
     note.className = 'form-note' + (type ? ' is-' + type : '');
   }
 
+  function setFieldError(el, errId, msg) {
+    if (el) {
+      el.classList.add('is-invalid');
+      el.setAttribute('aria-invalid', 'true');
+    }
+    var errEl = document.getElementById(errId);
+    if (errEl) errEl.textContent = msg;
+    showNote(msg, 'error');
+    if (el) el.focus();
+  }
+
+  function clearFieldError(el, errId) {
+    if (el) {
+      el.classList.remove('is-invalid');
+      el.removeAttribute('aria-invalid');
+    }
+    var errEl = document.getElementById(errId);
+    if (errEl) errEl.textContent = '';
+  }
+
   function validateForm() {
     var nameEl = document.getElementById('name');
     var emailEl = document.getElementById('email');
@@ -169,9 +189,13 @@
     var trxEl = document.getElementById('transaction-id');
     var messageEl = document.getElementById('message');
 
-    [nameEl, emailEl, trackEl, paymentEl, trxEl].forEach(function (el) {
-      if (el) el.classList.remove('is-invalid');
-    });
+    [
+      [nameEl, 'err-name'],
+      [emailEl, 'err-email'],
+      [trackEl, 'err-track'],
+      [paymentEl, 'err-payment-method'],
+      [trxEl, 'err-transaction-id']
+    ].forEach(function (pair) { clearFieldError(pair[0], pair[1]); });
 
     var name = (nameEl.value || '').trim();
     var email = (emailEl.value || '').trim();
@@ -181,33 +205,23 @@
     var message = (messageEl.value || '').trim();
 
     if (!name) {
-      nameEl.classList.add('is-invalid');
-      showNote('Please enter your name.', 'error');
-      nameEl.focus();
+      setFieldError(nameEl, 'err-name', 'Please enter your full name.');
       return null;
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      emailEl.classList.add('is-invalid');
-      showNote('Please enter a valid email address.', 'error');
-      emailEl.focus();
+      setFieldError(emailEl, 'err-email', 'Please enter a valid email address.');
       return null;
     }
     if (!track) {
-      trackEl.classList.add('is-invalid');
-      showNote('Please choose a course — or “Not sure yet / need guidance”.', 'error');
-      trackEl.focus();
+      setFieldError(trackEl, 'err-track', 'Please select a course.');
       return null;
     }
     if (paymentEl && !paymentMethod) {
-      paymentEl.classList.add('is-invalid');
-      showNote('Please select your payment method (bKash or Nagad).', 'error');
-      paymentEl.focus();
+      setFieldError(paymentEl, 'err-payment-method', 'Please select bKash or Nagad.');
       return null;
     }
     if (trxEl && !transactionId) {
-      trxEl.classList.add('is-invalid');
-      showNote('Please enter your Transaction ID.', 'error');
-      trxEl.focus();
+      setFieldError(trxEl, 'err-transaction-id', 'Please enter your Transaction ID.');
       return null;
     }
 
@@ -239,11 +253,17 @@
   }
 
   if (form) {
-    ['name', 'email', 'track', 'payment-method', 'transaction-id'].forEach(function (id) {
-      var el = document.getElementById(id);
+    [
+      ['name', 'err-name'],
+      ['email', 'err-email'],
+      ['track', 'err-track'],
+      ['payment-method', 'err-payment-method'],
+      ['transaction-id', 'err-transaction-id']
+    ].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
       if (!el) return;
-      el.addEventListener('input', function () { el.classList.remove('is-invalid'); });
-      el.addEventListener('change', function () { el.classList.remove('is-invalid'); });
+      el.addEventListener('input', function () { clearFieldError(el, pair[1]); });
+      el.addEventListener('change', function () { clearFieldError(el, pair[1]); });
     });
 
     form.addEventListener('submit', function (e) {

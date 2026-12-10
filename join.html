@@ -192,23 +192,26 @@
           <form class="enroll-form" id="join-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="name">Full name</label>
+                <label class="form-label" for="name">Full name <span class="label-required" aria-hidden="true">*</span></label>
                 <input class="form-input" type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                <p class="field-error" id="err-name" aria-live="polite"></p>
               </div>
               <div class="form-group">
-                <label class="form-label" for="email">Email</label>
+                <label class="form-label" for="email">Email <span class="label-required" aria-hidden="true">*</span></label>
                 <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <p class="field-error" id="err-email" aria-live="polite"></p>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="track">Course you are interested in</label>
+              <label class="form-label" for="track">Course you are interested in <span class="label-required" aria-hidden="true">*</span></label>
               <select class="form-input" id="track" name="track" required>
                 <option value="" disabled selected>Select a course</option>
                 <option value="Code Camp 1.0">Code Camp 1.0 — C++ &amp; problem solving from basic</option>
                 <option value="Math Olympiad BaseCamp">Math Olympiad BaseCamp — Math olympiad preparation</option>
                 <option value="Not sure yet">Not sure yet / need guidance</option>
               </select>
+              <p class="field-error" id="err-track" aria-live="polite"></p>
             </div>
 
             <div class="payment-info-box">
@@ -218,16 +221,18 @@
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="payment-method">Payment method</label>
+                <label class="form-label" for="payment-method">Payment method <span class="label-required" aria-hidden="true">*</span></label>
                 <select class="form-input" id="payment-method" name="paymentMethod" required>
                   <option value="" disabled selected>Select bKash or Nagad</option>
                   <option value="bKash">bKash</option>
                   <option value="Nagad">Nagad</option>
                 </select>
+                <p class="field-error" id="err-payment-method" aria-live="polite"></p>
               </div>
               <div class="form-group">
-                <label class="form-label" for="transaction-id">Transaction ID</label>
+                <label class="form-label" for="transaction-id">Transaction ID <span class="label-required" aria-hidden="true">*</span></label>
                 <input class="form-input" type="text" id="transaction-id" name="transactionId" placeholder="e.g. 9A7BC12DEF" required>
+                <p class="field-error" id="err-transaction-id" aria-live="polite"></p>
               </div>
             </div>
 
