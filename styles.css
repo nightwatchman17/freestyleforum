@@ -3578,6 +3578,37 @@ select.form-input:invalid {
   background: rgba(56, 189, 248, 0.1);
 }
 
+/* Footer polish */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(14, 23, 38, 0.45) 0%, rgba(10, 17, 29, 0.92) 100%);
+}
+
+.footer-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 14px;
+}
+
+.footer-links a {
+  display: inline-block;
+  padding: 3px 0;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.footer-links a:hover {
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
