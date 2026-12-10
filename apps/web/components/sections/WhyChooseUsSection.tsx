@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "@/components/layout/Container";
+import { Card } from "@/components/common/Card";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import {
   BookOpenIcon,
@@ -65,20 +66,17 @@ export function WhyChooseUsSection({ className }: WhyChooseUsSectionProps) {
         <SectionHeading level={2}>Why Choose freestyleforum?</SectionHeading>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map(({ title, description, Icon }) => (
-            <div
-              key={title}
-              className="rounded-lg border border-border/70 bg-white p-6 transition-colors hover:border-primaryBlue/30 dark:border-gray-800 dark:bg-darkSurface dark:hover:border-blue-500/40"
-            >
-              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-md bg-lightBlue dark:bg-blue-950/60">
-                <Icon className="h-5 w-5 text-primaryBlue dark:text-blue-400" />
+            <Card key={title} hoverable>
+              <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-accentSoft">
+                <Icon className="h-5 w-5 text-accent" />
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-primaryText dark:text-white">
+              <h3 className="mb-2 text-lg font-semibold text-textPrimary">
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
+              <p className="text-sm leading-relaxed text-textSecondary">
                 {description}
               </p>
-            </div>
+            </Card>
           ))}
         </div>
       </Container>

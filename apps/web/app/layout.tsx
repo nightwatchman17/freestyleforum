@@ -77,7 +77,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="bg-white font-sans text-primaryText antialiased transition-colors dark:bg-darkBackground dark:text-gray-100">
+      <body className="bg-surface font-sans text-textPrimary antialiased transition-colors duration-200">
         <ThemeProvider>
           <a
             href="#main-content"

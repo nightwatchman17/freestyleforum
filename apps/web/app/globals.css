@@ -2,6 +2,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-default: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+}
+
+.dark {
+  --surface: #0f172a;
+  --surface-elevated: #020617;
+  --surface-subtle: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-default: #1e293b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+}
+
 @theme {
   --color-primaryBlue: #2563EB;
   --color-deepBlue: #1D4ED8;
@@ -17,6 +43,17 @@
 }
 
 @theme inline {
+  --color-surface: var(--surface);
+  --color-surfaceElevated: var(--surface-elevated);
+  --color-surfaceSubtle: var(--surface-subtle);
+  --color-textPrimary: var(--text-primary);
+  --color-textSecondary: var(--text-secondary);
+  --color-textMuted: var(--text-muted);
+  --color-borderDefault: var(--border-default);
+  --color-accent: var(--accent);
+  --color-accentHover: var(--accent-hover);
+  --color-accentSoft: var(--accent-soft);
+
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }

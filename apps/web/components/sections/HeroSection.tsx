@@ -1,7 +1,8 @@
 import React from "react";
-import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { Button } from "@/components/common/Button";
+import { Badge } from "@/components/common/Badge";
 import { CheckCircleIcon, TerminalIcon } from "@/components/common/Icons";
 
 type HeroSectionProps = {
@@ -14,37 +15,37 @@ export function HeroSection({ className }: HeroSectionProps) {
   return (
     <section className={className ? `${baseClasses} ${className}` : baseClasses}>
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primaryBlue/10 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accentSoft/70 to-transparent"
         aria-hidden="true"
       />
 
       <Container className="relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
+            <Badge
+              variant="secondary"
+              className="mb-5 rounded-full px-3.5 py-1 text-xs font-medium text-accent"
+            >
+              Competitive Programming &amp; ICPC Platform
+            </Badge>
             <SectionHeading level={1}>
               Think. Code. Compete. Grow.
             </SectionHeading>
-            <p className="mb-4 max-w-xl text-lg text-secondaryText dark:text-gray-300 md:text-xl">
+            <p className="mb-4 max-w-xl text-lg text-textSecondary md:text-xl">
               Your Journey to Becoming a Better Programmer Starts Here.
             </p>
-            <p className="mb-8 max-w-xl text-base leading-relaxed text-mutedText dark:text-gray-400 md:text-lg">
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-textMuted md:text-lg">
               Master problem solving, strengthen your algorithmic thinking,
               prepare for ICPC, and build your programming future with
               freestyleforum.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link
-                href="/#courses"
-                className="rounded-md bg-primaryBlue px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-deepBlue md:text-base"
-              >
+              <Button href="/#courses" variant="primary" size="lg">
                 Explore Courses
-              </Link>
-              <Link
-                href="/#problem-solving"
-                className="rounded-md border border-primaryBlue bg-white px-6 py-3 text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue dark:border-blue-500 dark:bg-darkSurface dark:text-blue-400 dark:hover:bg-gray-800 md:text-base"
-              >
+              </Button>
+              <Button href="/#problem-solving" variant="outline" size="lg">
                 Start Problem Solving
-              </Link>
+              </Button>
             </div>
           </div>
 
@@ -59,11 +60,11 @@ export function HeroSection({ className }: HeroSectionProps) {
                   <span className="h-3 w-3 rounded-full bg-amber-400/80" />
                   <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
                   <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-gray-400">
-                    <TerminalIcon className="h-3.5 w-3.5 text-primaryBlue" />
+                    <TerminalIcon className="h-3.5 w-3.5 text-blue-400" />
                     binary_search.ts
                   </span>
                 </div>
-                <span className="rounded bg-primaryBlue/20 px-2 py-0.5 font-mono text-xs text-blue-300">
+                <span className="rounded bg-blue-500/20 px-2 py-0.5 font-mono text-xs text-blue-300">
                   O(log n)
                 </span>
               </div>

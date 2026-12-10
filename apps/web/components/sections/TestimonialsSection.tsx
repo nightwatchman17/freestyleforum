@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "@/components/layout/Container";
+import { Card } from "@/components/common/Card";
 import { SectionHeading } from "@/components/common/SectionHeading";
 
 type TestimonialsSectionProps = {
@@ -40,28 +41,30 @@ export function TestimonialsSection({ className }: TestimonialsSectionProps) {
     >
       <Container>
         <SectionHeading level={2}>Testimonials</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-secondaryText dark:text-gray-300">
+        <p className="mb-10 max-w-2xl text-lg text-textSecondary">
           See what our learners have to say about their journey with
           freestyleforum.
         </p>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((testimonial) => (
-            <article
+            <Card
               key={testimonial.id}
-              className="flex flex-col justify-between rounded-lg border border-border/70 bg-white p-6 transition-colors hover:border-primaryBlue/30 dark:border-gray-800 dark:bg-darkSurface dark:hover:border-blue-500/40"
+              as="article"
+              hoverable
+              className="flex flex-col justify-between"
             >
-              <blockquote className="mb-6 text-sm leading-relaxed text-secondaryText dark:text-gray-300">
+              <blockquote className="mb-6 text-sm leading-relaxed text-textSecondary">
                 &ldquo;{testimonial.text}&rdquo;
               </blockquote>
-              <div className="border-t border-border/60 pt-4 dark:border-gray-800">
-                <div className="font-semibold text-primaryText dark:text-white">
+              <div className="border-t border-borderDefault pt-4">
+                <div className="font-semibold text-textPrimary">
                   {testimonial.name}
                 </div>
-                <div className="text-xs text-mutedText dark:text-gray-400">
+                <div className="text-xs text-textMuted">
                   {testimonial.role} • {testimonial.company}
                 </div>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       </Container>

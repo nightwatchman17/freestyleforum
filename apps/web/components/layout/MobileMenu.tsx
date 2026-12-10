@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { NavItem } from "@/config/navigation";
 import { CloseIcon, MenuIcon } from "@/components/common/Icons";
+import { Button } from "@/components/common/Button";
 
 type MobileMenuProps = {
   items: NavItem[];
@@ -26,14 +27,14 @@ export function MobileMenu({ items }: MobileMenuProps) {
   }, [isOpen]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-controls="mobile-navigation"
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-        className="inline-flex items-center justify-center rounded-md p-2 text-secondaryText transition-colors hover:bg-subtleBg hover:text-primaryText dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white"
+        className="inline-flex items-center justify-center rounded-lg p-2 text-textSecondary transition-colors hover:bg-surfaceSubtle hover:text-textPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {isOpen ? (
           <CloseIcon className="h-6 w-6" />
@@ -45,35 +46,35 @@ export function MobileMenu({ items }: MobileMenuProps) {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="fixed inset-x-0 top-16 z-40 border-b border-border bg-white px-4 py-6 shadow-lg dark:border-gray-800 dark:bg-darkBackground"
+          className="fixed inset-x-0 top-16 z-40 border-b border-borderDefault bg-surface px-4 py-6 shadow-xl"
         >
-          <div className="flex flex-col space-y-3">
+          <div className="flex flex-col space-y-2">
             {items.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-md px-3 py-2 text-base font-medium text-secondaryText transition-colors hover:bg-lightBlue hover:text-primaryBlue dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-blue-400"
+                className="rounded-lg px-3 py-2 text-base font-medium text-textSecondary transition-colors hover:bg-accentSoft hover:text-accent"
               >
                 {item.name}
               </Link>
             ))}
           </div>
-          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4 dark:border-gray-800">
-            <Link
+          <div className="mt-6 flex flex-col gap-3 border-t border-borderDefault pt-4">
+            <Button
               href="/#cta"
-              onClick={() => setIsOpen(false)}
-              className="rounded-md border border-primaryBlue px-4 py-2.5 text-center text-sm font-medium text-primaryBlue transition-colors hover:bg-lightBlue dark:border-blue-500 dark:text-blue-400 dark:hover:bg-gray-800"
+              variant="outline"
+              className="w-full"
             >
               Login
-            </Link>
-            <Link
+            </Button>
+            <Button
               href="/#courses"
-              onClick={() => setIsOpen(false)}
-              className="rounded-md bg-primaryBlue px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-deepBlue"
+              variant="primary"
+              className="w-full"
             >
               Get Started
-            </Link>
+            </Button>
           </div>
         </div>
       )}

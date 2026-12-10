@@ -1,17 +1,44 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import Container from "@/components/layout/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { Badge } from "@/components/common/Badge";
-import { courses } from "@/data/courses";
+import { Badge, type BadgeVariant } from "@/components/common/Badge";
+import { Card } from "@/components/common/Card";
+import { type CourseDifficulty, courses } from "@/data/courses";
 
 type FeaturedCoursesSectionProps = {
   className?: string;
 };
 
+type FilterOption = "All" | CourseDifficulty;
+
+const filters: FilterOption[] = ["All", "Beginner", "Intermediate", "Advanced"];
+
+const difficultyVariant: Record<CourseDifficulty, BadgeVariant> = {
+  Beginner: "beginner",
+  Intermediate: "intermediate",
+  Advanced: "advanced",
+};
+
+const cardHeaderGradient: Record<CourseDifficulty, string> = {
+  Beginner: "from-emerald-600 to-teal-700",
+  Intermediate: "from-blue-600 to-indigo-700",
+  Advanced: "from-primaryBlue to-deepBlue",
+};
+
 export function FeaturedCoursesSection({
   className,
 }: FeaturedCoursesSectionProps) {
-  const baseClasses = "py-16 md:py-24 bg-secondaryBg dark:bg-darkSurface/60";
+  const [selectedDifficulty, setSelectedDifficulty] =
+    useState<FilterOption>("All");
+
+  const filteredCourses =
+    selectedDifficulty === "All"
+      ? courses
+      : courses.filter((c) => c.difficulty === selectedDifficulty);
+
+  const baseClasses = "py-16 md:py-24 bg-surfaceElevated";
 
   return (
     <section
@@ -19,41 +46,79 @@ export function FeaturedCoursesSection({
       className={className ? `${baseClasses} ${className}` : baseClasses}
     >
       <Container>
-        <SectionHeading level={2}>Featured Courses</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-secondaryText dark:text-gray-300">
-          Browse our curated selection of courses designed to level up your skills.
-        </p>
+        <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <SectionHeading level={2}>Featured Courses</SectionHeading>
+            <p className="max-w-2xl text-lg text-textSecondary">
+              Browse our curated selection of courses designed to level up your
+              skills.
+            </p>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Filter courses by difficulty"
+            className="inline-flex flex-wrap gap-1.5 rounded-xl border border-borderDefault bg-surface p-1"
+          >
+            {filters.map((filter) => {
+              const active = selectedDifficulty === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setSelectedDifficulty(filter)}
+                  aria-pressed={active}
+                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                    active
+                      ? "bg-accent text-white shadow-xs"
+                      : "text-textSecondary hover:bg-surfaceSubtle hover:text-textPrimary"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {courses.map((course) => (
-            <article
+          {filteredCourses.map((course) => (
+            <Card
               key={course.id}
-              className="flex flex-col rounded-lg border border-border/70 bg-white p-6 transition-shadow duration-300 hover:shadow-lg dark:border-gray-800 dark:bg-darkSurface"
+              as="article"
+              hoverable
+              className="flex flex-col"
             >
-              <div className="mb-4 flex aspect-video items-end rounded-md bg-gradient-to-br from-primaryBlue to-deepBlue p-4">
+              <div
+                className={`mb-4 flex aspect-video items-end rounded-lg bg-gradient-to-br ${cardHeaderGradient[course.difficulty]} p-4`}
+              >
                 <span className="font-mono text-xs uppercase tracking-wider text-white/95">
                   {course.difficulty} • {course.duration}
                 </span>
               </div>
-              <h3 className="mb-2 text-lg font-semibold text-primaryText dark:text-white">
+              <h3 className="mb-2 text-lg font-semibold text-textPrimary">
                 {course.title}
               </h3>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-secondaryText dark:text-gray-300">
+              <p className="mb-4 flex-1 text-sm leading-relaxed text-textSecondary">
                 {course.description}
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-4 dark:border-gray-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-borderDefault pt-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-primaryText dark:text-gray-200">
+                  <span className="text-sm font-medium text-textPrimary">
                     {course.instructor}
                   </span>
-                  <Badge className="rounded-full px-2.5 py-0.5 text-xs font-medium">
+                  <Badge
+                    variant={difficultyVariant[course.difficulty]}
+                    className="rounded-full px-2.5 py-0.5 text-xs font-medium"
+                  >
                     {course.difficulty}
                   </Badge>
                 </div>
-                <div className="text-xs text-mutedText dark:text-gray-400">
+                <div className="text-xs text-textMuted">
                   {course.duration} • {course.lessons} lessons
                 </div>
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       </Container>

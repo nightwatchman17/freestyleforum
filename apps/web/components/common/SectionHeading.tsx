@@ -7,9 +7,9 @@ type SectionHeadingProps = {
 };
 
 const defaultLevelClasses: Record<1 | 2 | 3, string> = {
-  1: "text-4xl md:text-5xl font-bold text-primaryText dark:text-white leading-tight tracking-tight mb-4",
-  2: "text-2xl md:text-3xl font-bold text-primaryText dark:text-white tracking-tight mb-4",
-  3: "text-xl font-semibold text-primaryText dark:text-white mb-4",
+  1: "text-4xl md:text-5xl font-bold text-textPrimary leading-tight tracking-tight mb-4",
+  2: "text-2xl md:text-3xl font-bold text-textPrimary tracking-tight mb-4",
+  3: "text-xl font-semibold text-textPrimary mb-4",
 };
 
 export function SectionHeading({

@@ -10,7 +10,7 @@ type FooterProps = {
 
 export default function Footer({ className }: FooterProps) {
   const baseClasses =
-    "bg-darkSurface text-gray-300 py-12 dark:bg-darkBackground dark:border-t dark:border-gray-800";
+    "bg-darkBackground text-gray-300 py-14 border-t border-gray-800/80";
 
   return (
     <footer
@@ -19,13 +19,16 @@ export default function Footer({ className }: FooterProps) {
       aria-label="Footer"
     >
       <Container>
-        <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div>
+        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-4">
+          <div className="md:col-span-2">
             <span className="block text-xl font-bold text-white">
               {siteConfig.name}
             </span>
-            <p className="mt-2 max-w-xs text-sm text-gray-400">
+            <p className="mt-2 text-sm font-medium text-blue-400">
               {siteConfig.tagline}
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-gray-400">
+              {siteConfig.description}
             </p>
           </div>
 
@@ -70,6 +73,14 @@ export default function Footer({ className }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href="/#courses"
+                  className="transition-colors hover:text-white"
+                >
+                  Featured Courses
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#cta"
                   className="transition-colors hover:text-white"
                 >
@@ -84,9 +95,24 @@ export default function Footer({ className }: FooterProps) {
           <p className="text-sm text-gray-400">
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-xs text-gray-400">
-            Built for problem solvers &amp; competitive programmers.
-          </p>
+          <div className="flex items-center gap-6 text-sm text-gray-400">
+            <a
+              href="https://github.com/nightwatchman17/freestyleforum"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-white"
+              aria-label="GitHub repository"
+            >
+              GitHub
+            </a>
+            <Link
+              href="/#cta"
+              className="transition-colors hover:text-white"
+              aria-label="Join community"
+            >
+              Community
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>

@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "@/components/layout/Container";
+import { Card } from "@/components/common/Card";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import {
   BookOpenIcon,
@@ -46,7 +47,7 @@ const steps = [
 export function LearningJourneySection({
   className,
 }: LearningJourneySectionProps) {
-  const baseClasses = "py-16 md:py-24 bg-secondaryBg dark:bg-darkSurface/60";
+  const baseClasses = "py-16 md:py-24 bg-surfaceElevated";
 
   return (
     <section className={className ? `${baseClasses} ${className}` : baseClasses}>
@@ -54,23 +55,18 @@ export function LearningJourneySection({
         <SectionHeading level={2}>Your Learning Journey</SectionHeading>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(({ step, label, description, Icon }) => (
-            <div
-              key={step}
-              className="rounded-lg border border-border/70 bg-white p-6 text-center transition-transform hover:scale-[1.01] dark:border-gray-800 dark:bg-darkSurface"
-            >
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primaryBlue/10 dark:bg-blue-950/60">
-                <Icon className="h-6 w-6 text-primaryBlue dark:text-blue-400" />
+            <Card key={step} hoverable className="text-center hover:scale-[1.01]">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accentSoft">
+                <Icon className="h-6 w-6 text-accent" />
               </div>
-              <div className="mb-2 text-2xl font-bold text-primaryBlue dark:text-blue-400">
-                {step}
-              </div>
-              <h3 className="mb-2 text-base font-semibold text-primaryText dark:text-white">
+              <div className="mb-2 text-2xl font-bold text-accent">{step}</div>
+              <h3 className="mb-2 text-base font-semibold text-textPrimary">
                 {label}
               </h3>
-              <p className="text-sm leading-relaxed text-secondaryText dark:text-gray-300">
+              <p className="text-sm leading-relaxed text-textSecondary">
                 {description}
               </p>
-            </div>
+            </Card>
           ))}
         </div>
       </Container>

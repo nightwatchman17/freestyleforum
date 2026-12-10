@@ -1,5 +1,6 @@
 import React from "react";
 import Container from "@/components/layout/Container";
+import { Card } from "@/components/common/Card";
 
 type StatsSectionProps = {
   className?: string;
@@ -30,7 +31,7 @@ const stats = [
 
 export function StatsSection({ className }: StatsSectionProps) {
   const baseClasses =
-    "py-16 md:py-20 bg-secondaryBg border-y border-border/60 dark:bg-darkSurface/60 dark:border-gray-800";
+    "py-16 md:py-20 bg-surfaceElevated border-y border-borderDefault";
 
   return (
     <section
@@ -40,20 +41,15 @@ export function StatsSection({ className }: StatsSectionProps) {
       <Container>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-lg border border-border/60 bg-white p-6 text-center dark:border-gray-800 dark:bg-darkSurface"
-            >
-              <div className="mb-2 text-4xl font-bold text-primaryBlue dark:text-blue-400 md:text-5xl">
+            <Card key={stat.label} className="text-center">
+              <div className="mb-2 text-4xl font-bold text-accent md:text-5xl">
                 {stat.value}
               </div>
-              <div className="mb-1 text-sm font-semibold text-primaryText dark:text-white">
+              <div className="mb-1 text-sm font-semibold text-textPrimary">
                 {stat.label}
               </div>
-              <div className="text-xs text-mutedText dark:text-gray-400">
-                {stat.description}
-              </div>
-            </div>
+              <div className="text-xs text-textMuted">{stat.description}</div>
+            </Card>
           ))}
         </div>
       </Container>

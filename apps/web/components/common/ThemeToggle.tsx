@@ -24,7 +24,7 @@ export function ThemeToggle() {
     <div
       role="group"
       aria-label="Theme selector"
-      className="inline-flex items-center rounded-lg border border-border bg-subtleBg p-0.5 dark:border-gray-800 dark:bg-darkSurface"
+      className="inline-flex items-center gap-0.5 rounded-full border border-borderDefault bg-surfaceSubtle p-1"
     >
       {options.map(({ value, label, Icon }) => {
         const isActive = mounted && theme === value;
@@ -36,13 +36,14 @@ export function ThemeToggle() {
             aria-label={`Switch to ${label} theme`}
             aria-pressed={isActive}
             title={`${label} theme`}
-            className={`cursor-pointer rounded-md p-1.5 transition-colors ${
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-xs font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isActive
-                ? "bg-white text-primaryBlue shadow-xs dark:bg-gray-800 dark:text-blue-400"
-                : "text-mutedText hover:text-primaryText dark:text-gray-400 dark:hover:text-white"
+                ? "bg-surface text-accent shadow-xs"
+                : "text-textMuted hover:text-textPrimary"
             }`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-3.5 w-3.5" />
+            <span className="sr-only sm:not-sr-only">{label}</span>
           </button>
         );
       })}
