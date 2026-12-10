@@ -3384,3 +3384,38 @@ select.form-input:invalid {
     font-size: 1.5rem;
   }
 }
+
+/* Compact above-the-fold hero spacing for smaller/shorter displays */
+@media (max-width: 1366px), (max-height: 780px) {
+  .header-inner {
+    min-height: 62px;
+  }
+  .hero {
+    padding: 28px 0 36px;
+  }
+  .hero .chip {
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.15rem);
+    margin-bottom: 14px;
+  }
+  .hero-lead {
+    margin-bottom: 20px;
+    font-size: 0.98rem;
+  }
+  .hero-stats {
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+  .code-window__body {
+    padding: 18px 20px;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 20px 0 32px;
+  }
+}
