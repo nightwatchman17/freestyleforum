@@ -3445,3 +3445,59 @@ select.form-input:invalid {
     padding: 12px 14px;
   }
 }
+
+/* Highlights right-to-left marquee */
+.highlights {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.highlights-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 34s linear infinite;
+}
+
+.highlights:hover .highlights-track {
+  animation-play-state: paused;
+}
+
+.highlights-track .highlights-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  width: max-content;
+}
+
+.highlights-track .highlight {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlights-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .highlights-track .highlights-inner[aria-hidden="true"] {
+    display: none;
+  }
+  .highlights-track .highlights-inner {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
