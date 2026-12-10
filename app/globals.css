@@ -1,14 +1,18 @@
-/* Custom freestyleforum design tokens */
-:root {
-  --ff-sans: "Inter", "system-ui", "sans-serif";
-  --fc-silent: #64748B;
-  --fc-primary: #0F172A;
-  --bc-body: #F8FAFC;
-  --bc-surface: #F1F5F9;
-  --bc-border: #E2E8F0;
-}
+@import "tailwindcss";
 
-/* Tailwind layers */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-primaryBlue: #2563EB;
+  --color-deepBlue: #1D4ED8;
+  --color-lightBlue: #EFF6FF;
+  --color-secondaryBg: #F8FAFC;
+  --color-subtleBg: #F1F5F9;
+  --color-primaryText: #0F172A;
+  --color-secondaryText: #475569;
+  --color-mutedText: #64748B;
+  --color-border: #E2E8F0;
+  --color-darkBackground: #020617;
+  --color-darkSurface: #0F172A;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

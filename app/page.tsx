@@ -1,6 +1,5 @@
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
-import { SectionHeading } from "@/components/common/SectionHeading"
 import { CTASection } from "@/components/sections/CTASection"
 import { StatsSection } from "@/components/sections/StatsSection"
 import { CategoriesSection } from "@/components/sections/CategoriesSection"
@@ -14,30 +13,21 @@ import HeroSection from "@/components/sections/HeroSection"
 
 export default function HomePage() {
   return (
-    <main className="pt-20">
+    <>
       <Navbar />
-      
-      <HeroSection />
-      
-      <StatsSection />
-      
-      <CategoriesSection />
-      
-      <FeaturedCoursesSection />
-      
-      <ProblemSolvingSection />
-      
-      <ICPCSection />
-      
-      <WhyChooseUsSection />
-      
-      <LearningJourneySection />
-      
-      <TestimonialsSection />
-      
-      <CTASection />
-      
+      <main className="pt-16">
+        <HeroSection />
+        <StatsSection />
+        <CategoriesSection />
+        <FeaturedCoursesSection />
+        <ProblemSolvingSection />
+        <ICPCSection />
+        <WhyChooseUsSection />
+        <LearningJourneySection />
+        <TestimonialsSection />
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

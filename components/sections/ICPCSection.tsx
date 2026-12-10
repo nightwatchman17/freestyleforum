@@ -1,4 +1,5 @@
 import React from "react"
+import Link from "next/link"
 import Container from "../layout/Container"
 import { SectionHeading } from "../common/SectionHeading"
 
@@ -6,15 +7,16 @@ type ICPCSectionProps = {
   className?: string
 }
 
-const ICPCSection: React.FC<ICPCSectionProps> = ({
-  className,
-}) => {
+const ICPCSection: React.FC<ICPCSectionProps> = ({ className }) => {
+  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+
   return (
     <section
-      className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-${className}"
+      id="contests"
+      className={className ? `${baseClasses} ${className}` : baseClasses}
       aria-label="ICPC and contest preparation"
     >
-      <div className="max-w-7xl mx-auto">
+      <Container>
         <SectionHeading level={2}>ICPC and Contest Preparation</SectionHeading>
         <p className="text-gray-600 text-lg mb-8">
           Prepare for competitive programming contests and ICPC with specialized training
@@ -28,6 +30,7 @@ const ICPCSection: React.FC<ICPCSectionProps> = ({
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
+                aria-hidden="true"
               >
                 <path
                   d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 2c4.41 0 8 3.59 8 8s-3.59 8-8 8S4 14.41 4 12s3.59-8 8-8zm0 6c2.76 0 5 2.24 5 5s-2.24 5-5 5S7 14.76 7 12s2.24-5 5-5zm0 10.5c-3.82 0-7-3.18-7-7s3.18-7 7-7 7 3.18 7 7-3.18 7-7 7z"
@@ -39,7 +42,7 @@ const ICPCSection: React.FC<ICPCSectionProps> = ({
               Structured training paths designed for International Collegiate Programming Contest preparation.
             </p>
           </div>
-          
+
           <div>
             <div className="w-12 h-12 rounded-full bg-primaryBlue/10 flex items-center justify-center mb-6">
               <svg
@@ -47,6 +50,7 @@ const ICPCSection: React.FC<ICPCSectionProps> = ({
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
+                aria-hidden="true"
               >
                 <path
                   d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 2c4.41 0 8 3.59 8 8s-3.59 8-8 8S4 14.41 4 12s3.59-8 8-8zm0 6c2.76 0 5 2.24 5 5s-2.24 5-5 5S7 14.76 7 12s2.24-5 5-5zm0 10.5c-3.82 0-7-3.18-7-7s3.18-7 7-7 7 3.18 7 7-3.18 7-7 7z"
@@ -59,18 +63,18 @@ const ICPCSection: React.FC<ICPCSectionProps> = ({
             </p>
           </div>
         </div>
-        
+
         <div className="mt-8 pt-8 border-t border-border/50">
           <div className="flex items-center justify-between">
-            <a
-              href="/contests"
+            <Link
+              href="/#cta"
               className="text-primaryBlue font-medium hover:underline transition-colors"
             >
               Prepare for Your Next Contest
-            </a>
+            </Link>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

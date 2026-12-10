@@ -9,8 +9,6 @@ export const courses = [
     difficulty: "Advanced",
     duration: "8 weeks",
     lessons: "45",
-    thumbnail:
-      "/images/course-algorithms.png",
   },
   {
     id: "2",
@@ -21,8 +19,6 @@ export const courses = [
     difficulty: "Intermediate",
     duration: "6 weeks",
     lessons: "38",
-    thumbnail:
-      "/images/course-ds.png",
   },
   {
     id: "3",
@@ -33,8 +29,6 @@ export const courses = [
     difficulty: "Advanced",
     duration: "12 weeks",
     lessons: "60",
-    thumbnail:
-      "/images/course-cp.png",
   },
   {
     id: "4",
@@ -45,7 +39,5 @@ export const courses = [
     difficulty: "Beginner",
     duration: "4 weeks",
     lessons: "28",
-    thumbnail:
-      "/images/course-js.png",
   },
 ]

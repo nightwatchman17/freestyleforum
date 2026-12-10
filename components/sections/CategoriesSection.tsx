@@ -12,50 +12,46 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ className }) => {
     {
       id: "competitive-programming",
       title: "Competitive Programming",
-      icon: "trophy",
       description:
         "Test your skills against programmers worldwide and climb the leaderboards.",
     },
     {
       id: "data-structures-algorithms",
       title: "Data Structures & Algorithms",
-      icon: "database",
       description:
         "Master fundamental and advanced data structures for efficient problem solving.",
     },
     {
       id: "icpc-preparation",
       title: "ICPC Preparation",
-      icon: "globe",
       description:
         "Prepare for the International Collegiate Programming Contest with specialized training.",
     },
     {
       id: "programming-fundamentals",
       title: "Programming Fundamentals",
-      icon: "code",
       description:
         "Build strong foundations in programming concepts and language fundamentals.",
     },
     {
       id: "algorithmic-thinking",
       title: "Algorithmic Thinking",
-      icon: "brain",
       description:
         "Develop systematic approaches to break down complex problems into solvable steps.",
     },
     {
       id: "coding-interview",
       title: "Coding Interview Preparation",
-      icon: "briefcase",
       description:
         "Ace technical interviews with pattern-based problem solving and mock interviews.",
     },
   ]
 
+  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden ${className}">
-      <div className="max-w-7xl mx-auto">
+    <section id="categories" className={className ? `${baseClasses} ${className}` : baseClasses}>
+      <Container>
         <SectionHeading level={2}>Learning Categories</SectionHeading>
         <p className="text-gray-600 text-lg mb-8 max-w-2xl">
           Choose your learning path and start mastering programming concepts today.
@@ -64,14 +60,16 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ className }) => {
           {categories.map((category) => (
             <div
               key={category.id}
-              className="group rounded-lg bg-white p-5 hover:bg-primaryBlue/5 transition-colors cursor-pointer"
+              id={category.id}
+              className="group rounded-lg bg-white p-5 hover:bg-primaryBlue/5 transition-colors"
             >
-              <Badge className="w-6 h-6 rounded-md flex items-center justify-center mb-4">
+              <Badge className="w-8 h-8 rounded-md flex items-center justify-center mb-4">
                 <svg
-                  className="w-4 h-4 text-primaryBlue group-hover:text-white"
+                  className="w-4 h-4 text-white"
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     d="M12 2l3.09 6.26L22 9.5l-5 4.87 1.18 6.88L12 17.77l-6.18 3.21L7 14.14 2 9.5 5.91 6.26L12 2z"
@@ -81,7 +79,7 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ className }) => {
               <h3 className="text-lg font-medium text-primaryText mb-2">
                 {category.title}
               </h3>
-              <p className="text-sm text-gray-500 line-clamp-2">
+              <p className="text-sm text-gray-500 line-clamp-2 mb-3">
                 {category.description}
               </p>
               <a
@@ -93,7 +91,7 @@ const CategoriesSection: React.FC<CategoriesSectionProps> = ({ className }) => {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

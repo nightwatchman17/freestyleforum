@@ -12,9 +12,10 @@ const SectionHeading: React.FC<SectionHeadingProps> = ({
   className,
 }) => {
   const Tag = level === 1 ? "h1" : level === 2 ? "h2" : "h3"
+  const baseClasses = "text-xl font-semibold text-primaryText mb-4"
 
   return (
-    <Tag className={`text-xl font-semibold text-primaryText mb-4 ${className}`}>
+    <Tag className={className ? `${baseClasses} ${className}` : baseClasses}>
       {children}
     </Tag>
   )

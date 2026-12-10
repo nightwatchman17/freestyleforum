@@ -42,9 +42,14 @@ const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
     },
   ]
 
+  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden ${className}">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="about"
+      className={className ? `${baseClasses} ${className}` : baseClasses}
+    >
+      <Container>
         <SectionHeading level={2}>Why Choose freestyleforum?</SectionHeading>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {benefits.map((benefit) => (
@@ -58,6 +63,7 @@ const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
+                  aria-hidden="true"
                 >
                   <path
                     d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 8c1.93 0 3.82.46 5.5.82l3.15-2.15c.3-.2.6-.07.78.22.18.25.22.53.05.83l-3.16 2.15c-.77.52-1.71.82-2.85.82-2.05 0-3.71-1.66-3.71-3.71s1.66-3.71 3.71-3.71c.39 0 .71.05.94.1l2.16-3.24c.25-.38.08-.77-.22-.95-.3-.18-.66-.03-.83.17l-2.28 3.15c-.18.25-.22.53-.17.83.05.3.22.6.22.83z"
@@ -73,7 +79,7 @@ const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

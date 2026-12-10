@@ -11,9 +11,11 @@ type FeaturedCoursesSectionProps = {
 const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
   className,
 }) => {
+  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden ${className}">
-      <div className="max-w-7xl mx-auto">
+    <section id="courses" className={className ? `${baseClasses} ${className}` : baseClasses}>
+      <Container>
         <SectionHeading level={2}>Featured Courses</SectionHeading>
         <p className="text-gray-600 text-lg mb-8">
           Browse our curated selection of courses designed to level up your skills.
@@ -22,25 +24,25 @@ const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
           {courses.map((course) => (
             <div
               key={course.id}
-              className="group rounded-lg bg-white p-6 hover:shadow-lg transition-shadow duration-300"
+              className="group rounded-lg bg-white p-6 border border-border/50 hover:shadow-lg transition-shadow duration-300"
             >
-              <div className="aspect-square rounded-md overflow-hidden mb-4">
-                <img
-                  src={course.thumbnail}
-                  alt={course.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+              <div className="aspect-video rounded-md overflow-hidden mb-4 bg-gradient-to-br from-primaryBlue to-deepBlue flex items-end p-4">
+                <span className="text-white/90 text-xs font-mono uppercase tracking-wider">
+                  {course.difficulty} • {course.duration}
+                </span>
               </div>
               <h3 className="text-lg font-medium text-primaryText mb-2">
                 {course.title}
               </h3>
-              <p className="text-sm text-gray-500 line-clamp-2 mb-3">
+              <p className="text-sm text-gray-500 line-clamp-2 mb-4">
                 {course.description}
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-500">{course.instructor}</span>
-                  <Badge className="w-6 h-4 text-xs px-2">{course.difficulty}</Badge>
+                  <Badge className="rounded-full text-xs px-2.5 py-0.5 font-medium">
+                    {course.difficulty}
+                  </Badge>
                 </div>
                 <div className="text-xs text-gray-400">
                   {course.duration} • {course.lessons} lessons
@@ -49,7 +51,7 @@ const FeaturedCoursesSection: React.FC<FeaturedCoursesSectionProps> = ({
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

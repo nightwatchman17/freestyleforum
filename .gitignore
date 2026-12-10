@@ -1,45 +1,45 @@
 # Dependencies
-node_modules
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Next.js build output
-.next
-out
-.next/standalone
+# Testing
+/coverage
 
-# Environment variables
-.env*.local
+# Next.js
+/.next/
+/out/
 
-# Turbopack outputs
-.turbo
+# Production
+/build
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Env files
+.env*
+!.env.example
 
 # Vercel
 .vercel
 
 # TypeScript
 *.tsbuildinfo
-tsconfig.tsbuildinfo
+next-env.d.ts
 
-# IDE / Editor
+# IDE / OS
 .vscode/
-.vim/
 .idea/
+.DS_Store
+*.pem
 *.swp
 *.swo
 *~
-
-# Docker
-*.pid
-*.service
-
-# Git
-/.git/
-
-# npm
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Next.js specific static files
-/.next/
-/next/*.png

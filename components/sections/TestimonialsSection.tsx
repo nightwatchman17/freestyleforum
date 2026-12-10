@@ -36,12 +36,14 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
     },
   ]
 
+  const baseClasses = "pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden"
+
   return (
     <section
-      className="pt-24 pb-16 md:pt-32 md:pb-24 relative overflow-hidden ${className}"
+      className={className ? `${baseClasses} ${className}` : baseClasses}
       aria-label="Testimonials"
     >
-      <div className="max-w-7xl mx-auto">
+      <Container>
         <SectionHeading level={2}>Testimonials</SectionHeading>
         <p className="text-gray-600 text-lg mb-8 max-w-2xl">
           See what our learners have to say about their journey with freestyleforum.
@@ -55,9 +57,9 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               <p className="text-gray-700 text-sm line-clamp-3 mb-4">
                 {testimonial.text}
               </p>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-medium">{testimonial.name}</span>
+                  <span className="font-medium text-primaryText">{testimonial.name}</span>
                   <span className="text-gray-500 text-xs">{testimonial.role}</span>
                 </div>
                 <span className="text-gray-400 text-xs">{testimonial.company}</span>
@@ -65,7 +67,7 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

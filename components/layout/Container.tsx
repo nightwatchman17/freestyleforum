@@ -11,12 +11,11 @@ const Container: React.FC<ContainerProps> = ({
   fluid = false,
   children,
 }) => {
-  const maxWidth = fluid ? "100%" : "1280px"
-  
+  const widthClass = fluid ? "max-w-full" : "max-w-7xl"
+  const baseClasses = `${widthClass} mx-auto px-4`
+
   return (
-    <div
-      className={`max-w-${maxWidth} mx-auto px-4 ${className}`}
-    >
+    <div className={className ? `${baseClasses} ${className}` : baseClasses}>
       {children}
     </div>
   )

@@ -1,4 +1,5 @@
 import React from "react"
+import Link from "next/link"
 import Container from "./Container"
 import { SectionHeading } from "../common/SectionHeading"
 
@@ -7,63 +8,86 @@ type FooterProps = {
 }
 
 const Footer: React.FC<FooterProps> = ({ className }) => {
+  const baseClasses = "bg-gray-900 text-gray-300 py-12"
+
   return (
     <footer
-      className="bg-gray-900 text-gray-300 py-12"
+      id="contact"
+      className={className ? `${baseClasses} ${className}` : baseClasses}
       aria-label="Footer"
     >
       <Container>
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
           <div>
-            <span className="text-xl font-bold text-white">freestyleforum</span>
-            <span className="text-sm opacity-60">Think. Code. Compete. Grow.</span>
+            <span className="block text-xl font-bold text-white">freestyleforum</span>
+            <span className="block text-sm text-gray-400 mt-1">
+              Think. Code. Compete. Grow.
+            </span>
           </div>
-          
-          <div className="text-sm opacity-60">
-            <SectionHeading level={3}>Quick Links</SectionHeading>
+
+          <div className="text-sm text-gray-400">
+            <SectionHeading level={3} className="!text-white text-base">
+              Quick Links
+            </SectionHeading>
             <ul className="space-y-2">
               <li>
-                <a href="/" className="hover:text-gray-200 transition-colors">Home</a>
+                <Link href="/" className="hover:text-gray-200 transition-colors">
+                  Home
+                </Link>
               </li>
               <li>
-                <a href="/courses" className="hover:text-gray-200 transition-colors">Courses</a>
+                <Link href="/#courses" className="hover:text-gray-200 transition-colors">
+                  Courses
+                </Link>
               </li>
               <li>
-                <a href="/problem-solving" className="hover:text-gray-200 transition-colors">Problem Solving</a>
+                <Link href="/#problem-solving" className="hover:text-gray-200 transition-colors">
+                  Problem Solving
+                </Link>
               </li>
               <li>
-                <a href="/about" className="hover:text-gray-200 transition-colors">About Us</a>
+                <Link href="/#about" className="hover:text-gray-200 transition-colors">
+                  About Us
+                </Link>
               </li>
               <li>
-                <a href="/contact" className="hover:text-gray-200 transition-colors">Contact</a>
+                <Link href="/#contact" className="hover:text-gray-200 transition-colors">
+                  Contact
+                </Link>
               </li>
             </ul>
           </div>
-          
-          <div className="text-sm opacity-60">
-            <SectionHeading level={3}>Learning Resources</SectionHeading>
+
+          <div className="text-sm text-gray-400">
+            <SectionHeading level={3} className="!text-white text-base">
+              Learning Resources
+            </SectionHeading>
             <ul className="space-y-2">
               <li>
-                <a href="#" className="hover:text-gray-200 transition-colors">Documentation</a>
+                <Link href="/#categories" className="hover:text-gray-200 transition-colors">
+                  Learning Categories
+                </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-200 transition-colors">API Reference</a>
+                <Link href="/#contests" className="hover:text-gray-200 transition-colors">
+                  ICPC Preparation
+                </Link>
               </li>
             </ul>
           </div>
         </div>
-        
-        <div className="flex flex-col md:flex-row justify-between pt-6 border-t border-border/50">
-          <p className="text-sm opacity-50">
+
+        <div className="flex flex-col md:flex-row justify-between pt-6 border-t border-gray-800">
+          <p className="text-sm text-gray-400">
             © {new Date().getFullYear()} freestyleforum. All rights reserved.
           </p>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-gray-200 transition-colors" aria-label="Twitter">
+          <div className="flex gap-4 mt-4 md:mt-0">
+            <Link href="/#cta" className="hover:text-gray-200 transition-colors" aria-label="Twitter">
               Twitter
-            </a>
-            <a href="#" className="hover:text-gray-200 transition-colors" aria-label="GitHub">
+            </Link>
+            <Link href="/#cta" className="hover:text-gray-200 transition-colors" aria-label="GitHub">
               GitHub
-            </a>
+            </Link>
           </div>
         </div>
       </Container>
