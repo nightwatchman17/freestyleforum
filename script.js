@@ -148,9 +148,11 @@
     });
   }
 
-  /* Join form */
+  /* Join form (Google Sheets Apps Script webhook + mailto fallback) */
+  var GOOGLE_SHEET_WEBHOOK_URL = ''; // Paste your deployed Apps Script Web App URL here
   var form = document.getElementById('join-form');
   var note = document.getElementById('form-note');
+  var submitEnrollBtn = document.getElementById('submit-enroll-btn');
   var copyEnrollBtn = document.getElementById('copy-enroll-btn');
 
   function showNote(message, type) {
@@ -206,7 +208,7 @@
       'Thanks!'
     ].filter(Boolean).join('\n');
 
-    return { subject: subject, body: body };
+    return { name: name, email: email, track: track, message: message, subject: subject, body: body };
   }
 
   if (form) {
@@ -221,6 +223,37 @@
       e.preventDefault();
       var payload = validateForm();
       if (!payload) return;
+
+      if (GOOGLE_SHEET_WEBHOOK_URL) {
+        if (submitEnrollBtn) {
+          submitEnrollBtn.disabled = true;
+          submitEnrollBtn.textContent = 'Submitting…';
+        }
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            track: payload.track,
+            message: payload.message
+          })
+        }).then(function () {
+          showNote('Enrollment submitted! We will review and reply shortly.', 'success');
+          form.reset();
+          updateCoursePreview('');
+        }).catch(function () {
+          showNote('Network error. Please use Copy details or email munmahmud99@gmail.com.', 'error');
+        }).finally(function () {
+          if (submitEnrollBtn) {
+            submitEnrollBtn.disabled = false;
+            submitEnrollBtn.textContent = 'Submit enrollment';
+          }
+        });
+        return;
+      }
+
       var mailto = 'mailto:munmahmud99@gmail.com?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(payload.body);
       showNote('Opening your email app to send your request…', 'success');
       window.location.href = mailto;
