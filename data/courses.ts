@@ -1,5 +1,17 @@
-/** Mock course data for freestyleforum */
-export const courses = [
+export type CourseDifficulty = "Beginner" | "Intermediate" | "Advanced";
+
+export type Course = {
+  id: string;
+  title: string;
+  description: string;
+  instructor: string;
+  difficulty: CourseDifficulty;
+  duration: string;
+  lessons: number;
+};
+
+/** Curated course catalog for freestyleforum */
+export const courses: Course[] = [
   {
     id: "1",
     title: "Algorithms Masterclass",
@@ -8,7 +20,7 @@ export const courses = [
     instructor: "Prof. Michael Chen",
     difficulty: "Advanced",
     duration: "8 weeks",
-    lessons: "45",
+    lessons: 45,
   },
   {
     id: "2",
@@ -18,7 +30,7 @@ export const courses = [
     instructor: "Sarah Thompson",
     difficulty: "Intermediate",
     duration: "6 weeks",
-    lessons: "38",
+    lessons: 38,
   },
   {
     id: "3",
@@ -28,7 +40,7 @@ export const courses = [
     instructor: "John Baptiste",
     difficulty: "Advanced",
     duration: "12 weeks",
-    lessons: "60",
+    lessons: 60,
   },
   {
     id: "4",
@@ -38,6 +50,6 @@ export const courses = [
     instructor: "Emily Rodriguez",
     difficulty: "Beginner",
     duration: "4 weeks",
-    lessons: "28",
+    lessons: 28,
   },
-]
+];
