@@ -13,18 +13,18 @@ type NavbarProps = {
 
 export default function Navbar({ className }: NavbarProps) {
   const baseClasses =
-    "fixed top-0 left-0 right-0 z-50 border-b border-borderDefault/80 bg-surface/90 backdrop-blur-md transition-colors duration-200";
+    "fixed top-0 left-0 right-0 z-50 border-b border-borderDefault/60 bg-surface/90 backdrop-blur-md transition-colors duration-200";
 
   return (
     <header className={className ? `${baseClasses} ${className}` : baseClasses}>
       <nav aria-label="Main navigation">
-        <Container>
+        <Container fluid>
           <div className="flex h-16 items-center justify-between gap-4">
             <Link href="/" aria-label="freestyleforum home">
               <Logo />
             </Link>
 
-            <div className="hidden lg:flex lg:items-center lg:gap-7">
+            <div className="hidden lg:flex lg:items-center lg:gap-8">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
@@ -36,12 +36,15 @@ export default function Navbar({ className }: NavbarProps) {
               ))}
             </div>
 
-            <div className="hidden lg:flex lg:items-center lg:gap-3">
+            <div className="hidden lg:flex lg:items-center lg:gap-4">
               <ThemeToggle />
-              <Button href="/#cta" variant="ghost" size="sm">
+              <Link
+                href="/#cta"
+                className="text-sm font-medium text-accent transition-colors hover:text-accentHover"
+              >
                 Login
-              </Button>
-              <Button href="/#courses" variant="primary" size="sm">
+              </Link>
+              <Button href="/#courses" variant="primary" size="md">
                 Get Started
               </Button>
             </div>

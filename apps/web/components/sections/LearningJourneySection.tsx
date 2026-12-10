@@ -47,19 +47,19 @@ const steps = [
 export function LearningJourneySection({
   className,
 }: LearningJourneySectionProps) {
-  const baseClasses = "py-16 md:py-24 bg-surfaceElevated";
+  const baseClasses = "pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden";
 
   return (
     <section className={className ? `${baseClasses} ${className}` : baseClasses}>
       <Container>
         <SectionHeading level={2}>Your Learning Journey</SectionHeading>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
           {steps.map(({ step, label, description, Icon }) => (
             <Card key={step} hoverable className="text-center hover:scale-[1.01]">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accentSoft">
                 <Icon className="h-6 w-6 text-accent" />
               </div>
-              <div className="mb-2 text-2xl font-bold text-accent">{step}</div>
+              <div className="mb-2 text-3xl font-bold text-accent">{step}</div>
               <h3 className="mb-2 text-base font-semibold text-textPrimary">
                 {label}
               </h3>

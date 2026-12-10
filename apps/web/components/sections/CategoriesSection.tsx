@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import { Badge } from "@/components/common/Badge";
-import { Card } from "@/components/common/Card";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import {
   AwardIcon,
@@ -69,7 +68,7 @@ const categories = [
 ];
 
 export function CategoriesSection({ className }: CategoriesSectionProps) {
-  const baseClasses = "py-16 md:py-24 relative";
+  const baseClasses = "pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden";
 
   return (
     <section
@@ -78,28 +77,29 @@ export function CategoriesSection({ className }: CategoriesSectionProps) {
     >
       <Container>
         <SectionHeading level={2}>Learning Categories</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-textSecondary">
+        <p className="mb-8 max-w-2xl text-lg text-textSecondary">
           Choose your learning path and start mastering programming concepts today.
         </p>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {categories.map(({ id, title, description, href, Icon }) => (
-            <Card key={id} hoverable className="group hover:bg-accentSoft/40">
-              <Badge className="mb-4 h-9 w-9 justify-center rounded-lg">
+            <div
+              key={id}
+              className="group rounded-lg bg-surface p-5 transition-colors hover:bg-accentSoft/60"
+            >
+              <Badge className="mb-4 flex h-8 w-8 items-center justify-center rounded-md">
                 <Icon className="h-4 w-4 text-white" />
               </Badge>
-              <h3 className="mb-2 text-lg font-semibold text-textPrimary">
+              <h3 className="mb-2 text-lg font-medium text-textPrimary">
                 {title}
               </h3>
-              <p className="mb-4 text-sm leading-relaxed text-textSecondary">
-                {description}
-              </p>
+              <p className="mb-3 text-sm text-textSecondary">{description}</p>
               <Link
                 href={href}
                 className="text-sm font-medium text-accent transition-colors hover:underline"
               >
-                Explore →
+                Explore
               </Link>
-            </Card>
+            </div>
           ))}
         </div>
       </Container>

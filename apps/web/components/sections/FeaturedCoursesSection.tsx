@@ -38,7 +38,7 @@ export function FeaturedCoursesSection({
       ? courses
       : courses.filter((c) => c.difficulty === selectedDifficulty);
 
-  const baseClasses = "py-16 md:py-24 bg-surfaceElevated";
+  const baseClasses = "pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden";
 
   return (
     <section

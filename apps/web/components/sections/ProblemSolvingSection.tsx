@@ -1,6 +1,5 @@
 import React from "react";
 import Container from "@/components/layout/Container";
-import { Card } from "@/components/common/Card";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import {
   TargetIcon,
@@ -36,7 +35,7 @@ const highlights = [
 export function ProblemSolvingSection({
   className,
 }: ProblemSolvingSectionProps) {
-  const baseClasses = "py-16 md:py-24";
+  const baseClasses = "pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden";
 
   return (
     <section
@@ -45,23 +44,21 @@ export function ProblemSolvingSection({
     >
       <Container>
         <SectionHeading level={2}>Problem Solving Environment</SectionHeading>
-        <p className="mb-10 max-w-2xl text-lg text-textSecondary">
+        <p className="mb-8 max-w-2xl text-lg text-textSecondary">
           Practice problem-solving with topic-based exercises, difficulty
           levels, and comprehensive algorithm and data structure coverage.
         </p>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {highlights.map(({ title, description, Icon }) => (
-            <Card key={title} hoverable>
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-accentSoft">
+            <div key={title}>
+              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-accentSoft">
                 <Icon className="h-6 w-6 text-accent" />
               </div>
-              <h3 className="mb-2 text-xl font-semibold text-textPrimary">
+              <h3 className="mb-3 text-xl font-medium text-textPrimary">
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed text-textSecondary">
-                {description}
-              </p>
-            </Card>
+              <p className="text-sm text-textSecondary">{description}</p>
+            </div>
           ))}
         </div>
       </Container>

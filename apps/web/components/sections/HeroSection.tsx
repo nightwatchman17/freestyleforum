@@ -2,7 +2,6 @@ import React from "react";
 import Container from "@/components/layout/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
-import { Badge } from "@/components/common/Badge";
 import { CheckCircleIcon, TerminalIcon } from "@/components/common/Icons";
 
 type HeroSectionProps = {
@@ -10,28 +9,22 @@ type HeroSectionProps = {
 };
 
 export function HeroSection({ className }: HeroSectionProps) {
-  const baseClasses = "pt-20 pb-16 md:pt-28 md:pb-24 relative overflow-hidden";
+  const baseClasses = "pt-24 pb-20 md:pt-36 md:pb-28 relative overflow-hidden";
 
   return (
     <section className={className ? `${baseClasses} ${className}` : baseClasses}>
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-accentSoft/70 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-primaryBlue/10 to-transparent"
         aria-hidden="true"
       />
 
       <Container className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <Badge
-              variant="secondary"
-              className="mb-5 rounded-full px-3.5 py-1 text-xs font-medium text-accent"
-            >
-              Competitive Programming &amp; ICPC Platform
-            </Badge>
             <SectionHeading level={1}>
               Think. Code. Compete. Grow.
             </SectionHeading>
-            <p className="mb-4 max-w-xl text-lg text-textSecondary md:text-xl">
+            <p className="mb-6 max-w-xl text-lg text-textSecondary md:text-xl">
               Your Journey to Becoming a Better Programmer Starts Here.
             </p>
             <p className="mb-8 max-w-xl text-base leading-relaxed text-textMuted md:text-lg">
@@ -51,7 +44,7 @@ export function HeroSection({ className }: HeroSectionProps) {
 
           <div className="lg:order-2">
             <div
-              className="overflow-hidden rounded-xl border border-gray-800 bg-darkSurface shadow-2xl"
+              className="overflow-hidden rounded-lg border border-gray-800 bg-darkSurface shadow-xl"
               aria-label="Interactive code editor preview"
             >
               <div className="flex items-center justify-between border-b border-gray-800 bg-darkBackground px-4 py-3">
