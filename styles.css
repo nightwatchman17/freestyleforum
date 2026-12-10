@@ -3200,3 +3200,113 @@ select.form-input:invalid {
     height: 38px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Comprehensive Multi-Breakpoint Component Responsiveness
+   -------------------------------------------------------------------------- */
+.hero-inner > *,
+.home-mentor-grid > *,
+.enroll-grid > *,
+.why-grid > *,
+.faq-layout > *,
+.article-layout > *,
+.overview-grid > *,
+.steps-grid > *,
+.notes-preview-grid > *,
+.testimonials-grid > *,
+.courses-grid > * {
+  min-width: 0;
+}
+
+.formula,
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hero-copy {
+    max-width: 680px;
+  }
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .highlights-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+  }
+  .enroll-grid,
+  .why-grid,
+  .faq-layout,
+  .article-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    width: 100%;
+  }
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+  .course-card {
+    padding: 22px 20px;
+  }
+  .course-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .course-card__footer .btn {
+    width: 100%;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .highlights-inner {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .topic-pills {
+    gap: 8px;
+  }
+  .topic-pill {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+}
