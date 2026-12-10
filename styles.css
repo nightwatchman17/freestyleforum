@@ -3877,6 +3877,19 @@ select.form-input:invalid {
   padding-bottom: 4px;
 }
 
+.class-contest-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #86efac;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  vertical-align: middle;
+}
+
 .class-badge {
   font-family: var(--font-mono);
   font-size: 0.74rem;
