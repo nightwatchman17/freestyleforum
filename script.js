@@ -62,7 +62,7 @@
   }
 
   /* Stagger */
-  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid', '.overview-grid', '.steps-grid'].forEach(function (sel) {
+  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid', '.overview-grid', '.steps-grid', '.notes-preview-grid', '.home-pillars'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
         if (child.classList.contains('reveal')) child.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
@@ -313,5 +313,22 @@
 
   document.querySelectorAll('.prose pre').forEach(function (pre) {
     attachCopyButton(pre, pre.querySelector('code') || pre);
+  });
+
+  /* Back to top button */
+  var topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-to-top';
+  topBtn.setAttribute('aria-label', 'Back to top');
+  topBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(topBtn);
+
+  var toggleTopBtn = function () {
+    topBtn.classList.toggle('is-visible', window.scrollY > 420);
+  };
+  toggleTopBtn();
+  window.addEventListener('scroll', toggleTopBtn, { passive: true });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 })();
