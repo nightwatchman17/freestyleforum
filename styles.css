@@ -3691,16 +3691,33 @@ select.form-input:invalid {
 .page-reading .toc__list a {
   border-radius: 0 8px 8px 0;
   padding: 8px 12px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.page-reading .toc__list a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
 }
 
 .page-reading .toc__list a.is-active {
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(56, 189, 248, 0.12);
+  font-weight: 600;
 }
 
 .page-reading .toc__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
   margin-top: 16px;
   padding: 12px 10px 0;
   border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.page-reading .toc__back:hover {
+  color: var(--accent-soft);
 }
 
 @keyframes marquee-rtl {
