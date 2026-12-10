@@ -519,24 +519,25 @@ main,
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 8px;
 }
 
 .nav-link {
   position: relative;
-  padding: 8px 0;
+  padding: 7px 14px;
+  border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--muted);
-  transition: color var(--transition);
+  transition: color var(--transition), background-color var(--transition);
 }
 
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
   height: 1.5px;
   border-radius: 2px;
   background: var(--gradient);
@@ -549,6 +550,7 @@ main,
 .nav-link.is-active,
 .nav-link[aria-current="page"] {
   color: #f2f6fd;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .nav-link:hover::after,
@@ -709,9 +711,37 @@ main,
 
 .code-window__file {
   margin-left: 10px;
+  margin-right: auto;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: #8593ab;
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.code-copy-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.code-copy-btn.is-copied {
+  color: var(--green);
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
 }
 
 .code-window__body {
@@ -2451,15 +2481,6 @@ select.form-input:invalid {
   }
 }
 
-/* Active nav for multi-page site */
-.nav-link.is-active {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.07);
-}
-.nav-link.is-active::after {
-  width: calc(100% - 28px);
-}
-
 /* More world-map vibe on normal pages */
 .page-bg__map {
   filter: saturate(0) brightness(1.35) contrast(1.1) drop-shadow(0 0 40px rgba(76, 201, 240, 0.08));
@@ -2757,4 +2778,218 @@ select.form-input:invalid {
   color: #fcd34d;
   border: 1px solid rgba(251, 191, 36, 0.28);
   font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   Phase 2 Design System Additions: Progress bar, Steps, CTA band, Form UX
+   -------------------------------------------------------------------------- */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  background: transparent;
+  pointer-events: none;
+}
+
+.read-progress__bar {
+  width: 0%;
+  height: 100%;
+  background: var(--gradient);
+  transition: width 80ms linear;
+}
+
+/* 3-step weekly loop */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.step-card {
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.step-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-soft);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.step-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Bottom CTA band */
+.cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 36px 38px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(16, 29, 54, 0.88) 0%, rgba(13, 21, 38, 0.92) 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.cta-band__copy h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-bottom: 8px;
+}
+
+.cta-band__copy p {
+  color: var(--muted);
+  max-width: 54ch;
+  font-size: 0.95rem;
+}
+
+.cta-band__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* Course preview card in enrollment */
+.course-preview-card {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  background: rgba(13, 21, 38, 0.78);
+}
+
+.course-preview-card[hidden] {
+  display: none;
+}
+
+.course-preview-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.course-preview-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.course-preview-card__price {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.course-preview-card__desc {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Form UX improvements */
+.form-input.is-invalid {
+  border-color: rgba(251, 113, 133, 0.65);
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.14);
+}
+
+.form-actions-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-actions-row .btn-primary {
+  flex: 1;
+}
+
+/* Topic pills for math notes */
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.topic-pill:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  color: #fff;
+}
+
+/* Prose code block copy button container */
+.prose pre {
+  position: relative;
+}
+
+.prose pre .code-copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+@media (max-width: 900px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
