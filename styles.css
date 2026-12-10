@@ -3580,8 +3580,14 @@ select.form-input:invalid {
 
 /* Footer polish */
 .site-footer {
+  padding: 44px 0 24px;
   border-top: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(14, 23, 38, 0.45) 0%, rgba(10, 17, 29, 0.92) 100%);
+}
+
+.footer-grid {
+  padding-bottom: 24px;
+  margin-bottom: 0;
 }
 
 .footer-heading {
