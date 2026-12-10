@@ -3560,6 +3560,24 @@ select.form-input:invalid {
   margin-inline: auto;
 }
 
+#home-faq {
+  padding-bottom: 28px;
+}
+
+.section--cta {
+  padding-top: 24px;
+}
+
+.cta-band .btn-ghost {
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cta-band .btn-ghost:hover {
+  border-color: var(--accent-soft);
+  background: rgba(56, 189, 248, 0.1);
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
