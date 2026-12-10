@@ -3477,6 +3477,16 @@ select.form-input:invalid {
   white-space: nowrap;
 }
 
+/* Equal-height course card alignment on landing & courses pages */
+.courses-grid--two .course-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.courses-grid--two .course-card__footer {
+  margin-top: auto;
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
