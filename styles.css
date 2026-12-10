@@ -3968,8 +3968,11 @@ select.form-input option:disabled {
   margin: 4px 0 0;
   font-size: 0.78rem;
   color: var(--rose);
-  min-height: 1.1em;
   line-height: 1.35;
+}
+
+.field-error:empty {
+  display: none;
 }
 
 .class-badge {
