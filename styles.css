@@ -3581,7 +3581,10 @@ select.form-input:invalid {
 /* Footer polish */
 .site-footer {
   padding: 44px 0 24px;
-  border-top: 1px solid var(--line);
+  margin: 0 clamp(12px, 2vw, 24px);
+  border: 1px solid var(--line-strong);
+  border-bottom: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: linear-gradient(180deg, rgba(14, 23, 38, 0.45) 0%, rgba(10, 17, 29, 0.92) 100%);
 }
 
