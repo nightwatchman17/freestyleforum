@@ -3,63 +3,66 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
   --surface: #ffffff;
-  --surface-elevated: #f8fafc;
-  --surface-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-default: #e2e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --text-soft: #334155;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --accent-soft: #0369a1;
+  --accent-2: #4f46e5;
+  --grad-start: #2563eb;
+  --grad-mid: #4f46e5;
+  --grad-end: #9333ea;
 }
 
 .dark {
-  --surface: #0f172a;
-  --surface-elevated: #020617;
-  --surface-subtle: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --border-default: #1e293b;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-soft: rgba(59, 130, 246, 0.14);
-}
-
-@theme {
-  --color-primaryBlue: #2563EB;
-  --color-deepBlue: #1D4ED8;
-  --color-lightBlue: #EFF6FF;
-  --color-secondaryBg: #F8FAFC;
-  --color-subtleBg: #F1F5F9;
-  --color-primaryText: #0F172A;
-  --color-secondaryText: #475569;
-  --color-mutedText: #64748B;
-  --color-border: #E2E8F0;
-  --color-darkBackground: #020617;
-  --color-darkSurface: #0F172A;
+  --bg: #070b14;
+  --bg-soft: #0a101d;
+  --surface: #0d1526;
+  --surface-2: #111b30;
+  --surface-3: #16223a;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.24);
+  --text: #e8eefb;
+  --text-soft: #c3cfe3;
+  --muted: #97a5bd;
+  --accent: #38bdf8;
+  --accent-soft: #7dd3fc;
+  --accent-2: #818cf8;
+  --grad-start: #7dd3fc;
+  --grad-mid: #a5b4fc;
+  --grad-end: #f0abfc;
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-bgSoft: var(--bg-soft);
   --color-surface: var(--surface);
-  --color-surfaceElevated: var(--surface-elevated);
-  --color-surfaceSubtle: var(--surface-subtle);
-  --color-textPrimary: var(--text-primary);
-  --color-textSecondary: var(--text-secondary);
-  --color-textMuted: var(--text-muted);
-  --color-borderDefault: var(--border-default);
+  --color-surfaceElevated: var(--surface-2);
+  --color-surfaceSubtle: var(--surface-3);
+  --color-borderDefault: var(--line);
+  --color-borderStrong: var(--line-strong);
+  --color-textPrimary: var(--text);
+  --color-textSecondary: var(--text-soft);
+  --color-textMuted: var(--muted);
   --color-accent: var(--accent);
-  --color-accentHover: var(--accent-hover);
   --color-accentSoft: var(--accent-soft);
+  --color-accent2: var(--accent-2);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   color-scheme: light;
 }
 
@@ -67,7 +70,39 @@ html.dark {
   color-scheme: dark;
 }
 
-section[id],
-footer[id] {
-  scroll-margin-top: 4.5rem;
+.grad-text {
+  background: linear-gradient(
+    120deg,
+    var(--grad-start) 0%,
+    var(--grad-mid) 55%,
+    var(--grad-end) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.55);
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.1);
+}
+
+.page-bg-map {
+  background: url("/assets/world-map.svg") center / contain no-repeat;
+  -webkit-mask-image: radial-gradient(
+    72% 78% at 50% 38%,
+    #000 20%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    72% 78% at 50% 38%,
+    #000 20%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 82%
+  );
 }

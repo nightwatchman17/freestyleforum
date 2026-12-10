@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useState,
-  useSyncExternalStore,
 } from "react";
 
 export type Theme = "light" | "dark";
@@ -18,41 +17,18 @@ type ThemeContextValue = {
 };
 
 const STORAGE_KEY = "theme";
-const MEDIA_QUERY = "(prefers-color-scheme: dark)";
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function subscribeSystemTheme(callback: () => void) {
-  const media = window.matchMedia(MEDIA_QUERY);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-function getSystemTheme(): Theme {
-  return window.matchMedia(MEDIA_QUERY).matches ? "dark" : "light";
-}
-
-function getServerSystemTheme(): Theme {
-  return "light";
-}
-
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [storedTheme, setStoredTheme] = useState<Theme | null>(() => {
-    if (typeof window === "undefined") return null;
-    const value = window.localStorage.getItem(STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : null;
+  const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "dark";
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored === "light" ? "light" : "dark";
   });
 
-  const systemTheme = useSyncExternalStore(
-    subscribeSystemTheme,
-    getSystemTheme,
-    getServerSystemTheme
-  );
-
-  const theme: Theme = storedTheme ?? systemTheme;
-
   const setTheme = useCallback((nextTheme: Theme) => {
-    setStoredTheme(nextTheme);
+    setThemeState(nextTheme);
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
   }, []);
 

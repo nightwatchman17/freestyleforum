@@ -4,52 +4,44 @@ import Logo from "@/components/layout/Logo";
 import Container from "@/components/layout/Container";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ThemeToggle } from "@/components/common/ThemeToggle";
-import { Button } from "@/components/common/Button";
 import { navigation } from "@/config/navigation";
 
-type NavbarProps = {
-  className?: string;
-};
-
-export default function Navbar({ className }: NavbarProps) {
-  const baseClasses =
-    "fixed top-0 left-0 right-0 z-50 border-b border-borderDefault/60 bg-surface/90 backdrop-blur-md transition-colors duration-200";
-
+export default function Navbar() {
   return (
-    <header className={className ? `${baseClasses} ${className}` : baseClasses}>
-      <nav aria-label="Main navigation">
-        <Container fluid>
-          <div className="flex h-16 items-center justify-between gap-4">
-            <Link href="/" aria-label="freestyleforum home">
+    <header className="sticky top-0 z-50 border-b border-borderDefault bg-bg/80 backdrop-blur-md transition-colors duration-200">
+      <nav aria-label="Primary navigation">
+        <Container className="max-w-[1180px]">
+          <div className="flex h-[72px] items-center justify-between gap-4">
+            <Link href="/" aria-label="Freestyle Forum home">
               <Logo />
             </Link>
 
-            <div className="hidden lg:flex lg:items-center lg:gap-8">
-              {navigation.map((item) => (
+            <div className="hidden items-center gap-7 md:flex">
+              <ul className="flex items-center gap-7">
+                {navigation.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      className="text-sm font-medium text-textSecondary transition-colors hover:text-textPrimary"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex items-center gap-3">
+                <ThemeToggle />
                 <Link
-                  key={item.name}
-                  href={item.href}
-                  className="text-sm font-medium text-textSecondary transition-colors hover:text-accent"
+                  href="/join"
+                  className="btn-gradient inline-flex items-center justify-center rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition-all"
                 >
-                  {item.name}
+                  Enroll now
                 </Link>
-              ))}
+              </div>
             </div>
 
-            <div className="hidden lg:flex lg:items-center lg:gap-4">
-              <ThemeToggle />
-              <Link
-                href="/#cta"
-                className="text-sm font-medium text-accent transition-colors hover:text-accentHover"
-              >
-                Login
-              </Link>
-              <Button href="/#courses" variant="primary" size="md">
-                Get Started
-              </Button>
-            </div>
-
-            <div className="flex items-center gap-2 lg:hidden">
+            <div className="flex items-center gap-2 md:hidden">
               <ThemeToggle />
               <MobileMenu items={navigation} />
             </div>

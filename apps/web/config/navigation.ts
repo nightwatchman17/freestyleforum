@@ -3,12 +3,11 @@ export type NavItem = {
   href: string;
 };
 
-/** Primary navigation links for freestyleforum */
+/** Primary navigation links for Freestyle Forum */
 export const navigation: NavItem[] = [
-  { name: "Home", href: "/" },
-  { name: "Courses", href: "/#courses" },
-  { name: "Problem Solving", href: "/#problem-solving" },
-  { name: "Contests", href: "/#contests" },
-  { name: "About Us", href: "/#about" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Courses", href: "/courses" },
+  { name: "Mentors", href: "/mentors" },
+  { name: "Math notes", href: "/math-notes" },
+  { name: "Why us", href: "/why-us" },
+  { name: "FAQ", href: "/faq" },
 ];

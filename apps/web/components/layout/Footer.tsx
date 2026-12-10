@@ -1,118 +1,129 @@
 import React from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
-import { navigation } from "@/config/navigation";
+import Logo from "@/components/layout/Logo";
 import { siteConfig } from "@/config/site";
 
-type FooterProps = {
-  className?: string;
-};
-
-export default function Footer({ className }: FooterProps) {
-  const baseClasses =
-    "bg-darkBackground text-gray-300 py-14 border-t border-gray-800/80";
-
+export default function Footer() {
   return (
     <footer
-      id="contact"
-      className={className ? `${baseClasses} ${className}` : baseClasses}
+      className="mt-auto border-t border-borderDefault bg-bgSoft/70 py-14"
       aria-label="Footer"
     >
-      <Container>
-        <div className="mb-10 grid grid-cols-1 gap-8 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <span className="block text-xl font-bold text-white">
-              {siteConfig.name}
-            </span>
-            <p className="mt-2 text-sm font-medium text-blue-400">
-              {siteConfig.tagline}
-            </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-gray-400">
-              {siteConfig.description}
+      <Container className="max-w-[1180px]">
+        <div className="mb-10 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link href="/" aria-label="Freestyle Forum home">
+              <Logo />
+            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-textMuted">
+              A learning platform for competitive programming, math olympiads,
+              and the habit of solving hard problems.
             </p>
           </div>
 
-          <div className="text-sm">
-            <h3 className="mb-3 text-base font-semibold text-white">
-              Quick Links
+          <div>
+            <h3 className="mb-3 font-display text-sm font-semibold text-textPrimary">
+              Courses
             </h3>
-            <ul className="space-y-2 text-gray-400">
-              {navigation.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+            <ul className="space-y-2.5 text-sm text-textMuted">
+              <li>
+                <Link
+                  href="/courses"
+                  className="transition-colors hover:text-textPrimary"
+                >
+                  Code Camp 1.0
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/courses"
+                  className="transition-colors hover:text-textPrimary"
+                >
+                  Math Olympiad BaseCamp
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/join"
+                  className="transition-colors hover:text-textPrimary"
+                >
+                  Enroll now
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="text-sm">
-            <h3 className="mb-3 text-base font-semibold text-white">
-              Learning Resources
+          <div>
+            <h3 className="mb-3 font-display text-sm font-semibold text-textPrimary">
+              Explore
             </h3>
-            <ul className="space-y-2 text-gray-400">
+            <ul className="space-y-2.5 text-sm text-textMuted">
               <li>
                 <Link
-                  href="/#categories"
-                  className="transition-colors hover:text-white"
+                  href="/mentors"
+                  className="transition-colors hover:text-textPrimary"
                 >
-                  Learning Categories
+                  Mentors
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#contests"
-                  className="transition-colors hover:text-white"
+                  href="/math-notes"
+                  className="transition-colors hover:text-textPrimary"
                 >
-                  ICPC Preparation
+                  Math notes
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#courses"
-                  className="transition-colors hover:text-white"
+                  href="/why-us"
+                  className="transition-colors hover:text-textPrimary"
                 >
-                  Featured Courses
+                  Why us
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#cta"
-                  className="transition-colors hover:text-white"
+                  href="/faq"
+                  className="transition-colors hover:text-textPrimary"
                 >
-                  Get Started
+                  FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 font-display text-sm font-semibold text-textPrimary">
+              Contact
+            </h3>
+            <ul className="space-y-2.5 text-sm text-textMuted">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="transition-colors hover:text-textPrimary"
+                >
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/join"
+                  className="transition-colors hover:text-textPrimary"
+                >
+                  Enroll now
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-gray-800 pt-6 md:flex-row md:items-center">
-          <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-borderDefault pt-6 text-sm text-textMuted sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Freestyle Forum. All rights reserved.</p>
+          <p>
+            Built for people who like to know <em>why</em>.
           </p>
-          <div className="flex items-center gap-6 text-sm text-gray-400">
-            <a
-              href="https://github.com/nightwatchman17/freestyleforum"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-white"
-              aria-label="GitHub repository"
-            >
-              GitHub
-            </a>
-            <Link
-              href="/#cta"
-              className="transition-colors hover:text-white"
-              aria-label="Join community"
-            >
-              Community
-            </Link>
-          </div>
         </div>
       </Container>
     </footer>
