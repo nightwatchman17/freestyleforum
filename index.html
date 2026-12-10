@@ -179,19 +179,23 @@
               <span class="dot dot--red"></span>
               <span class="dot dot--yellow"></span>
               <span class="dot dot--green"></span>
-              <span class="code-window__file">solution.py</span>
+              <span class="code-window__file">solution.cpp</span>
             </div>
-            <pre class="code-window__body"><code><span class="c-comment"># Fast power — O(log n)</span>
-<span class="c-keyword">def</span> <span class="c-fn">power</span>(<span class="c-var">base</span>, <span class="c-var">exp</span>, <span class="c-var">mod</span>):
-    <span class="c-var">result</span> = <span class="c-bool">1</span>
-    <span class="c-keyword">while</span> <span class="c-var">exp</span>:
-        <span class="c-keyword">if</span> <span class="c-var">exp</span> &amp; <span class="c-bool">1</span>:
-            <span class="c-var">result</span> = <span class="c-var">result</span> * <span class="c-var">base</span> % <span class="c-var">mod</span>
-        <span class="c-var">base</span> = <span class="c-var">base</span> * <span class="c-var">base</span> % <span class="c-var">mod</span>
-        <span class="c-var">exp</span> &gt;&gt;= <span class="c-bool">1</span>
-    <span class="c-keyword">return</span> <span class="c-var">result</span>
+            <pre class="code-window__body"><code><span class="c-comment">// Fast modular exponentiation — O(log e)</span>
+<span class="c-keyword">#include</span> <span class="c-string">&lt;iostream&gt;</span>
 
-<span class="c-fn">print</span>(<span class="c-fn">power</span>(<span class="c-bool">2</span>, <span class="c-bool">10</span>**<span class="c-bool">9</span>, <span class="c-bool">10</span>**<span class="c-bool">9</span> + <span class="c-bool">7</span>))</code></pre>
+<span class="c-keyword">long long</span> <span class="c-fn">power</span>(<span class="c-keyword">long long</span> <span class="c-var">a</span>, <span class="c-keyword">long long</span> <span class="c-var">e</span>, <span class="c-keyword">long long</span> <span class="c-var">mod</span>) {
+    <span class="c-keyword">long long</span> <span class="c-var">res</span> = <span class="c-bool">1</span>;
+    <span class="c-keyword">for</span> (<span class="c-var">a</span> %= <span class="c-var">mod</span>; <span class="c-var">e</span> &gt; <span class="c-bool">0</span>; <span class="c-var">e</span> &gt;&gt;= <span class="c-bool">1</span>) {
+        <span class="c-keyword">if</span> (<span class="c-var">e</span> &amp; <span class="c-bool">1</span>) <span class="c-var">res</span> = (<span class="c-var">res</span> * <span class="c-var">a</span>) % <span class="c-var">mod</span>;
+        <span class="c-var">a</span> = (<span class="c-var">a</span> * <span class="c-var">a</span>) % <span class="c-var">mod</span>;
+    }
+    <span class="c-keyword">return</span> <span class="c-var">res</span>;
+}
+
+<span class="c-keyword">int</span> <span class="c-fn">main</span>() {
+    std::cout &lt;&lt; <span class="c-fn">power</span>(<span class="c-bool">2</span>, <span class="c-bool">1000000000LL</span>, <span class="c-bool">1000000007LL</span>) &lt;&lt; <span class="c-string">'\n'</span>;
+}</code></pre>
           </div>
 
           <div class="hero-cards">
