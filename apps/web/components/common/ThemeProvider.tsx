@@ -9,12 +9,11 @@ import {
   useSyncExternalStore,
 } from "react";
 
-export type Theme = "light" | "dark" | "system";
-export type ResolvedTheme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 type ThemeContextValue = {
   theme: Theme;
-  resolvedTheme: ResolvedTheme;
+  toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
 };
 
@@ -29,43 +28,44 @@ function subscribeSystemTheme(callback: () => void) {
   return () => media.removeEventListener("change", callback);
 }
 
-function getSystemSnapshot(): ResolvedTheme {
+function getSystemTheme(): Theme {
   return window.matchMedia(MEDIA_QUERY).matches ? "dark" : "light";
 }
 
-function getServerSystemSnapshot(): ResolvedTheme {
+function getServerSystemTheme(): Theme {
   return "light";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "system";
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === "light" || stored === "dark" || stored === "system"
-      ? stored
-      : "system";
+  const [storedTheme, setStoredTheme] = useState<Theme | null>(() => {
+    if (typeof window === "undefined") return null;
+    const value = window.localStorage.getItem(STORAGE_KEY);
+    return value === "light" || value === "dark" ? value : null;
   });
 
   const systemTheme = useSyncExternalStore(
     subscribeSystemTheme,
-    getSystemSnapshot,
-    getServerSystemSnapshot
+    getSystemTheme,
+    getServerSystemTheme
   );
 
-  const resolvedTheme: ResolvedTheme =
-    theme === "system" ? systemTheme : theme;
+  const theme: Theme = storedTheme ?? systemTheme;
 
   const setTheme = useCallback((nextTheme: Theme) => {
-    setThemeState(nextTheme);
+    setStoredTheme(nextTheme);
     window.localStorage.setItem(STORAGE_KEY, nextTheme);
   }, []);
 
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme, setTheme]);
+
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
-  }, [resolvedTheme]);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );
