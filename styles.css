@@ -3920,6 +3920,20 @@ select.form-input:invalid {
   background: rgba(56, 189, 248, 0.1);
 }
 
+select.form-input {
+  color-scheme: dark;
+  color: var(--text);
+}
+
+select.form-input option {
+  background-color: #16233a;
+  color: #f8fafc;
+}
+
+select.form-input option:disabled {
+  color: #8fa3c4;
+}
+
 .class-badge {
   font-family: var(--font-mono);
   font-size: 0.74rem;
