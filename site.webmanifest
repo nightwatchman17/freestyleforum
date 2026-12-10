@@ -1,0 +1,21 @@
+{
+  "name": "Freestyle Forum",
+  "short_name": "FreestyleForum",
+  "description": "Competitive programming, math olympiad preparation, and problem-solving mentorship.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e1726",
+  "theme_color": "#0e1726",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

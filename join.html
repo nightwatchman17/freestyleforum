@@ -8,7 +8,7 @@
   <meta name="keywords" content="competitive programming, math olympiad, olympiad training, IOI, IMO, ICPC, algorithms, data structures, number theory, combinatorics, geometry, problem solving, contest practice">
   <meta name="author" content="Freestyle Forum">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#0e1726">
 
   <meta property="og:site_name" content="Freestyle Forum">
   <meta property="og:title" content="Enroll in a Course — Freestyle Forum">
@@ -178,29 +178,62 @@
               <a class="inline-link" href="mailto:munmahmud99@gmail.com">munmahmud99@gmail.com</a>
             </div>
           </div>
+
+          <div class="course-preview-card" id="course-preview" hidden aria-live="polite">
+            <div class="course-preview-card__top">
+              <span class="course-preview-card__title" id="preview-title"></span>
+              <span class="course-preview-card__price" id="preview-price"></span>
+            </div>
+            <p class="course-preview-card__desc" id="preview-desc"></p>
+          </div>
         </div>
 
         <div class="enroll-form-card reveal">
           <form class="enroll-form" id="join-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label" for="name">Full name</label>
+                <label class="form-label" for="name">Full name <span class="label-required" aria-hidden="true">*</span></label>
                 <input class="form-input" type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                <p class="field-error" id="err-name" aria-live="polite"></p>
               </div>
               <div class="form-group">
-                <label class="form-label" for="email">Email</label>
+                <label class="form-label" for="email">Email <span class="label-required" aria-hidden="true">*</span></label>
                 <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <p class="field-error" id="err-email" aria-live="polite"></p>
               </div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="track">Course you are interested in</label>
+              <label class="form-label" for="track">Course you are interested in <span class="label-required" aria-hidden="true">*</span></label>
               <select class="form-input" id="track" name="track" required>
                 <option value="" disabled selected>Select a course</option>
                 <option value="Code Camp 1.0">Code Camp 1.0 — C++ &amp; problem solving from basic</option>
                 <option value="Math Olympiad BaseCamp">Math Olympiad BaseCamp — Math olympiad preparation</option>
                 <option value="Not sure yet">Not sure yet / need guidance</option>
               </select>
+              <p class="field-error" id="err-track" aria-live="polite"></p>
+            </div>
+
+            <div class="payment-info-box">
+              <span class="payment-info-box__label">bKash / Nagad (Personal):</span>
+              <strong class="payment-info-box__number">01703436767</strong>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="payment-method">Payment method <span class="label-required" aria-hidden="true">*</span></label>
+                <select class="form-input" id="payment-method" name="paymentMethod" required>
+                  <option value="" disabled selected>Select bKash or Nagad</option>
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                </select>
+                <p class="field-error" id="err-payment-method" aria-live="polite"></p>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="transaction-id">Transaction ID <span class="label-required" aria-hidden="true">*</span></label>
+                <input class="form-input" type="text" id="transaction-id" name="transactionId" placeholder="e.g. 9A7BC12DEF" required>
+                <p class="field-error" id="err-transaction-id" aria-live="polite"></p>
+              </div>
             </div>
 
             <div class="form-group">
@@ -208,7 +241,10 @@
               <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Which contests or olympiads are you preparing for? Any experience so far?"></textarea>
             </div>
 
-            <button class="btn btn-primary btn-full" type="submit">Join the forum</button>
+            <div class="form-actions-row">
+              <button class="btn btn-primary" type="submit" id="submit-enroll-btn">Submit enrollment</button>
+              <button class="btn btn-ghost" type="button" id="copy-enroll-btn">Copy details</button>
+            </div>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
             <p class="form-disclaimer">By submitting, you agree to be contacted about training sessions. We never share your details. No spam, ever.</p>
           </form>

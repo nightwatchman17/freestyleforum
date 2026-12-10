@@ -8,7 +8,7 @@
   <meta name="keywords" content="competitive programming, math olympiad, olympiad training, IOI, IMO, ICPC, algorithms, data structures, number theory, combinatorics, geometry, problem solving, contest practice">
   <meta name="author" content="Freestyle Forum">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#0e1726">
 
   <meta property="og:site_name" content="Freestyle Forum">
   <meta property="og:title" content="Freestyle Forum — Competitive Programming, Math &amp; Olympiad Training">
@@ -28,6 +28,7 @@
   <link rel="canonical" href="https://nightwatchman17.github.io/freestyleforum/">
   <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -158,9 +159,9 @@
           <h1 class="reveal">Sharpen your mind.<br><span class="grad-text">Solve the hard problems.</span></h1>
           <p class="hero-lead reveal">A focused learning community for competitive programming and math olympiads. Learn with structured courses, guided practice, and mentorship from an experienced contestant.</p>
           <div class="hero-actions reveal">
-            <a class="btn btn-primary" href="#training">Explore training</a>
-            <a class="btn btn-ghost" href="#notes">
-              Read the math notes
+            <a class="btn btn-primary" href="training.html">Explore courses</a>
+            <a class="btn btn-ghost" href="mentors.html">
+              Meet the mentor
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -178,19 +179,23 @@
               <span class="dot dot--red"></span>
               <span class="dot dot--yellow"></span>
               <span class="dot dot--green"></span>
-              <span class="code-window__file">solution.py</span>
+              <span class="code-window__file">solution.cpp</span>
             </div>
-            <pre class="code-window__body"><code><span class="c-comment"># Fast power — O(log n)</span>
-<span class="c-keyword">def</span> <span class="c-fn">power</span>(<span class="c-var">base</span>, <span class="c-var">exp</span>, <span class="c-var">mod</span>):
-    <span class="c-var">result</span> = <span class="c-bool">1</span>
-    <span class="c-keyword">while</span> <span class="c-var">exp</span>:
-        <span class="c-keyword">if</span> <span class="c-var">exp</span> &amp; <span class="c-bool">1</span>:
-            <span class="c-var">result</span> = <span class="c-var">result</span> * <span class="c-var">base</span> % <span class="c-var">mod</span>
-        <span class="c-var">base</span> = <span class="c-var">base</span> * <span class="c-var">base</span> % <span class="c-var">mod</span>
-        <span class="c-var">exp</span> &gt;&gt;= <span class="c-bool">1</span>
-    <span class="c-keyword">return</span> <span class="c-var">result</span>
+            <pre class="code-window__body"><code><span class="c-comment">// Fast modular exponentiation — O(log e)</span>
+<span class="c-keyword">#include</span> <span class="c-string">&lt;iostream&gt;</span>
 
-<span class="c-fn">print</span>(<span class="c-fn">power</span>(<span class="c-bool">2</span>, <span class="c-bool">10</span>**<span class="c-bool">9</span>, <span class="c-bool">10</span>**<span class="c-bool">9</span> + <span class="c-bool">7</span>))</code></pre>
+<span class="c-keyword">long long</span> <span class="c-fn">power</span>(<span class="c-keyword">long long</span> <span class="c-var">a</span>, <span class="c-keyword">long long</span> <span class="c-var">e</span>, <span class="c-keyword">long long</span> <span class="c-var">mod</span>) {
+    <span class="c-keyword">long long</span> <span class="c-var">res</span> = <span class="c-bool">1</span>;
+    <span class="c-keyword">for</span> (<span class="c-var">a</span> %= <span class="c-var">mod</span>; <span class="c-var">e</span> &gt; <span class="c-bool">0</span>; <span class="c-var">e</span> &gt;&gt;= <span class="c-bool">1</span>) {
+        <span class="c-keyword">if</span> (<span class="c-var">e</span> &amp; <span class="c-bool">1</span>) <span class="c-var">res</span> = (<span class="c-var">res</span> * <span class="c-var">a</span>) % <span class="c-var">mod</span>;
+        <span class="c-var">a</span> = (<span class="c-var">a</span> * <span class="c-var">a</span>) % <span class="c-var">mod</span>;
+    }
+    <span class="c-keyword">return</span> <span class="c-var">res</span>;
+}
+
+<span class="c-keyword">int</span> <span class="c-fn">main</span>() {
+    std::cout &lt;&lt; <span class="c-fn">power</span>(<span class="c-bool">2</span>, <span class="c-bool">1000000000LL</span>, <span class="c-bool">1000000007LL</span>) &lt;&lt; <span class="c-string">'\n'</span>;
+}</code></pre>
           </div>
 
           <div class="float-card float-card--review">
@@ -219,22 +224,75 @@
 
     <!-- Highlights -->
     <div class="highlights" aria-label="What makes Freestyle Forum different">
-      <div class="container highlights-inner">
-        <div class="highlight">
-          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0113.3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <span>Weekly contest practice</span>
+      <div class="highlights-track">
+        <div class="highlights-inner">
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 18l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0113.3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Weekly contest practice</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Olympiad-style proofs</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Mentors who compete and coach</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Structured courses for every level</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Direct code &amp; proof reviews</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>C++, STL &amp; core data structures</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Number theory, algebra &amp; combinatorics</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Live upsolving &amp; Q&amp;A clinics</span>
+          </div>
         </div>
-        <div class="highlight">
-          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Olympiad-style proofs</span>
-        </div>
-        <div class="highlight">
-          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          <span>Mentors who compete and coach</span>
-        </div>
-        <div class="highlight">
-          <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span>Structured courses for every level</span>
+
+        <div class="highlights-inner" aria-hidden="true">
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M16 18l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0113.3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Weekly contest practice</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Olympiad-style proofs</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8L12 3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Mentors who compete and coach</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Structured courses for every level</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span>Direct code &amp; proof reviews</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>C++, STL &amp; core data structures</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Number theory, algebra &amp; combinatorics</span>
+          </div>
+          <div class="highlight">
+            <svg class="highlight__icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Live upsolving &amp; Q&amp;A clinics</span>
+          </div>
         </div>
       </div>
     </div>
@@ -247,7 +305,6 @@
             <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Explore</p>
             <h2 id="overview-heading">Everything you need, in one place.</h2>
           </div>
-          <p class="section-lead section-lead--compact">Courses, mentorship, and math resources — built for serious practice.</p>
         </div>
         <div class="overview-grid">
           <a class="overview-card reveal" href="training.html">
@@ -255,8 +312,8 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <p class="overview-card__label">Courses</p>
-            <h3 class="overview-card__title">Code Camp 1.0 <span class="overview-card__muted">&amp;</span> Math Olympiad BaseCamp</h3>
-            <p class="overview-card__desc">Structured courses with a clear weekly plan.</p>
+            <h3 class="overview-card__title">Code Camp 1.0 <span class="overview-card__muted">&amp;</span> BaseCamp</h3>
+            <p class="overview-card__desc">C++, data structures &amp; olympiad math.</p>
             <span class="overview-card__link">View courses <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a class="overview-card reveal" href="mentors.html">
@@ -265,16 +322,16 @@
             </div>
             <p class="overview-card__label">Mentor</p>
             <h3 class="overview-card__title">Mahmud Hasan</h3>
-            <p class="overview-card__desc">Learn C++, data structures, and problem solving with clear guidance.</p>
-            <span class="overview-card__link">Meet the mentor <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p class="overview-card__desc">ICT Lecturer &amp; 3× ICPC Regional finalist.</p>
+            <span class="overview-card__link">Meet mentor <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a class="overview-card reveal" href="math-notes.html">
             <div class="overview-card__icon overview-card__icon--amber" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
             <p class="overview-card__label">Math Notes</p>
-            <h3 class="overview-card__title">4 problem-solving essays</h3>
-            <p class="overview-card__desc">Collatz, Goldbach, P vs NP, and the Riemann Hypothesis.</p>
+            <h3 class="overview-card__title">4 Open Conjectures</h3>
+            <p class="overview-card__desc">Collatz, Goldbach, P vs NP &amp; Riemann.</p>
             <span class="overview-card__link">Read notes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
           <a class="overview-card reveal" href="join.html">
@@ -282,10 +339,324 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
             <p class="overview-card__label">Enroll</p>
-            <h3 class="overview-card__title">Enroll in a course</h3>
-            <p class="overview-card__desc">Choose your course and get a clear learning plan.</p>
+            <h3 class="overview-card__title">Join a Cohort</h3>
+            <p class="overview-card__desc">Pick a track and get your weekly plan.</p>
             <span class="overview-card__link">Enroll now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="section section--panel" id="featured-courses" aria-labelledby="featured-courses-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Courses</p>
+            <h2 id="featured-courses-heading">Two structured courses. Built for mastery.</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="training.html">All courses →</a>
+        </div>
+
+        <div class="courses-grid courses-grid--two">
+          <article class="course-card course-card--featured reveal">
+            <div class="course-badge-row">
+              <span class="course-badge">Available course</span>
+              <span class="course-badge course-badge--save">50% OFF</span>
+            </div>
+            <div class="course-card__top">
+              <div class="course-icon course-icon--blue" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 16l-4-4 4-4M16 8l4 4-4 4M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="course-level">Beginner friendly · C++ · Data Structures</span>
+            </div>
+            <h3 class="course-title">Code Camp 1.0</h3>
+            <p class="course-desc">C++ and problem solving from scratch — built for ICPC, IOI, and university contest prep.</p>
+            <ul class="course-list">
+              <li><strong>Module 1:</strong> C++ Foundations, Logic &amp; Loops</li>
+              <li><strong>Module 2:</strong> Containers, Functions &amp; Clean Code</li>
+              <li><strong>Module 3:</strong> Fundamental Algorithms &amp; C++ STL</li>
+              <li><strong>Module 4:</strong> Math for CP, Binary Search &amp; Contests</li>
+            </ul>
+            <p class="course-plan__meta">6 Weeks · 4 Long Contests · 150+ Problems · Mentor feedback</p>
+            <div class="course-card__footer">
+              <div class="price">
+                <span class="price__save">50% OFF</span>
+                <div class="price__main">
+                  <span class="price__now">৳1,499</span>
+                  <span class="price__was">৳3,000</span>
+                </div>
+              </div>
+              <div class="course-card__actions">
+                <a class="btn btn-ghost btn-sm" href="training.html">View details</a>
+                <a class="btn btn-primary btn-sm" href="join.html?track=Code%20Camp%201.0">Enroll now</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card course-card--featured reveal">
+            <div class="course-badge-row">
+              <span class="course-badge">Available course</span>
+              <span class="course-badge course-badge--save">60% OFF</span>
+            </div>
+            <div class="course-card__top">
+              <div class="course-icon course-icon--green" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 17l6-6 4 4 6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="course-level">Beginner to intermediate · Olympiad math</span>
+            </div>
+            <h3 class="course-title">Math Olympiad BaseCamp</h3>
+            <p class="course-desc">Core olympiad mathematics and rigorous proof writing across all four contest pillars.</p>
+            <ul class="course-list">
+              <li><strong>Module 1:</strong> Fundamentals (proof techniques, algebra, inequalities)</li>
+              <li><strong>Module 2:</strong> Combinatorics (counting, pigeonhole, invariants)</li>
+              <li><strong>Module 3:</strong> Number Theory (divisibility, primes, modular arithmetic)</li>
+              <li><strong>Module 4:</strong> Geometry (angles, triangles, circles, proof writing)</li>
+            </ul>
+            <p class="course-plan__meta">Weekly topic classes · Olympiad problem sets · Solution review</p>
+            <div class="course-card__footer">
+              <div class="price">
+                <span class="price__save">60% OFF</span>
+                <div class="price__main">
+                  <span class="price__now">৳999</span>
+                  <span class="price__was">৳2,500</span>
+                </div>
+              </div>
+              <div class="course-card__actions">
+                <a class="btn btn-ghost btn-sm" href="training.html">View details</a>
+                <a class="btn btn-primary btn-sm" href="join.html?track=Math%20Olympiad%20BaseCamp">Enroll now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor Spotlight & Philosophy -->
+    <section class="section" id="mentor-spotlight" aria-labelledby="mentor-spotlight-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Mentorship</p>
+            <h2 id="mentor-spotlight-heading">Learn directly from an active competitor.</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="mentors.html">Meet the mentor →</a>
+        </div>
+
+        <div class="home-mentor-grid">
+          <article class="mentor-card mentor-card--solo reveal">
+            <div class="mentor-card__head">
+              <img class="avatar avatar--xl avatar--photo" src="assets/mentor-mahmud.jpg" alt="Portrait of Mahmud Hasan" width="92" height="92" loading="lazy" decoding="async">
+              <div>
+                <h3 class="mentor-name">Mahmud Hasan</h3>
+                <p class="mentor-role">Competitive Programming Mentor</p>
+              </div>
+            </div>
+            <p class="mentor-bio">Mahmud teaches with a clear, practical approach that helps students understand concepts quickly and apply them in real problems — focusing on strong fundamentals in C++, problem solving, and data structures.</p>
+            <ul class="tag-list" aria-label="Mahmud's achievements and specialties">
+              <li>ICT Lecturer</li>
+              <li>Asia West finalist</li>
+              <li>3× ICPC Dhaka Regional finalist</li>
+              <li>Codeforces Specialist</li>
+            </ul>
+            <div class="mentor-card__footer">
+              <span class="mentor-hours">Contest coaching</span>
+              <a class="link-arrow" href="mailto:munmahmud99@gmail.com?subject=Intro%20call%20with%20Mahmud">Book an intro call</a>
+            </div>
+          </article>
+
+          <div class="home-pillars">
+            <div class="home-pillar reveal">
+              <p class="home-pillar__kicker">01 · Problem-first</p>
+              <h3>Understand why, not just what</h3>
+              <p>Instead of memorizing templates, you learn how to spot invariants, edge cases, and the key observation behind a problem.</p>
+            </div>
+            <div class="home-pillar reveal">
+              <p class="home-pillar__kicker">02 · Direct review</p>
+              <h3>Feedback on your actual solutions</h3>
+              <p>Submit code or written proofs and get actionable comments on complexity, style, and proof gaps within days.</p>
+            </div>
+            <div class="home-pillar reveal">
+              <p class="home-pillar__kicker">03 · Math + Code</p>
+              <h3>Two disciplines, one toolkit</h3>
+              <p>Combinatorics, number theory, and algorithmic thinking reinforce each other — train both under one roof. <a class="inline-link" href="why-us.html">Why Freestyle Forum →</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Training Loop -->
+    <section class="section section--panel" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> How it works</p>
+            <h2 id="how-heading">A simple weekly rhythm that builds real skill.</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="training.html">Explore syllabus →</a>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-card__num">01</span>
+            <h3>Learn the core idea</h3>
+            <p>Each week opens with a focused live session on one essential concept in C++, algorithms, or olympiad math.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-card__num">02</span>
+            <h3>Solve curated problems</h3>
+            <p>Work through a graded problem set that builds from straightforward drills to contest-level ideas.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-card__num">03</span>
+            <h3>Get mentor feedback</h3>
+            <p>Submit your code or proof, get direct feedback on edge cases and reasoning, and upsolve together.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Math Notes Preview -->
+    <section class="section" id="featured-notes" aria-labelledby="featured-notes-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Math Notes · Free</p>
+            <h2 id="featured-notes-heading">Open conjectures, plainly explained.</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="math-notes.html">
+            Read all notes
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="notes-preview-grid">
+          <a class="note-preview-card reveal" href="math-notes.html#collatz">
+            <div class="note-preview-card__meta">
+              <span class="tag">Number theory</span>
+              <span>7 min read</span>
+            </div>
+            <h3>The Collatz Conjecture</h3>
+            <p>A two-line rule — halve evens, triple and add one to odds — that has resisted proof since 1937.</p>
+            <span class="note-preview-card__link">Read essay →</span>
+          </a>
+
+          <a class="note-preview-card reveal" href="math-notes.html#goldbach">
+            <div class="note-preview-card__meta">
+              <span class="tag">Number theory</span>
+              <span>6 min read</span>
+            </div>
+            <h3>Goldbach's Conjecture</h3>
+            <p>Every even integer greater than two as a sum of two primes — checked astronomically far, still unproved.</p>
+            <span class="note-preview-card__link">Read essay →</span>
+          </a>
+
+          <a class="note-preview-card reveal" href="math-notes.html#p-vs-np">
+            <div class="note-preview-card__meta">
+              <span class="tag">Complexity</span>
+              <span>8 min read</span>
+            </div>
+            <h3>P vs NP</h3>
+            <p>Does every problem whose solution is easy to verify also have an efficient way to find one?</p>
+            <span class="note-preview-card__link">Read essay →</span>
+          </a>
+
+          <a class="note-preview-card reveal" href="math-notes.html#riemann">
+            <div class="note-preview-card__meta">
+              <span class="tag">Analysis</span>
+              <span>9 min read</span>
+            </div>
+            <h3>The Riemann Hypothesis</h3>
+            <p>Why the primes follow a hidden rhythm and what the zeta function's zeros reveal about prime gaps.</p>
+            <span class="note-preview-card__link">Read essay →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section section--panel" id="community" aria-labelledby="community-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Community</p>
+            <h2 id="community-heading">The mindset of a problem solver.</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="why-us.html">Why Freestyle Forum →</a>
+        </div>
+
+        <div class="testimonials-grid">
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Success in problem-solving is not about solving hundreds of problems in a single day. It is about showing up every day and solving at least one more problem than yesterday. Don't focus on how fast you improve — focus on never stopping your improvement.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--blue" aria-hidden="true">MH</span>
+              <span><strong>Mahmud Hasan</strong><span class="author-role">Consistency Is the Key</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Programming is not just about writing code — it is about understanding problems and developing the ability to find solutions. Syntax can be learned and languages changed, but logical thinking makes a programmer. First learn how to solve the problem; the code will follow.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--green" aria-hidden="true">RB</span>
+              <span><strong>Rajesh Biswas</strong><span class="author-role">Logic Matters More Than Code</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Every great problem solver was once a beginner who faced difficult problems, received wrong answers, and got stuck. You don't become better by avoiding difficult problems — you become better by facing them consistently.”</blockquote>
+            <figcaption>
+              <span class="avatar avatar--sm avatar--violet" aria-hidden="true">FF</span>
+              <span><strong>Freestyle Forum</strong><span class="author-role">Practice Makes Progress</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick FAQ -->
+    <section class="section" id="home-faq" aria-labelledby="home-faq-heading">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="chip"><span class="chip-dot" aria-hidden="true"></span> Quick FAQ</p>
+            <h2 id="home-faq-heading">Common questions</h2>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="faq.html">All FAQs →</a>
+        </div>
+
+        <div class="faq-list faq-list--centered">
+          <details class="faq-item reveal">
+            <summary>Do I need contest experience to join?</summary>
+            <div class="faq-answer"><p>No. Both Code Camp 1.0 and Math Olympiad BaseCamp start from foundational concepts and build step by step.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How much do the courses cost?</summary>
+            <div class="faq-answer"><p><strong>Code Camp 1.0</strong> is <strong>৳1,499</strong> (regular ৳3,000) and <strong>Math Olympiad BaseCamp</strong> is <strong>৳999</strong> (regular ৳2,500).</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How does enrollment work?</summary>
+            <div class="faq-answer"><p>Pick a course on the <a class="inline-link" href="join.html">enrollment page</a>, send or copy your details, and we will reply with the schedule and starter plan.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section section--cta" aria-label="Get started">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-band__copy">
+            <h2>Ready to start solving?</h2>
+            <p>Pick between Code Camp 1.0 and Math Olympiad BaseCamp, or write to us for guidance on the right starting level.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn-primary" href="join.html">Enroll now</a>
+            <a class="btn btn-ghost" href="training.html">Compare courses</a>
+          </div>
         </div>
       </div>
     </section>

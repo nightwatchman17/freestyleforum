@@ -16,9 +16,7 @@
 
 ## About
 
-Freestyle Forum is a community site for people who like difficult problems. It brings together competitive programmers, math olympiad students and curious beginners to train together — with weekly problem sets, live sessions, proof clinics and mentors who still compete.
-
-The site is deliberately not a course catalogue. There are no prices, no checkout and no paywall. It exists to encourage consistent practice in competitive programming, mathematics and other olympiads, and to make the ideas behind the problems easier to reach.
+Freestyle Forum is a learning community and structured training platform for people who like difficult problems. It brings together competitive programmers, math olympiad students, and curious beginners to train together — with structured courses, weekly problem sets, live sessions, proof clinics, and mentor guidance.
 
 ## Live Website
 
@@ -78,10 +76,16 @@ The page includes a sticky table of contents, reading times, bylines, code examp
 │   ├── mentor-mahmud-source.png # original uploaded mentor photo
 │   ├── og-image.png          # 1200×630 social preview
 │   └── world-map.svg         # dotted world map background
-├── articles.html             # math notes / conjectures
-├── index.html                # homepage and training tracks
+├── articles.html             # redirect to math-notes.html
+├── faq.html                  # frequently asked questions
+├── index.html                # homepage, hero, and overview
+├── join.html                 # enrollment form and mailto handoff
+├── math-notes.html           # math notes / conjectures
+├── mentors.html              # mentor profile
 ├── script.js                 # navigation, reveals, counters, form, TOC
 ├── styles.css                # dark theme and responsive layout
+├── training.html             # Code Camp 1.0 & Math Olympiad BaseCamp
+├── why-us.html               # community philosophy and testimonials
 ├── robots.txt
 ├── sitemap.xml
 └── README.md

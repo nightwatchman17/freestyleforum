@@ -8,7 +8,7 @@
   <meta name="keywords" content="Collatz conjecture explained, Goldbach conjecture, P vs NP explained, Riemann hypothesis explained, math for competitive programmers, number theory, complexity theory, olympiad maths">
   <meta name="author" content="Freestyle Forum">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#0e1726">
 
   <meta property="og:site_name" content="Freestyle Forum">
   <meta property="og:title" content="Math Notes — Four Conjectures, Plainly Explained">
@@ -79,6 +79,7 @@
   </script>
 </head>
 <body class="page-reading">
+  <div class="read-progress" aria-hidden="true"><div class="read-progress__bar" id="read-progress-bar"></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="page-bg" aria-hidden="true">
@@ -114,24 +115,43 @@
   <main id="main">
     <!-- Hero -->
     <section class="article-hero">
-      <div class="container">
-        <p class="chip reveal"><span class="chip-dot" aria-hidden="true"></span> Math notes · Free</p>
-        <h1 class="reveal">Conjectures, <span class="grad-text">plainly explained.</span></h1>
-        <p class="section-lead reveal">Four open questions that shape how we think about computation — written for problem solvers who want the <em>why</em>, not just the theorem. No sign-up, no paywall.</p>
-        <div class="article-hero__meta reveal">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h14v14H6.5A2.5 2.5 0 004 19.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            4 essays
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            About 30 minutes total
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Reviewed by our mentors
-          </span>
+      <div class="container article-hero__grid">
+        <div>
+          <p class="chip reveal"><span class="chip-dot" aria-hidden="true"></span> Math notes · Free</p>
+          <h1 class="reveal">Conjectures, <span class="grad-text">plainly explained.</span></h1>
+          <p class="section-lead reveal">Four open questions that shape how we think about computation — written for problem solvers who want the <em>why</em>, not just the theorem. No sign-up, no paywall.</p>
+          <div class="article-hero__meta reveal">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5V5a2 2 0 012-2h14v14H6.5A2.5 2.5 0 004 19.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              4 essays
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              About 30 minutes total
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reviewed by our mentors
+            </span>
+          </div>
+          <nav class="topic-pills reveal" aria-label="Jump to essay">
+            <a class="topic-pill" href="#collatz">Collatz Conjecture</a>
+            <a class="topic-pill" href="#goldbach">Goldbach's Conjecture</a>
+            <a class="topic-pill" href="#p-vs-np">P vs NP</a>
+            <a class="topic-pill" href="#riemann">Riemann Hypothesis</a>
+          </nav>
         </div>
+
+        <aside class="article-hero__card reveal" aria-label="Reading guide">
+          <p class="article-hero__card-kicker">Reading Guide</p>
+          <h3>4 Open Problems in Math &amp; CS</h3>
+          <ul class="article-hero__card-list">
+            <li><strong>Topics:</strong> Number Theory, Complexity, Analysis</li>
+            <li><strong>Format:</strong> Intuition, formulas &amp; Python code</li>
+            <li><strong>Access:</strong> Free, no sign-up required</li>
+          </ul>
+          <a class="btn btn-primary btn-sm" href="#collatz">Start reading →</a>
+        </aside>
       </div>
     </section>
 
@@ -147,7 +167,7 @@
             <li><a href="#riemann">The Riemann hypothesis</a></li>
           </ul>
         </nav>
-        <a class="toc__back" href="math-notes.html">← Back to the homepage</a>
+        <a class="toc__back" href="index.html">← Back to the homepage</a>
       </aside>
 
       <div class="prose">
@@ -161,7 +181,7 @@
           <p class="article-dek">Halve even numbers. Triple and add one to odd numbers. The rule fits in a sentence; a proof has eluded mathematics since 1937.</p>
           <div class="article-byline">
             <span>By <strong>Freestyle Forum Editorial</strong></span>
-            <span>Reviewed by Dr. Elena Voss</span>
+            <span>Reviewed by Mahmud Hasan</span>
             <span>Updated 1 December 2026</span>
           </div>
 
@@ -210,8 +230,11 @@
 
           <blockquote>
             A problem can be elementary to state and still sit beyond the reach of current mathematics. Collatz is the friendliest example we have.
-            <footer>— Dr. Elena Voss, discrete maths mentor</footer>
+            <footer>— Mahmud Hasan, Competitive Programming Mentor</footer>
           </blockquote>
+          <div class="article-next">
+            <a class="link-arrow" href="#goldbach">Next: Goldbach's Conjecture →</a>
+          </div>
         </article>
 
         <!-- ================================================= Goldbach -->
@@ -224,7 +247,7 @@
           <p class="article-dek">Every even number after two is the sum of two primes. We have checked unimaginably far — and still cannot say why.</p>
           <div class="article-byline">
             <span>By <strong>Freestyle Forum Editorial</strong></span>
-            <span>Reviewed by Dr. Elena Voss</span>
+            <span>Reviewed by Mahmud Hasan</span>
             <span>Updated 18 November 2026</span>
           </div>
 
@@ -339,7 +362,7 @@
           <p class="article-dek">Why the primes seem to follow a hidden melody, and what a strange function in the complex plane has to do with your next encryption key.</p>
           <div class="article-byline">
             <span>By <strong>Freestyle Forum Editorial</strong></span>
-            <span>Reviewed by Dr. Elena Voss</span>
+            <span>Reviewed by Mahmud Hasan</span>
             <span>Updated 21 October 2026</span>
           </div>
 
@@ -388,7 +411,7 @@
 
           <blockquote>
             The primes have no formula, yet they obey a rhythm. The Riemann hypothesis is our best guess at what that rhythm is.
-            <footer>— Dr. Elena Voss, discrete maths mentor</footer>
+            <footer>— Mahmud Hasan, Competitive Programming Mentor</footer>
           </blockquote>
         </article>
 
