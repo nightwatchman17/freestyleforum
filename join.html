@@ -178,6 +178,14 @@
               <a class="inline-link" href="mailto:munmahmud99@gmail.com">munmahmud99@gmail.com</a>
             </div>
           </div>
+
+          <div class="course-preview-card" id="course-preview" hidden aria-live="polite">
+            <div class="course-preview-card__top">
+              <span class="course-preview-card__title" id="preview-title"></span>
+              <span class="course-preview-card__price" id="preview-price"></span>
+            </div>
+            <p class="course-preview-card__desc" id="preview-desc"></p>
+          </div>
         </div>
 
         <div class="enroll-form-card reveal">
@@ -208,7 +216,10 @@
               <textarea class="form-input form-textarea" id="message" name="message" rows="4" placeholder="Which contests or olympiads are you preparing for? Any experience so far?"></textarea>
             </div>
 
-            <button class="btn btn-primary btn-full" type="submit">Join the forum</button>
+            <div class="form-actions-row">
+              <button class="btn btn-primary" type="submit">Send via email app</button>
+              <button class="btn btn-ghost" type="button" id="copy-enroll-btn">Copy details</button>
+            </div>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
             <p class="form-disclaimer">By submitting, you agree to be contacted about training sessions. We never share your details. No spam, ever.</p>
           </form>

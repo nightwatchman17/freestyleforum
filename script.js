@@ -62,7 +62,7 @@
   }
 
   /* Stagger */
-  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid', '.overview-grid'].forEach(function (sel) {
+  ['.courses-grid', '.mentors-grid', '.notes-grid', '.testimonials-grid', '.why-list', '.info-grid', '.overview-grid', '.steps-grid'].forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (group) {
       Array.prototype.forEach.call(group.children, function (child, i) {
         if (child.classList.contains('reveal')) child.style.transitionDelay = Math.min(i * 90, 360) + 'ms';
@@ -101,40 +101,147 @@
     }
   }
 
-  /* Track pre-selection from query param */
+  /* Course preview & Track pre-selection */
+  var COURSES = {
+    'Code Camp 1.0': {
+      price: '৳1,499 (50% OFF)',
+      desc: '4 modules: C++ Foundations, Programming Essentials, Problem-Solving Techniques, and Data Structures & STL.'
+    },
+    'Math Olympiad BaseCamp': {
+      price: '৳999 (60% OFF)',
+      desc: '4 modules: Number Theory, Algebra, Combinatorics, and Geometry & Proofs with weekly solution review.'
+    },
+    'Not sure yet': {
+      price: 'Guidance included',
+      desc: 'Share your current level and goals — we will recommend the right course and starter problem set.'
+    }
+  };
+
   var trackSelect = document.getElementById('track');
+  var previewCard = document.getElementById('course-preview');
+  var previewTitle = document.getElementById('preview-title');
+  var previewPrice = document.getElementById('preview-price');
+  var previewDesc = document.getElementById('preview-desc');
+
+  function updateCoursePreview(value) {
+    if (!previewCard || !previewTitle || !previewPrice || !previewDesc) return;
+    var info = COURSES[value];
+    if (!info) {
+      previewCard.hidden = true;
+      return;
+    }
+    previewTitle.textContent = value;
+    previewPrice.textContent = info.price;
+    previewDesc.textContent = info.desc;
+    previewCard.hidden = false;
+  }
+
   if (trackSelect) {
     try {
       var params = new URLSearchParams(window.location.search);
       var pre = params.get('track');
       if (pre) trackSelect.value = pre;
     } catch (e) {}
+    updateCoursePreview(trackSelect.value);
+    trackSelect.addEventListener('change', function () {
+      updateCoursePreview(trackSelect.value);
+    });
   }
 
   /* Join form */
   var form = document.getElementById('join-form');
   var note = document.getElementById('form-note');
+  var copyEnrollBtn = document.getElementById('copy-enroll-btn');
+
   function showNote(message, type) {
     if (!note) return;
     note.textContent = message;
     note.className = 'form-note' + (type ? ' is-' + type : '');
   }
+
+  function validateForm() {
+    var nameEl = document.getElementById('name');
+    var emailEl = document.getElementById('email');
+    var trackEl = document.getElementById('track');
+    var messageEl = document.getElementById('message');
+
+    [nameEl, emailEl, trackEl].forEach(function (el) {
+      if (el) el.classList.remove('is-invalid');
+    });
+
+    var name = (nameEl.value || '').trim();
+    var email = (emailEl.value || '').trim();
+    var track = (trackEl.value || '').trim();
+    var message = (messageEl.value || '').trim();
+
+    if (!name) {
+      nameEl.classList.add('is-invalid');
+      showNote('Please enter your name.', 'error');
+      nameEl.focus();
+      return null;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailEl.classList.add('is-invalid');
+      showNote('Please enter a valid email address.', 'error');
+      emailEl.focus();
+      return null;
+    }
+    if (!track) {
+      trackEl.classList.add('is-invalid');
+      showNote('Please choose a course — or “Not sure yet / need guidance”.', 'error');
+      trackEl.focus();
+      return null;
+    }
+
+    var subject = 'Course enrollment: ' + track;
+    var body = [
+      'Hi Freestyle Forum,',
+      '',
+      'I would like to enroll in: ' + track,
+      '',
+      'Name: ' + name,
+      'Email: ' + email,
+      message ? 'Preparing for: ' + message : '',
+      '',
+      'Thanks!'
+    ].filter(Boolean).join('\n');
+
+    return { subject: subject, body: body };
+  }
+
   if (form) {
+    ['name', 'email', 'track'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function () { el.classList.remove('is-invalid'); });
+      el.addEventListener('change', function () { el.classList.remove('is-invalid'); });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = (document.getElementById('name').value || '').trim();
-      var email = (document.getElementById('email').value || '').trim();
-      var track = (document.getElementById('track').value || '').trim();
-      var message = (document.getElementById('message').value || '').trim();
-      if (!name) { showNote('Please enter your name.', 'error'); document.getElementById('name').focus(); return; }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showNote('Please enter a valid email address.', 'error'); document.getElementById('email').focus(); return; }
-      if (!track) { showNote('Please choose a course — or “Other olympiad / not sure”.', 'error'); document.getElementById('track').focus(); return; }
-      var subject = 'Course enrollment: ' + track;
-      var body = ['Hi Freestyle Forum,', '', 'I would like to enroll in: ' + track, '', 'Name: ' + name, 'Email: ' + email, message ? 'Preparing for: ' + message : '', '', 'Thanks!'].filter(Boolean).join('\n');
-      var mailto = 'mailto:munmahmud99@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var payload = validateForm();
+      if (!payload) return;
+      var mailto = 'mailto:munmahmud99@gmail.com?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(payload.body);
       showNote('Opening your email app to send your request…', 'success');
       window.location.href = mailto;
     });
+
+    if (copyEnrollBtn) {
+      copyEnrollBtn.addEventListener('click', function () {
+        var payload = validateForm();
+        if (!payload) return;
+        var text = 'To: munmahmud99@gmail.com\nSubject: ' + payload.subject + '\n\n' + payload.body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showNote('Enrollment details copied to clipboard. Email them to munmahmud99@gmail.com.', 'success');
+          }, function () {
+            showNote('Could not access clipboard. Please use Send via email app.', 'error');
+          });
+        } else {
+          showNote('Clipboard unavailable in this browser. Please use Send via email app.', 'error');
+        }
+      });
+    }
   }
 
   /* Footer year */
