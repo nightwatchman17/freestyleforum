@@ -121,13 +121,13 @@ input, select, textarea {
 
 /* Layout helpers */
 .container {
-  width: min(100% - 48px, var(--max-width));
+  width: min(100% - clamp(24px, 5vw, 48px), var(--max-width));
   margin-inline: auto;
 }
 
 .section {
   position: relative;
-  padding: 96px 0;
+  padding: clamp(56px, 8vw, 96px) 0;
 }
 
 .section--panel {
@@ -476,8 +476,8 @@ main,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  min-height: 76px;
+  gap: clamp(14px, 3vw, 28px);
+  min-height: clamp(64px, 8vw, 76px);
 }
 
 .brand {
@@ -495,7 +495,7 @@ main,
 
 .brand-text {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: clamp(1.02rem, 2.8vw, 1.18rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #f3f7ff;
@@ -745,11 +745,11 @@ main,
 }
 
 .code-window__body {
-  padding: 26px 24px;
+  padding: clamp(16px, 3vw, 26px) clamp(14px, 3vw, 24px);
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.83rem;
-  line-height: 1.85;
+  font-size: clamp(0.74rem, 1.7vw, 0.83rem);
+  line-height: 1.8;
   color: #d7e1f0;
   tab-size: 2;
 }
@@ -3176,5 +3176,27 @@ select.form-input:invalid {
 @media (max-width: 640px) {
   .hero-cards {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .code-window,
+  .code-window:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-band__actions {
+    width: 100%;
+  }
+  .cta-band__actions .btn {
+    flex: 1 1 100%;
+  }
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
   }
 }
