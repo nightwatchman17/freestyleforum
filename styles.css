@@ -3934,6 +3934,46 @@ select.form-input option:disabled {
   color: #8fa3c4;
 }
 
+/* Hero Corner Cards & Contrast Polish */
+.hero-lead {
+  color: #cbd5e1;
+}
+
+.hero-actions .btn-ghost {
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-actions .btn-ghost:hover {
+  border-color: var(--accent-soft);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.code-window {
+  border-color: rgba(186, 204, 235, 0.3);
+}
+
+.c-comment {
+  color: #94a3b8;
+}
+
+.float-card {
+  z-index: 3;
+  background: rgba(18, 29, 48, 0.96);
+  border-color: rgba(125, 211, 252, 0.28);
+  box-shadow: 0 16px 36px -12px rgba(4, 9, 20, 0.8);
+}
+
+.float-card--review {
+  top: -26px;
+  right: 16px;
+}
+
+.float-card--live {
+  bottom: -20px;
+  left: -14px;
+}
+
 .payment-info-box {
   display: flex;
   align-items: center;
