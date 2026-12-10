@@ -3615,6 +3615,15 @@ select.form-input:invalid {
   padding-top: 22px;
 }
 
+/* Math Notes article next-link */
+.article-next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
 @keyframes marquee-rtl {
   from {
     transform: translateX(0);
