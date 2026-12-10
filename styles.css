@@ -3580,12 +3580,18 @@ select.form-input:invalid {
 
 /* Footer polish */
 .site-footer {
-  padding: 44px 0 24px;
-  margin: 0 clamp(12px, 2vw, 24px);
+  width: min(100% - clamp(24px, 5vw, 48px), var(--max-width));
+  margin-inline: auto;
+  padding: 40px 0 24px;
   border: 1px solid var(--line-strong);
   border-bottom: none;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: linear-gradient(180deg, rgba(14, 23, 38, 0.45) 0%, rgba(10, 17, 29, 0.92) 100%);
+}
+
+.site-footer .container {
+  width: 100%;
+  padding-inline: clamp(20px, 4vw, 38px);
 }
 
 .footer-grid {
